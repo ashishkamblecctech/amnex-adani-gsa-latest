@@ -1,0 +1,139 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex purple-title align-items-center justify-content-between mb-2">
+        <h6 class="fw-bold m-0 me-3 text-white">Energy Production</h6>
+        <div class="btn-group">
+            <button title="Minimize" class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" (click)="toggleEnergy()"></button>
+            <button (click)="khavdaPlanComponent.toggleEnergyPortal()" title="Close"
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+        </div>
+    </div>
+    <div class="text-center custom-height"  #energyProduction *ngIf="!isEnergyMinimized">
+        <form [formGroup]="energyPortalForm">
+            <div>
+                <select class="form-select text-white mb-2 bg-light-black" (change)="onEnergyPSSChange($event)" formControlName="pssNo">
+                    <option value="">Select PSS No.</option>
+                    <!-- <option selected value="khavda_pss1">PSS1</option> -->
+                    <option *ngFor="let pss of pssList" [value]="pss.pssName">
+                        {{ pss.pssNo }}
+                    </option>
+                </select>
+            </div>
+            <div>
+                <select class="form-select text-white mb-2 bg-light-black" (change)="onEnergyPlotChange($event)" formControlName="plot">
+                    <option value="">Select Plot</option>
+                    <option *ngFor="let plot of pssPlotList" [value]="plot.plotValue">
+                        {{ plot.plotName }}
+                    </option>
+                </select>
+            </div>
+        </form>
+        <div
+            class="d-flex align-items-center gap-2 justify-content-between w-100 p-0 content-row total-number flex-column flex-wrap">
+            <!-- <span class="text-white text-center my-2 mx-auto">Total Power</span>  -->
+            <div class="d-flex align-items-start justify-content-between w-100">
+                <div
+                    class="d-flex align-items-center justify-content-start gap-2 w-100 energyList p-2 rounded-2 bg-dark-gray ">
+                    <img src="assets/images/svg/total-power-khavda.svg" alt="Total Power" />
+                    <div class="d-flex align-items-start flex-column flex-wrap  w-100">
+                        <h5 class="text-white m-0 me-3">
+                            {{total_energy_power_value.toFixed(2)}}</h5>
+                        <h6 class="fs-7 text-white m-0 me-3 mt-1"><i>Total Power (MW)</i></h6>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-start justify-content-between w-100 gap-2">
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-blue text-start">
+                    <h5 class="text-white m-0 me-3">{{solar_active_power.toFixed(2)}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Solar Active Power (MW)</i></h6>
+                </div>
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-pink text-start">
+                    <h5 class="text-white m-0 me-3">{{solar_irradation.toFixed(2)}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Irradiation (W/m2) </i>
+                    </h6>
+                </div>
+            </div>
+            <div class="d-flex align-items-start justify-content-between w-100 gap-2">
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-yellow text-start">
+                    <h5 class="text-white m-0 me-3">{{wind_active_power.toFixed(2)}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Wind Active Power (MW)</i></h6>
+                </div>
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-green text-start">
+                    <h5 class="text-white m-0 me-3">{{wind_speed.toFixed(2)}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Wind Speed (m/s) </i></h6>
+                </div>
+            </div>
+        </div>
+        <span class="text-white small">Last Updated Time : {{lastUpdatedDatetime}}</span>
+        <a class="btn btn-flat btn-sm text-white p-2 mx-auto mt-3 mb-0 bg-real-blue fw-semibold"
+            href="https://noc.agel.adani.digital/" target="_blank" title="Visit ENOC Platform">Visit ENOC Platform</a>
+        </div>
+</div>
+
+
+<div id="energyTooltipDetails" #EnergyTooltipPortal style="display: none;">
+    <div class="d-flex flex-column ">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6 class="fw-bold text-white m-0 me-3">{{clicked_asset_name_energyTooltip}}</h6>
+            <div class="btn-group">
+                <button (click)="toggleEnergyTooltipPortal()"
+                    class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close" title="Close"></button>
+            </div>
+        </div>
+        <div class="tooltip-block-details">
+            <ul class="nav nav-tabs d-flex align-items-start " id="energyToolTipsDetailTabs" role="tablist">
+                <li class="nav-item text-center" role="presentation">
+                    <a (click)="showEnergyAssetTab();" [class.active]="activeTab === 'EnergyAssetInfo'" class="nav-link rounded-0 active bg-secondary bg-opacity-25 text-white border-0"
+                        id="EnergyAssetInfo-tab" data-bs-toggle="tab" role="tab"
+                        aria-controls="maponly" aria-selected="false">Asset Info</a>
+                </li>
+                <li class="nav-item text-center" role="presentation">
+                    <a class="nav-link rounded-0 bg-secondary bg-opacity-25 text-white border-0"
+                        id="EnergyAlarms-tab" data-bs-toggle="tab" role="tab" aria-controls="layout"
+                        aria-selected="true" [class.active]="activeTab === 'EnergyAlarms'"
+                        (click)="showMachineAlerts(); showEnergyAlarmsTab();">Alarms<!--({{ filteredAlertData.length || 0 }})--></a>
+                </li>
+            </ul>
+            <div class="tab-content w-100 py-3 px-0 pb-5 position-relative" remSize
+                id="EnergyToolTipsDetailTabsContent">
+                <div *ngIf="activeTab === 'EnergyAssetInfo'" class="tab-pane fade show active" id="EnergyAssetInfo" role="tabpanel"
+                    aria-labelledby="EnergyAssetInfo-tab">
+                    <div class="row mx-0 position-relative text-white">
+                        <ul class="p-0 m-0 list-unstyled border-0"
+                            *ngIf="clicked_attribute_classification == 'Transmission Network'">
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">Energy Type <span
+                                    class="w-50 text-opacity-25">Solar</span></li>
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">Solar Active Power (MW)<span
+                                    class="w-50 text-opacity-25">{{energyTooltipDetailsList['solar_active_power']}}</span>
+                            </li>
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">Solar Reactive Power (MW)<span
+                                    class="w-50 text-opacity-25">{{energyTooltipDetailsList['solar_reactive_power']}}</span>
+                            </li>
+                        </ul>
+                        <ul class="p-0 m-0 list-unstyled border-0" *ngIf="clicked_attribute_classification == 'Wind'">
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">Energy Type <span
+                                    class="w-50 text-opacity-25">Wind</span></li>
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">Grid Active Power (kW)<span
+                                    class="w-50 text-opacity-25">{{energyTooltipDetailsList['wind_active_power']}}</span>
+                            </li>
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">Wind Speed (m/s)<span
+                                    class="w-50 text-opacity-25">{{energyTooltipDetailsList['wind_speed']}}</span></li>
+                        </ul>
+                        <a class="btn btn-flat btn-sm text-white p-2 py-1 w-auto rounded-4 mt-3 mb-0 bg-real-blue fw-semibold"
+                            href="https://noc.agel.adani.digital/" target="_blank">View in INOC Platform</a>
+                    </div>
+                </div>
+                <div *ngIf="activeTab === 'EnergyAlarms'" class="tab-pane fade" id="EnergyAlarms" role="tabpanel" aria-labelledby="EnergyAlarms-tab">
+                    <div class="row mx-0 position-relative w-100 text-white">
+                    </div>
+                </div>
+                <p class="p-0 pt-2 m-0 last-updated d-flex align-items-center position-absolute top-auto bottom-0">Last
+                    Updated : <span class="ms-2 text-opacity-25">{{energyTooltipDetailsList['timeStamp']}}</span></p>
+            </div>
+        </div>
+
+    </div>
+</div>

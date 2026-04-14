@@ -1,0 +1,10 @@
+<svg id="exit-left" xmlns="http://www.w3.org/2000/svg" width="13.935" height="10.072" viewBox="0 0 13.935 10.072">
+  <rect id="Rectangle_18327" data-name="Rectangle 18327" width="8.791" height="1.439" rx="0.719" transform="translate(5.143 8.633)" fill="#fff"/>
+  <rect id="Rectangle_18328" data-name="Rectangle 18328" width="8.791" height="1.439" rx="0.719" transform="translate(5.143 0)" fill="#fff"/>
+  <g id="Group_60273" data-name="Group 60273" transform="translate(0 2.271)">
+    <g id="Group_60286" data-name="Group 60286">
+      <rect id="Rectangle_18329" data-name="Rectangle 18329" width="12.388" height="1.439" rx="0.719" transform="translate(1.546 2.046)" fill="#fff"/>
+      <path id="Path_116906" data-name="Path 116906" d="M-19620.012-12002.147a.711.711,0,0,1,.539.244.722.722,0,0,1-.062,1.016l-1.7,1.5,1.736,1.777a.721.721,0,0,1-.01,1.018.722.722,0,0,1-1.02-.013l-2.262-2.319a.726.726,0,0,1-.207-.529.736.736,0,0,1,.244-.513l2.264-2A.711.711,0,0,1-19620.012-12002.147Z" transform="translate(19622.996 12002.147)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

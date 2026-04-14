@@ -1,0 +1,203 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex align-items-center justify-content-between mb-2 blue-title">
+        <h6 class="fw-bold text-white m-0 me-3">Machinery Data</h6>
+        <div class="btn-group">
+            <button title="Minimize" class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" (click)="toggleMachinery()"></button>
+            <button title="Close" (click)="removeMarkersByCategoryForInterval(false); khavdaPlanComponent.toggleMachineryPortal(false);"
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+        </div>
+    </div>
+    <div class="text-center h-100 " *ngIf="!isMachineryPortal">
+        <div class="overflow-auto custom-height">
+            <div class="d-flex align-items-center justify-content-between w-100 p-2 content-row total-number flex-column flex-wrap">
+                <span class="text-white text-center my-2 mx-auto font-12-px">Total
+                    Vehicles</span>
+                <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 flex-grow-1 flex-fill cursor-pointer"
+                        (click)="filterVehicleStatus('online')" [class.activeCard]="activeStatusFilter === 'online'">
+                        <span class="text-white font-18-px mb-1">{{vehicleStatusCounts?.onCount
+                            || 0}}</span>
+                        <span class="py-1 px-3 text-success rounded-4 bg-success bg-opacity-25 small">Online</span>
+                    </div>
+                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 flex-grow-1 flex-fill cursor-pointer"
+                        (click)="filterVehicleStatus('offline')" [class.activeCard]="activeStatusFilter === 'offline'">
+                        <span class="text-white font-18-px mb-1">{{vehicleStatusCounts?.offCount
+                            || 0}}</span>
+                        <span class="py-1 px-3 text-danger rounded-4 bg-danger bg-opacity-25 small">Offline</span>
+                    </div>
+                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 flex-grow-1 flex-fill cursor-pointer"
+                        (click)="filterVehicleStatus('idle')" [class.activeCard]="activeStatusFilter === 'idle'">
+                        <span class="text-white font-18-px mb-1">{{vehicleStatusCounts?.idleCount
+                            || 0}}</span>
+                        <span class="py-1 px-3 text-info rounded-4 bg-info bg-opacity-25 small">Idle</span>
+                    </div>
+                </div>
+            </div>
+            <div id="accordionAdmin"
+                class="d-flex flex-column flex-column flex-grow-1 machinery-accordion overflow-auto flex-nowrap">
+                <div class="accordion-item text-white bg-transparent"
+                    *ngFor="let category of equipmentCategorysList; let i = index">
+                    <h2 class="accordion-header d-flex align-items-center justify-content-start gap-1"
+                        [id]="'heading-' + category.categoryName">
+                        <input [checked]="category.check" class="form-check-input custom-checkbox" type="checkbox"
+                            (change)="onCategoryCheckboxChange($event, category)" />
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse" [attr.data-bs-target]="'#collapse-' + category.categoryName"
+                            [attr.aria-expanded]="i === 0" [attr.aria-controls]="'collapse-' + category.categoryName">
+                            <span class="input-group-text bg-transparent border-0 text-secondary">
+                                <i class="fa text-white" [ngClass]="getCategoryIcon(category.categoryName)"></i>
+                            </span>
+                            {{ category.EquipmentCategoryName }} ({{ category.items.length
+                            }})
+                        </button>
+                    </h2>
+
+                    <div class="accordion-collapse collapse"
+                        [id]="'collapse-' + category.categoryName"
+                        [attr.aria-labelledby]="'heading-' + category.categoryName" data-bs-parent="#accordionAdmin">
+                        <div class="accordion-body">
+                            <div class="d-flex align-items-center flex-column">
+                                <div class="d-flex align-items-center justify-content-between w-100 content-row"
+                                    *ngFor="let item of category.items">
+                                    <span data-bs-toggle="collapse" (click)="zoomToClickedMachineryVehicle(item.IOTDeviceCode, category.EquipmentCategoryName, category.categoryName)" [attr.data-IOTDeviceCode]="item.IOTDeviceCode" 
+                                    [attr.data-categoryName]="category.categoryName" 
+                                    class="text-white vehicleNumber">{{ item.MachineCode }}</span>
+                                    <!-- <span class="p-1 text-success rounded-4 bg-success bg-opacity-25">Online</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="btn btn-flat btn-sm text-white p-2 px-3 mx-auto mt-3 mb-0 bg-real-blue fw-semibold"
+            href="https://locohe.remotemonitor.in/" target="_blank" title="Visit Machinary Platform">Visit Machinary Platform</a>
+    </div>
+</div>
+
+
+
+<div class="collapse bg-darker p-2 rounded-2 tooltipDetailsbox shadow pe-auto position-absolute w-100" remSize
+    [maxWPX]="260" [wPX]="260" id="tooltipDetails" #MachineryTooltipPortal>
+    <div class="d-flex flex-column ">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6 class="fw-bold text-white m-0 me-3">{{clickedMachineCodeMachinaryPortal}}</h6>
+            <div class="btn-group">
+                <span class="bg-opacity-25 badge me-2"
+                    [ngClass]="{'text-success bg-success': tooltipDetailsList['Machine Status'] === 'On',
+                                                'text-danger bg-danger': tooltipDetailsList['Machine Status'] === 'Off','text-info bg-info': tooltipDetailsList['Machine Status'] === 'Idle'}">
+                    {{ tooltipDetailsList['Machine Status'] === 'Off' ? 'Offline'
+                    : tooltipDetailsList['Machine Status'] === 'On' ? 'Online'
+                    : tooltipDetailsList['Machine Status'] === 'Idle' ? 'Idle' : ''}}
+                </span>
+                <button (click)="toggleMachineryTooltipPortal()"
+                    class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close" title="Close"></button>
+            </div>
+        </div>
+        <div class="tooltip-block-details">
+            <ul class="nav nav-tabs d-flex align-items-start " id="toolTipsDetailTabs" role="tablist">
+                <li class="nav-item text-center" role="presentation">
+                    <a (click)="showMachineDetails();" class="nav-link rounded-0 active bg-secondary bg-opacity-25 text-white border-0" [class.active]="activeTab === 'Details'"
+                        id="Details-tab" data-bs-toggle="tab" role="tab" aria-controls="maponly"
+                        aria-selected="false">Details</a>
+                </li>
+                <li class="nav-item text-center" role="presentation">
+                    <a  class="nav-link rounded-0 bg-secondary bg-opacity-25 text-white border-0" [class.active]="activeTab === 'Alert'"
+                        id="Alert-tab" data-bs-toggle="tab" role="tab" aria-controls="layout" aria-selected="true"
+                        (click)="showMachineAlerts(); showMachineAlertTab();">Alert</a>
+                </li>
+            </ul>
+            <div class="tab-content w-100 py-3 px-0 tab-detail" remSize id="toolTipsDetailTabsContent">
+                <div *ngIf="activeTab === 'Details'" class="tab-pane fade show active" id="Details" role="tabpanel" aria-labelledby="Details-tab">
+                    <div class="row mx-0 position-relative text-white">
+                        <ul class="p-0 m-0 list-unstyled border-0">
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Type <span class="w-50 text-opacity-25">{{tooltipDetailsList['Type']}}
+                                </span></li>
+                            <!-- <li class="p-0 m-0  d-flex align-items-center justify-content-between">Capacity  <span class="w-50 text-opacity-25">1 – 400 tons</span></li>
+                                                        <li class="p-0 m-0  d-flex align-items-center justify-content-between">Power <span class="w-50 text-opacity-25">75 – 2,000 HP</span></li>  -->
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Fuel Level <span class="w-50 text-opacity-25">    {{
+                                    tooltipDetailsList['Fuel Level']
+                                      ? tooltipDetailsList['Fuel Level'] + ' Ltr'
+                                      : '-'
+                                  }}</span></li>
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Total Run Hours <span class="w-50 text-opacity-25">{{ tooltipDetailsList['Run Hours'] !== null && tooltipDetailsList['Run Hours'] !== undefined
+                                    ? tooltipDetailsList['Run Hours'] + ' Hours'
+                                    : '-' }}</span></li>
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Productivity Hours <span class="w-50 text-opacity-25">{{ tooltipDetailsList['Cumulative Working Hours'] !== null && tooltipDetailsList['Cumulative Working Hours'] !== undefined
+                                    ? tooltipDetailsList['Cumulative Working Hours'] + ' Hours'
+                                    : '-' }}</span></li>
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Battery Voltage <span class="w-50 text-opacity-25">{{ tooltipDetailsList['Battery voltage'] !== null && tooltipDetailsList['Battery voltage'] !== undefined
+                                    ? tooltipDetailsList['Battery voltage'] + ' V'
+                                    : '-' }}</span></li>
+                            <!-- <li class="p-0 m-0  d-flex align-items-center justify-content-between">Distance Travelled <span class="w-50 text-opacity-25">{{tooltipDetailsList['Incremental. Resets to 0 after boot up for live strings.']}}</span></li> -->
+
+                            <span class="fw-semibold my-2 d-block" style="color: #F99A00;">Last 7 Days</span>
+
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Fuel Consumed <span *ngIf="tooltipDetailsList['FuelConsumptionLtr']"
+                                    class="w-50 text-opacity-25">{{ tooltipDetailsList['FuelConsumptionLtr'] !== null && tooltipDetailsList['FuelConsumptionLtr'] !== undefined
+                                    ? (tooltipDetailsList['FuelConsumptionLtr'] | number:'1.2-2') + ' Ltr'
+                                    : '-' }}</span></li>
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Utilization <span *ngIf="tooltipDetailsList['Utilization']"
+                                    class="w-50 text-opacity-25">{{tooltipDetailsList['Utilization']}}
+                                </span></li>
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Productivity <span *ngIf="tooltipDetailsList['Productivity']"
+                                    class="w-50 text-opacity-25">{{ tooltipDetailsList['Productivity'] !== null && tooltipDetailsList['Productivity'] !== undefined
+                                    ? (tooltipDetailsList['Productivity'] | number:'1.2-2') + ' %'
+                                    : '-' }}</span>
+                            </li>
+                            <li class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Distance Travelled <span *ngIf="tooltipDetailsList['TotalDistance']"
+                                    class="w-50 text-opacity-25">{{ tooltipDetailsList['TotalDistance'] !== null && tooltipDetailsList['TotalDistance'] !== undefined
+                                    ? (tooltipDetailsList['TotalDistance'] | number:'1.2-2') + ' km'
+                                    : '-' }}</span>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                </div>
+                <div *ngIf="activeTab === 'Alert'" class="tab-pane fade" id="Alert" role="tabpanel" aria-labelledby="Alert-tab">
+                    <div class="row mx-0 position-relative w-100 text-white">
+                        <ul class="p-0 m-0 list-unstyled border-0">
+                            <!-- <li *ngIf="filteredAlertData.length === 0" class="p-0 m-0  text-center">No alerts found</li> -->
+                            <li *ngFor="let alert of filteredAlertData"
+                                class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Machine Code <span class="w-50 text-opacity-25">{{
+                                    alert.MachineCode || 'NA' }}</span></li>
+                            <li *ngFor="let alert of filteredAlertData"
+                                class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Alert Type <span class="w-50 text-opacity-25">4{{
+                                    alert.AlertType || '-' }}</span></li>
+                            <li *ngFor="let alert of filteredAlertData"
+                                class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Detail <span class="w-50 text-opacity-25">{{ alert.EventName
+                                    || '-' }}</span></li>
+                            <li *ngFor="let alert of filteredAlertData"
+                                class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Equipment Category <span class="w-50 text-opacity-25">{{
+                                    alert.EquipmentCategoryName || '-' }}</span></li>
+                            <li *ngFor="let alert of filteredAlertData"
+                                class="p-0 m-0  d-flex align-items-center justify-content-between">
+                                Alert Time <span class="w-50 text-opacity-25">{{
+                                    alert.EntryDate || '-' }}</span></li>
+                        </ul>
+                        <!-- <button class="btn btn-link d-inline w-auto text-decoration-none p-0 m-0 bg-transparent btn text-decoration-none px-2 fw-semibold font-12-px py-1 rounded-4 me-2 m-0 text-danger border-danger">Battery Disconnected</button>
+                                                    <button class="btn btn-link d-inline w-auto text-decoration-none p-0 m-0 bg-transparent btn text-decoration-none px-2 fw-semibold font-12-px py-1 rounded-4 me-2 m-0 text-danger border-danger">Fuel Error</button> -->
+                    </div>
+                </div>
+            </div>
+            <p class="p-0 pt-2 m-0 last-updated d-flex align-items-center">Last Updated :
+                <span class="ms-2 text-opacity-25">{{tooltipDetailsList['ENTRYDATE']}}</span>
+            </p>
+        </div>
+
+    </div>
+</div>

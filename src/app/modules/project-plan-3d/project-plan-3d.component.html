@@ -1,0 +1,720 @@
+<div class="d-flex flex-column h-100 w-100 min-h-100-vh">
+    <div class="flex-grow-1 position-absolute h-100 w-100">
+        <header class="position-absolute top-0 w-100 z-10 pe-none">
+            <div class="container-fluid border-light d-flex" remSize [minHPX]="50">
+                <div class="row gy-0 min-h-100 flex-grow-1 align-items-stretch">
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-5 col-6 px-0 pe-none">
+                        <div class="logo-container py-1 h-100 d-flex"></div>
+                    </div>
+                    <div class="col-xl-10 col-lg-9 col-md-8 col-sm-7 col-6 px-0 pe-auto">
+                        <div class="header-container h-100 d-flex w-100 py-1">
+                            <div class="container-fluid flex-grow-1 d-flex align-items-center">
+                                <div class="me-auto d-flex controls">
+                                    <!-- Measurement Tools -->
+                                    <button class="mx-1 border-0 btn bg-lighter bg-opacity-25 text-lighter btn-fix rounded-circle" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Measurement'" (click)="toggleMeasurementModal()" #measurementBtn><i class="fa fa-x-pen-scale"></i></button>
+
+                                    <!-- Elevation Profile Button -->
+                                    <button class="mx-1 border-0 btn bg-lighter bg-opacity-25 text-lighter btn-fix rounded-circle" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Elevation'" (click)="toggleElevationModal()" #elevationBtn><i class="fa fa-x-bar-chart"></i></button>
+                                </div>
+
+                                <button class="btn btn-flat bg-white bg-opacity-25 rounded-circle p-0 d-flex align-items-center justify-content-center mx-2 text-white" remSize [wPX]="35" [hPX]="35" [routerLink]="'/mis-dashboard'" aria-label="MIS Dashboard"><i class="fa fa-x-bar-chart"></i></button>
+                                <!-- <span class="d-flex mx-1 text-white">|</span> -->
+                                <!-- <button class="btn btn-flat bg-white bg-opacity-25 rounded-circle p-0 d-flex align-items-center justify-content-center mx-2 text-white position-relative" remSize [wPX]="35" [hPX]="35" aria-label="Notifications"><i class="fa fa-x-bell"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-harvest-gold text-white mt-2 me-2">3<span
+                                            class="visually-hidden">unread messages</span>
+                                    </span></button> -->
+                                    <button data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="goToNotificationModule()"
+                                    [attr.data-bs-title]="'Notification'" [attr.aria-label]="'Notification'"
+                                    class="btn btn-flat bg-white bg-opacity-25 rounded-circle p-0 d-flex align-items-center justify-content-center mx-2 text-white position-relative"
+                                    remSize [wPX]="35" [hPX]="35" aria-label="Notifications"><i
+                                        class="fa fa-x-bell"></i>
+                                        <ng-container *ngIf="notification_count != 0">
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-harvest-gold text-white mt-2 me-2">{{notification_count}}</span>
+                                    </ng-container>
+                                </button>
+                                <!-- <span class="d-flex mx-1 text-white">|</span> -->
+                                <div class="btn-group btn-group-sm mx-2" role="group" aria-label="Basic checkbox toggle button group">
+                                    <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" (change)="toggleCheckbox('2D')" [checked]="selectedOption === '2D'">
+                                    <label class="btn fw-bold" for="btncheck1" [ngClass]="{'btn-lighter': selectedOption !== '2D','btn-harvest-gold text-white pe-none': selectedOption === '2D'}">2D</label>
+                                    <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off" (change)="toggleCheckbox('3D')" [checked]="selectedOption === '3D'">
+                                    <label class="btn fw-bold" for="btncheck2" [ngClass]="{'btn-lighter': selectedOption !== '3D','btn-harvest-gold text-white pe-none': selectedOption === '3D'}">3D</label>
+                                </div>
+                                <span class="d-flex mx-1 text-white">|</span>
+                                <div class="dropdown">
+                                    <button class="btn btn-flat text-white dropdown-toggle d-flex align-items-center"
+                                        type="button" id="profile-dropdown" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        {{show_userName}} <img [src]="profile_pic_url?profile_pic_url:'assets/images/png/user-img.png'"
+                                            class="rounded-circle mx-2" remSize [hPX]="30" [attr.alt]="'Adani User'">
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profile-dropdown">
+                                        <li><a class="dropdown-item" routerLink="/workspace" routerLinkActive="active">Workspace</a></li>
+                                        <!-- <li><a class="dropdown-item" routerLink="/admin" routerLinkActive="active">Admin
+                                                Module</a></li> -->
+                                        <li>
+                                        <a class="dropdown-item"
+                                            [routerLink]="(local_role_id === '1' || local_role_id === '2' || local_role_id === '7') ? '/admin' : '/admin/issue-feedback-management'"
+                                            routerLinkActive="active">
+                                            Admin Module
+                                        </a>
+                                        </li>
+                                        <li><a class="dropdown-item" routerLink="/workspace/home" (click)="false">Request New Site</a></li>
+                                        <!--href="#"-->
+                                        <li><a class="dropdown-item" routerLink="/workspace/home" (click)="false">Access
+                                                Site</a></li>
+                                        <!--href="#"-->
+                                        <li><a class="dropdown-item" (click)=logout()>Logout</a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="max-h-100-p max-w-100-p h-100 w-100">
+            <div class="h-100 w-100 bg-darker bg-opacity-10 overflow-hidden" id="mapLive" #mapLive>
+                <!-- <div id="menu" class="esri-widget">
+                    <div id="sliceContainer" #sliceContainer></div>
+                    <div id="sliceOptions">
+                        <button class="esri-button esri-button--secondary" id="startPlaneBtn" (click)="startSlice()" type="button" title="Reset slice plane">
+                            Start slice plane
+                        </button>
+                      <button class="esri-button esri-button--secondary" id="resetPlaneBtn" type="button" title="Reset slice plane">
+                        Reset slice plane
+                      </button>
+                      <button class="esri-button esri-button--secondary" id="clearPlaneBtn" type="button" title="Clear slice plane">
+                        Clear slice
+                      </button>
+                      <input type="checkbox" id="tiltEnabled" checked /><label for="tiltEnabled">Allow tilt on slice plane</label>
+                    </div>
+                </div> -->
+            </div>
+            <div class="position-absolute end-0 bottom-0 pe-none d-flex align-items-center flex-reverse">
+                <!-- <a href="#"
+                    class="btn btn-harvest-gold pe-auto m-3 p-0 d-flex align-items-center justify-content-center rounded-circle text-white shadow"
+                    data-bs-toggle="collapse" (click)="togglePreview()" [attr.aria-expanded]="isPreview"
+                    [attr.aria-controls]="'overviewDiv'" remSize [wPX]="!isPreview?30:40" [hPX]="!isPreview?30:40"
+                    [ngClass]="{'bg-opacity-75': isPreview}">
+                    <i class="fa" [ngClass]="{'fa-angle-double-right': isPreview, 'fa-close': !isPreview}" remSize
+                        [fs]="!isPreview?15:19"></i>
+                </a> -->
+                <!-- <div id="overviewDiv" class="pe-auto position-relative collapse" [ngClass]="{'show': !isPreview}">
+                </div> -->
+            </div>
+            <div class="position-absolute start-0 top-0 p-3 pe-none mt-3 d-flex flex-column text-darker">
+                <a routerLink="/home" class="d-inline-block px-3 py-1 bg-lighter bg-opacity-75 rounded-3 mb-2 pe-auto" (click)="false">
+                    <img src="assets/images/svg/gati-shakti-adani.svg" alt="">
+                </a>
+                <div class="d-inline-block px-3 py-2 bg-lighter rounded-2 text-center">
+                    <h6 class="d-flex align-items-center fw-bold m-0"><i class="fa fa-x-landmark text-red-purple me-2"></i> {{current_project_name}}
+                        <!--{{cur_project_name}}--> | {{business_name}}
+                    </h6>
+                    <!-- <a href="#" class="text-red-purple pe-auto mt-2 d-block" (click)="addProjectDialog()"><i
+                            class="fa fa-plus me-2"></i> Add Project Site</a> -->
+
+                </div>
+            </div>
+            <!-- -->
+
+
+            <div class="d-flex flex-column flex-shrink-0 p-0 text-white h-100 sidebar-container position-absolute top-0 start-0 h-100 pe-none" remSize [wPX]="95">
+                <div class="navbar mt-auto p-0">
+                    <ul class="navbar-nav flex-column bg-darker rounded-top-4 rounded-start-0 position-relative w-100 pe-auto border border-secondary border-start-0 border-bottom-0" *ngIf="menuItems && menuItems.length">
+                        <!-- Simplified ngFor loop and conditional classes -->
+                        <li *ngFor="let item of menuItems; let i = index;" class="nav-item max-w-100-p">
+                            <a *ngIf="item.show_layer_panel" class="nav-link text-white d-flex flex-column align-items-center rounded-0 px-3 py-xl-3 py-4 border-secondary" data-bs-toggle="collapse" href="#{{item.id}}-Menu" [ngClass]="{'text-harvest-gold bg-dark': item.active, 'border-top': i !== 0, 'text-white': !item.active, 'active': item.active}" role="button" aria-expanded="false"
+                                [attr.aria-controls]="item.id + '-Menu'" (click)="setActiveItem(i,item)">
+                                <!-- <i [class]="item.icon" class="fa fa-2x"></i> -->
+                                <img [src]="'assets/images/svg/3d/'+item.icon" alt="">
+                                <span class="text-center">{{ item.name }}</span> <!-- class="text-nowrap" -->
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="position-absolute top-0 end-0 pe-none w-100 d-flex justify-content-start flex-column h-100-vh">
+                <div class="d-flex ms-auto" style="margin-top: 4.5rem;">
+                    <button #togglLegendsBtn class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2 fa-1x fa-x-legends" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="toggleLegends()" [attr.data-bs-title]="'Legends'" remSize [wPX]="35" [hPX]="35">                        
+                    </button>
+                    <!-- <button kendoTooltip tooltipClass="tooltip-warning-carmel" position="bottom" title="Information"
+                    class="btn btn-lg pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2 fa-1x fa-x-info"
+                    
+                    data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="layer_info_click_ftn()"
+                     remSize [wPX]="35"
+                    [hPX]="35" #toggleInformationBtn
+                    [ngClass]="{'btn-lighter':!layer_info_click,'btn-danger text-white':layer_info_click}"></button> -->
+
+                    <button
+  kendoTooltip
+  tooltipClass="tooltip-warning-carmel"
+  position="bottom"
+  title="Information"
+  class="btn btn-lg pe-auto p-0 align-items-center justify-content-center rounded-circle shadow me-2 fa-1x fa-x-info"
+  data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+  (click)="layer_info_click_ftn()"
+  remSize
+  [wPX]="35"
+  [hPX]="35"
+  #toggleInformationBtn
+  [ngClass]="{
+    'd-flex': project_id != 7,
+    'd-none': project_id == 7,
+    'btn-lighter': !layer_info_click,
+    'btn-danger text-white': layer_info_click
+  }"
+></button>
+                    <button #togglLayerTransparencyBtn class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2 fa-1x fa-x-layers" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Layer Transparency'" remSize [wPX]="35" [hPX]="35"
+                        (click)="toggleLayerTransparency()">
+                    </button>
+                    <!-- <button #togglInformationBtn class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2 fa-1x fa-x-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="toggleInformation()" [attr.data-bs-title]="'Information'" remSize [wPX]="35" [hPX]="35">                        
+                    </button> -->
+                    <button class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="zoomToHome()" [attr.data-bs-title]="'Fit to full extend'" remSize [wPX]="35" [hPX]="35">
+                        <i class="fa fa-x-search"></i></button>
+                    <button class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="toggleFullScreen()" [attr.data-bs-title]="'Fullscreen'" remSize [wPX]="35" [hPX]="35">
+                        <i class="fa" [ngClass]="{'fa-x-expand':!isFullScreen,'fa-x-compress':isFullScreen}"></i></button>
+                    <button class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="universal_clear_btn()" [attr.data-bs-title]="'Clear'" remSize [wPX]="35" [hPX]="35">
+                        <i class="fa fa-x-eraser"></i></button>
+                </div>
+                <div class="flex-grow-1 position-relative d-flex flex-column">
+                    <div class="position-absolute d-flex flex-column h-100 w-100">
+
+                        <div class="position-absolute d-flex flex-column h-100 w-100">
+                            <div class="flex-grow-1 position-relative d-flex flex-column h-50 m-2">
+
+                                <!--Legend Window Start-->
+                                <div class="collapse bg-darker p-3 rounded-4 shadow max-h-70-p pe-auto position-absolute top-0 end-0 h-100"
+                                    remSize [maxWPX]="355" [wPX]="355" #legends>
+                                    <div class="d-flex flex-column max-h-100-p">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h6 class="fw-bold text-harvest-gold m-0 me-3">Legend</h6>
+                                            <button (click)="toggleLegends()"
+                                                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+                                        </div>
+                                        <div class="d-flex flex-column flex-column flex-grow-1 overflow-auto flex-nowrap">
+                                            <ul
+                                                class="nav flex-column flex-grow-1 overflow-auto flex-nowrap collapse show pt-1">
+                                                
+                                                <li> <!-- *ngFor="let legend_arr of legend_array; let i = index" -->
+                                                    <!-- <a class="text-lighter text-decoration-none fw-bold" remSize [fs]="11">3D Data</a> -->
+                                                    <div class="collapse show">
+                                                        <ul class="nav flex-column">
+                                                            <li class="nav-item" *ngFor="let legend_arr of legend_array; let x = index">
+                                                                <div class="nav-link text-light d-flex align-items-center mb-1 px-0 border-bottom border-dark ms-3">
+                                                                    <img [src]="'assets/images/svg/3d_legend/' + legend_arr.icon" alt="{{legend_arr.icon}}" remSize
+                                                                         class="me-2">  <!-- [maxWPX]="legend.width" -->
+                                                                    <span class="fw-400" remSize [fs]="11">{{legend_arr.name}}</span>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+
+                                                </li> 
+
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- Layer Transperancy Start-->
+                                <div class="collapse bg-darker p-3 rounded-4 shadow max-h-100-p pe-auto position-absolute top-0 end-0 h-100" remSize [maxWPX]="355" [wPX]="355" #layerTransparency>
+                                    <div class="d-flex flex-column text-lighter">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h6 class="fw-bold text-harvest-gold m-0 me-3">Layer Transparency</h6>
+                                            <button (click)="false" class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize"></button>
+                                            <button (click)="toggleLayerTransparency()" class="btn btn-flat btn-sm text-white p-1 ms-2 fa fa-x-close"></button>
+                                        </div>
+                                        <div class="d-flex flex-column flex-column flex-grow-1 overflow-auto flex-nowrap">
+                                            <h6 class="text-real-blue fw-bold" remSize [fs]="11">All visible Layer Transparency</h6>
+                                            <div class="form-group mb-3">
+                                                <label class="form-label mb-1" remSize [fs]="11">Transparency</label>
+                                                <input type="range" value="0" id="rangeAll" class="form-range" min="0" max="10" step="1">
+                                                <small class="d-flex justify-content-between"><span>0%</span><span>100%</span></small>
+                                            </div>
+
+                                            <h6 class="text-real-blue fw-bold" remSize [fs]="11">Transparency By Individual Transparency</h6>
+                                            <div class="form-group mb-3">
+                                                <label class="form-label mb-1" remSize [fs]="11">Layer</label>
+                                                <div class="input-group">
+                                                    <select class="form-select bg-dark text-white border-0" [(ngModel)]="selectedLayerGroup" (change)="enable_opacity_tool()">
+                                                        <option value="" selected>Select Layer Group</option>
+                                                        <option *ngFor="let group_layer of group_layer_arr" [value]="group_layer.id">
+                                                            {{ group_layer.name }}
+                                                        </option>
+                                                    </select>
+                                                    <div class="input-group-text bg-dark text-white border-0">
+                                                        <i class="fa fa-angle-down"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label class="form-label mb-1" remSize [fs]="11">Transparency</label>
+                                                <input type="range" class="form-range" id="rangeOpcaity" min="0" max="10" step="1" value="0">
+                                                <small class="d-flex justify-content-between"><span>0%</span><span>100%</span></small>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- Info Window -->
+                                <!--
+                                <div class="collapse bg-darker p-3 rounded-4 shadow max-h-70-p pe-auto position-absolute top-0 end-0 h-100"
+                                    remSize [maxWPX]="355" [wPX]="355" #information>
+                                    <div class="d-flex flex-column max-h-100-p">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h6 class="fw-bold text-harvest-gold m-0 me-3">Information</h6>
+                                            <button (click)="toggleInformation()"
+                                                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+                                        </div>
+                                        <div class="d-flex flex-column flex-column flex-grow-1 overflow-auto flex-nowrap">
+                                            <ul
+                                                class="nav flex-column flex-grow-1 overflow-auto flex-nowrap collapse show pt-1">
+                                                
+                                                <li> 
+                                                    <div class="collapse show">
+                                                        <ul class="nav flex-column">
+                                                            <li class="nav-item" *ngFor="let info of info_array; let x = index">
+                                                                <div class="nav-link text-light d-flex align-items-center mb-1 px-0 border-bottom border-dark ms-3">
+                                                                    <span class="me-2" remSize>{{info.id}}</span> <span class="fw-400" remSize>{{info.name}}</span>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+
+                                                </li> 
+
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                -->
+
+                            </div>
+
+
+                            <div class="flex-grow-1 position-relative d-flex flex-column h-50 p-2">
+                                <div class="ms-auto position-relative z-1 max-h-100-p h-100 d-flex flex-column" [ngClass]="{'d-none':!selectedLayerList.length}" remSize [maxWPX]="355" [wPX]="355">
+                                    <div class="optional-layers-container bg-darker p-3 rounded-4 d-flex flex-column shadow pe-auto max-h-100-p  main-list-container" cdkDrag cdkDragBoundary="body" #draggableOperationalLayer="cdkDrag">
+                                        <div class="d-flex align-items-center" cdkDragHandle>
+                                            <h6 class="fw-bold text-harvest-gold m-0 me-3">Component Layer Lists</h6>
+                                            <button class="btn btn-flat btn-sm text-white border-0 ms-auto me-3 p-1" title="Save"><i class="fa fa-save"></i></button>
+                                            <button class="btn btn-flat btn-sm text-white border-0 p-1" title="Minimize" (click)=" toggleOperationalLayerListsCollapse();resetPosition(draggableOperationalLayer);" #operationalLayerListsBtn><i class="fa fa-x-minimize"></i></button>
+                                        </div>
+                                        <ul class="nav flex-column flex-grow-1 overflow-auto flex-nowrap collapse show mt-2 h-100" #operationalLayerListsCollapse [ngClass]="{'d-none':!selectedLayerList.length}">
+                                            <li *ngFor="let category of selectedLayerList; let j = index" class="nav-item">
+                                                <ng-container *ngIf="category&&category.items.length">
+                                                    <a class="nav-link text-white bg-white bg-opacity-10 my-1" data-bs-toggle="collapse" href="#{{category.id}}SubMenu" role="button" aria-expanded="false" [attr.aria-controls]="category.id + 'SubMenu'">
+                                                        <small class="fw-bold" remSize [fs]="11">
+                                                            <i class="fa me-3" [ngClass]="{'fa-chevron-up': category.isExpanded, 'fa-chevron-down': !category.isExpanded}"></i>
+                                                            {{ category.name }} ({{ category.items.length }})
+                                                        </small>
+                                                    </a>
+                                                    <div class="collapse ps-3" [ngClass]="{'show':category.isExpanded}" [id]="category.id + 'SubMenu'" (show.bs.collapse)="onCollapseToggle(category, true)" (hide.bs.collapse)="onCollapseToggle(category, false)">
+                                                        <ul class="nav flex-column">
+                                                            <li *ngFor="let subCategory of category.items; let k = index" class="nav-item">
+                                                                <div class="nav-link text-white d-flex align-items-center mb-1 px-0 border-bottom border-dark">
+                                                                    <div class="form-check m-0">
+                                                                        <input class="form-check-input bg-transparent outline-none border-lighter" type="checkbox" (change)="showHideLayer($event,subCategory)" [attr.name]="subCategory.name" [attr.service_id]="subCategory.service_id" [id]="'check-'+subCategory.id" value="">
+                                                                        <label class="form-check-label not-link text-decoration-none text-lighter d-none" [for]="'check-' + subCategory.id">
+                                                                            <small class="fw-bold" remSize [fs]="11">{{ subCategory.name }}</small>
+                                                                        </label>
+                                                                        <a class=" form-check-label not-link text-decoration-none text-lighter" data-bs-toggle="collapse" href="#{{subCategory.id}}" role="button" aria-expanded="false" [attr.aria-controls]="subCategory.id">
+                                                                            <small class="fw-bold" remSize [fs]="11">{{ subCategory.name }}
+                                                                            </small>
+                                                                        </a>
+                                                                    </div>
+                                                                </div>
+
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </ng-container>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--  -->
+
+                        </div>
+
+                    </div>
+                </div>
+                <div remSize [ps]="110" class="pb-2 pe-auto">
+                    <div class="form-check form-switch">
+                        <label class="form-check-label" for="baseMapCheckbox">Base Map</label>
+                        <input class="form-check-input" type="checkbox" id="baseMapCheckbox" (change)="onBasemapOnOff($event)" checked>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="position-absolute top-0 end-0 pe-none w-100 d-flex justify-content-start flex-column h-100-vh pt-5">
+            <div class="flex-grow-1 position-relative d-flex flex-column mt-5">
+                <div class="position-absolute d-flex flex-column h-100 w-100 pt-3">
+                    <div class="flex-grow-1 position-relative d-flex flex-column h-100 m-2">
+                        <div class="collapse bg-darker z-1 p-3 rounded-4 shadow max-h-100-p pe-auto position-absolute top-0 end-0"
+                            remSize [maxWPX]="355" [wPX]="355" #information [ngClass]="{'h-100':showAllInformation}">
+                            <div class="d-flex flex-column h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <h6 class="fw-bold text-harvest-gold m-0 me-3">{{layer_name}}</h6>
+                                    <button (click)="toggleInformation(); reset_info_button_click();"
+                                        class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+                                </div>
+                                <!-- <select id="layer_info_dd" class="form-select mb-3 fw-bold relative-error"
+                                    (change)="get_layer_info_from_dd($event)">
+                                    <option *ngFor="let layer of clicked_layers_on_map"
+                                        [value]="layer.graphic.attributes['OBJECTID']">{{
+                                        layer.layer.source.sourceJSON.name }}
+                                    </option>
+                                </select> -->
+                                <div class="d-flex flex-column flex-grow-1 overflow-auto flex-nowrap">
+                                    <table id="excel-table"
+                                        class="table table-bordered table-dark m-0 table-responsive">
+                                        <tbody>
+                                            <ng-container
+                                                *ngFor="let option of info_value_of_layer | slice: 0:(showAllInformation ? info_value_of_layer.length : 5); index as i">
+                                                <tr class="align-middle">
+                                                    <ng-container
+                                                        *ngIf="option.key === 'ATTACHMENT'; else nonAttachment">
+                                                        <th scope="row" remSize [fs]="12"><small>{{ option.key
+                                                                }}</small></th>
+                                                        <!-- <td><small>{{ option.value }}</small></td> -->
+                                                        <!-- <td><small *ngIf="option.value!='' && option.value!=' ' && option.value != null"><a
+                                                                    (click)="downloadLayerInfoFile(option.value)"
+                                                                    target="_blank"><small>Link</small></a></small>
+                                                        </td> -->
+                                                    </ng-container>
+                                                    <ng-template #nonAttachment>
+                                                        <th scope="row" remSize [fs]="12"><small>{{ option.key
+                                                                }}</small></th>
+                                                        <td><small>{{ option.value }}</small></td>
+                                                    </ng-template>
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="d-flex align-items-center mt-2">
+                                    <button #toggleInformationLargeBtn class="d-none"></button>
+                                    <button class="btn btn-sm border-0 outline-none mx-auto fw-bold"
+                                        (click)="showAllInformation = !showAllInformation;"
+                                        [ngClass]="{'btn-harvest-gold':showAllInformation,'btn-danger':!showAllInformation}">
+                                        {{ showAllInformation ? 'Read Less' : 'Read More' }}<i class="fa ms-2"
+                                            [ngClass]="{'fa-chevron-up':showAllInformation,'fa-chevron-down':!showAllInformation}"></i>
+                                    </button>
+                                </div>
+
+                                <!-- <div class="d-flex align-items-center mt-2">
+                                    <a (click)="download_layer_info(layer_name);false"
+                                        class="text-real-blue text-decoration-none fw-bold" href="#">Download</a>
+                                    <span class="text-real-blue mx-3">|</span>
+                                    <a href="#" (click)="feedbackModal();false"
+                                        class="text-real-blue text-decoration-none fw-bold">Feedback</a>
+                                    <ng-container *ngIf="user_role_id == 5">
+                                        <button
+                                            class="btn btn-outline-harvest-gold border-0 rounded-circle d-flex align-items-center justify-content-center p-0 ms-auto"
+                                            title="Edit Feature" remSize [wPX]="30" [hPX]="30"
+                                            (click)="substationModal()" type="button"><i
+                                                class="fa fa-x-edit"></i></button>
+                                    </ng-container>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Modal Measurement Tools -->
+    <div class="modal fade bg-transparent pe-none" #measurementModal tabindex="-1" aria-labelledby="measurementModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" remSize [maxWPX]="380">
+            <div class="modal-content rounded-3 bg-transparent shadow pe-auto" cdkDrag cdkDragBoundary="body" #draggableToolsModal="cdkDrag">
+                <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2" cdkDragHandle>
+                    <h6 class="m-0 text-truncate me-3">Measurement Tools</h6>
+                    <!-- <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center" remSize [wPX]="20" [hPX]="20" (click)="resetPosition(draggableToolsModal)"><small><i class="fa fa-x-minimize"></i></small></button> -->
+                    <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center" id="measurement_pop_close_btn" remSize [wPX]="20" [hPX]="20" (click)="toggleMeasurementModal()"><small><i class="fa fa-x-close"></i></small></button>
+                </div>
+                <div [class]="'modal-body bg-white d-flex flex-column align-items-center justify-content-center p-0' | themeSwitch">
+                    <ul class="nav nav-tabs simple w-100 d-flex flex-row" id="toolsTabs" role="tablist">
+                        <!-- <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link rounded-0" id="drawing-tab" data-bs-toggle="tab" href="#drawing"
+                                role="tab" aria-controls="drawing" aria-selected="true">Drawing</a>
+                        </li> -->
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link  rounded-0 active" id="measurement-tab" data-bs-toggle="tab" href="#measurement" role="tab" aria-controls="measurement" aria-selected="false">Measurement</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content w-100 p-3" id="toolsTabsContent">
+                        <!--
+                        <div class="tab-pane fade show active" id="drawing" role="tabpanel" aria-labelledby="drawing-tab">
+                        </div> 
+                        -->
+                        <div class="tab-pane fade show active" id="measurement" role="tabpanel" aria-labelledby="measurement-tab">
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2" id="area" (click)="measure_area()" data-bs-placement="bottom" data-bs-html="true" data-bs-toggle="tooltip" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Measure Area'" remSize [wPX]="30" [hPX]="30"><i class="fa fa-x-scale-point"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2" id="line" (click)="measure_distance()" data-bs-placement="bottom" data-bs-html="true" data-bs-toggle="tooltip" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Measure Length'" remSize [wPX]="30" [hPX]="30"><i class="fa fa-x-measurement"></i></button>
+                                <!-- <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2" (click)="measure_angle()" data-bs-placement="bottom" data-bs-html="true" data-bs-toggle="tooltip" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Angle'" remSize [wPX]="30" [hPX]="30"><i class="fa fa-x-angle"></i></button> -->
+                                <button class="btn btn-harvest-gold btn-fix border-light shadow ms-auto text-white" id="erase_drawn_feature" (click)="clear_measurement()" data-bs-placement="bottom" data-bs-html="true" data-bs-toggle="tooltip" data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Eraser'" remSize [wPX]="30" [hPX]="30"><i
+                                        class="fa fa-x-eraser"></i></button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal SpecialTools -->
+    <!-- <div class="modal fade bg-transparent pe-none" #specialToolsModal tabindex="-1"
+        aria-labelledby="specialToolsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" remSize [maxWPX]="380">
+            <div class="modal-content rounded-3 bg-transparent shadow pe-auto" cdkDrag cdkDragBoundary="body"
+                #draggableSpecialToolsModal="cdkDrag">
+                <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2" cdkDragHandle>
+                    <h6 class="m-0 text-truncate me-3">Special Tools</h6>
+                    <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+                        remSize [wPX]="20" [hPX]="20" (click)="resetPosition(draggableSpecialToolsModal)"><small><i
+                                class="fa fa-x-minimize"></i></small></button>
+                    <button class="btn btn-flat ms-2 text-white p-0 d-flex align-items-center justify-content-center"
+                        id="btn_special_btn" remSize [wPX]="20" [hPX]="20" (click)="toggleSpecialToolsModal()"><small><i
+                                class="fa fa-x-close"></i></small></button>
+                </div>
+                <div
+                    [class]="'modal-body bg-white d-flex flex-column align-items-center justify-content-center p-0' | themeSwitch">
+                    <ul class="nav nav-tabs simple w-100 d-flex flex-row" id="specialToolsTabs" role="tablist">
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link rounded-0 active" id="analytical-tab" data-bs-toggle="tab"
+                                href="#analytical" role="tab" aria-controls="analytical"
+                                aria-selected="true">Analytical</a>
+                        </li>
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link  rounded-0 " id="power-tab" data-bs-toggle="tab" href="#power" role="tab"
+                                aria-controls="power" aria-selected="false">Power</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content w-100 p-3" id="specialToolsTabsContent">
+                        <div class="tab-pane fade show active" id="analytical" role="tabpanel"
+                            aria-labelledby="analytical-tab">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Proximity Analyzer'" remSize [wPX]="30" [hPX]="30"
+                                    (click)="toggleProximityAnalysisCollapse();" #proximityAnalysisBtn><i
+                                        class="fa fa-x-proximity-analyzer"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Buffer Analysis'" remSize [wPX]="30" [hPX]="30"
+                                    (click)="toggleBufferAnalysisCollapse();" #bufferAnalysisBtn><i
+                                        class="fa fa-x-buffer-analysis"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Query Builder'" remSize [wPX]="30" [hPX]="30"
+                                    (click)="toggleQueryBuilderCollapse();" #queryBuilderBtn><i
+                                        class="fa fa-x-query-builder"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Co-ordinate to Search'" remSize [wPX]="30" [hPX]="30"
+                                    (click)="toggleCoordinateToSearchCollapse();" #coordinateToSearchBtn><i
+                                        class="fa fa-x-co-ordinate-conversion"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Spatial Analysis'" remSize [wPX]="30" [hPX]="30"
+                                    (click)="toggleSpatialAnalysisCollapse();" #spatialAnalysisBtn><i
+                                        class="fa fa-x-spatial-analysis"></i></button>
+                                <button class="btn btn-harvest-gold btn-fix border-light shadow m-2 ms-auto text-white"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Eraser'" remSize [wPX]="30" [hPX]="30"><i
+                                        class="fa fa-x-eraser"></i></button>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="power" role="tabpanel" aria-labelledby="power-tab">
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Underground Utility Overlaps'" remSize [wPX]="30" [hPX]="30"
+                                    (click)="toggleUndergroundUtilityOverlapsCollapse();"
+                                    #undergroundUtilityOverlapsBtn><i class="fa fa-x-overlaps"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    (click)="add_ports_building_facilities()"
+                                    [attr.data-bs-title]="'Port Building & Facilities'" remSize [wPX]="30" [hPX]="30"><i
+                                        class="fa fa-x-enterprise"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    (click)="add_land_development_status()"
+                                    [attr.data-bs-title]="'Land Development Status '" remSize [wPX]="30" [hPX]="30"><i
+                                        class="fa fa-x-land"></i></button>
+                                <button class="btn btn-outline-red-purple btn-fix border-light shadow m-2"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    (click)="swipeTool('menu')" [attr.data-bs-title]="'Swipe Tool'" remSize [wPX]="30"
+                                    [hPX]="30" data-bs-dismiss="modal"><i class="fa fa-x-swipe-tool"></i></button>
+                                <button class="btn btn-harvest-gold btn-fix border-light shadow m-2 ms-auto text-white"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                    [attr.data-bs-title]="'Eraser'" remSize [wPX]="30" [hPX]="30"><i
+                                        class="fa fa-x-eraser"></i></button>
+                            </div>
+                            <hr>
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-lapis text-white me-3">Undo</button>
+                                <button class="btn btn-red-purple text-white me-3">Redo</button>
+                                <button class="btn btn-real-blue text-white ms-auto">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+
+    <!-- Modal Feedback -->
+    <!-- <div class="modal fade bg-transparent" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" remSize [maxWPX]="625">
+            <div class="modal-content rounded-3 bg-transparent shadow">
+                <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2">
+                    <h6 class="m-0 text-truncate me-3">Feedback</h6>
+                    <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+                        remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                                class="fa fa-x-minimize"></i></small></button>
+                    <button class="btn btn-flat ms-2 text-white p-0 d-flex align-items-center justify-content-center"
+                        id="feedback_form_close" remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                                class="fa fa-x-close"></i></small></button>
+                </div>
+                <div
+                    [class]="'modal-body bg-white d-flex flex-column align-items-center justify-content-center p-0' | themeSwitch">
+
+                    <form #feedback_form="ngForm" [formGroup]="feedbackForm" *ngIf="feedbackForm" class="container py-3"
+                        (ngSubmit)="onSubmitFeedback(layer_name , feature_id)">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="feedback-name" class="form-label mb-1">Name</label>
+                                    <input id="feedback-name" type="text" formControlName="name"
+                                        class="form-control relative-error" placeholder="Enter Name">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="feedback-email" class="form-label mb-1">Email</label>
+                                    <input id="feedback-email" type="text" formControlName="email"
+                                        class="form-control relative-error" placeholder="Enter Email">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="feedback-title" class="form-label mb-1">Title</label>
+                                    <input id="feedback-title" type="text" formControlName="title"
+                                        class="form-control relative-error" placeholder="Enter Title">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="feedback-message" class="form-label mb-1">Message</label>
+                                    <textarea id="feedback-message" formControlName="message"
+                                        class="form-control relative-error" placeholder="Enter Message"
+                                        rows="5"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="feedback-reason" class="form-label mb-1">Reason</label>
+                                    <textarea id="feedback-reason" formControlName="reason"
+                                        class="form-control relative-error" placeholder="Enter Reason"
+                                        rows="5"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="feedback-attachment" class="form-label mb-1">Attachment</label>
+                                    <file-upload (change)="get_feedback_img($event)" id="feedback-attachment"
+                                        formControlName="attachment" [multiple]="false"
+                                        [acceptedFileTypes]="['.jpg', '.pdf']" (change)="false"></file-upload>
+                                    
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="d-flex align-items-center justify-content-end">
+                                    <button class="btn btn-red-purple text-white" type="submit"
+                                        [disabled]="!feedback_form.form.valid">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+
+    <!-- Modal Substation -->
+    <!-- <div class="modal fade bg-transparent" id="substationModal" tabindex="-1" aria-labelledby="substationModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" remSize [maxWPX]="625">
+            <div class="modal-content rounded-3 bg-transparent shadow">
+                <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2">
+                    <h6 class="m-0 text-truncate me-3">Edit Substation</h6>
+                    <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+                        remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                                class="fa fa-x-minimize"></i></small></button>
+                    <button class="btn btn-flat ms-2 text-white p-0 d-flex align-items-center justify-content-center"
+                        id="info_pop_close_btn" remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                                class="fa fa-x-close"></i></small></button>
+                </div>
+                <div
+                    [class]="'modal-body bg-white d-flex flex-column align-items-center justify-content-center p-0' | themeSwitch">
+
+                    <form [formGroup]="substationForm" *ngIf="substationForm" class="container py-3">
+                        <div class="row g-3">
+                            <div class="row g-3">
+                                <ng-container *ngFor="let option of info_value_of_layer; index as i">
+                                    <div *ngIf="option.key != 'OBJECTID'" class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="{{option.key}}" class="form-label mb-1">{{option.key}}</label>
+                                            <input id="{{option.key}}" type="{{option.type}}" [value]="option.value"
+                                                class="form-control relative-error" placeholder="Enter Substation Code"
+                                                required>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+
+                           
+                            <div class="col-12">
+                                <div class="d-flex align-items-center justify-content-end">
+                                    <button class="btn btn-real-blue text-white"
+                                        (click)="save_featureinfo(gis_layer_id_for_edit_feature , gis_layer_name_for_edit_feature)"
+                                        type="submit">Send for Validation</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div> -->

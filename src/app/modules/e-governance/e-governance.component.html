@@ -1,0 +1,1046 @@
+<div class="container-fluid bg-lighter min-h-100-vh d-flex flex-column p-0">
+    <div class="pt-3 px-3">
+        <button class="btn btn-flat fw-bold mt-1 mb-2 px-0"
+            [routerLink]="project_id == 224 ? '/khavda-plan' : '/project-plan'">
+            <i class="fa fa-angle-left me-2"></i>Project Site
+        </button>
+    </div>
+
+    <div [class]="'d-flex flex-column align-items-center justify-content-center m-3 flex-grow-1 mt-0' | themeSwitch">
+        <ul class="nav nav-tabs d-flex flex-row me-auto" role="tablist">
+            <li class="nav-item flex-grow-1 text-center me-3" role="presentation">
+                <a class="nav-link rounded-2 border-0 rounded-bottom-0 shadow"
+                data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                [attr.data-bs-title]="'Contract'" [ngClass]="{'active': activeTab === 'contract'}" (click)="setActiveTab('contract')"
+                id="contract-tab" role="tab"><i class="fa fa-lock me-2 text-success"></i>Contract</a>
+            </li>
+            <li class="nav-item flex-grow-1 text-center me-3" role="presentation">
+                <a class="nav-link rounded-2 border-0 rounded-bottom-0 shadow"
+                data-bs-toggle="tooltip"
+                data-bs-placement="bottom" data-bs-html="true"
+                data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                [attr.data-bs-title]="'Statutory'"
+                    [ngClass]="{'active': activeTab === 'statutory'}" (click)="setActiveTab('statutory')"
+                    id="statutory-tab" role="tab">Statutory</a>
+            </li>
+            <li class="nav-item flex-grow-1 text-center me-3" role="presentation">
+                <a class="nav-link rounded-2 border-0 rounded-bottom-0 shadow"
+                data-bs-toggle="tooltip"
+                data-bs-placement="bottom" data-bs-html="true"
+                data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                [attr.data-bs-title]="'User Manual'"
+                    [ngClass]="{'active': activeTab === 'userManual'}" (click)="setActiveTab('userManual')"
+                    id="userManual-tab" role="tab">User Manual</a>
+            </li>
+            <li class="nav-item flex-grow-1 text-center me-3" role="presentation">
+                <a class="nav-link rounded-2 border-0 rounded-bottom-0 shadow"
+                data-bs-toggle="tooltip"
+                data-bs-placement="bottom" data-bs-html="true"
+                data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                [attr.data-bs-title]="'As-Built'"
+                    [ngClass]="{'active': activeTab === 'asBuilt'}" (click)="setActiveTab('asBuilt')" id="as-built-tab"
+                    role="tab">As-Built</a>
+            </li>
+        </ul>
+
+        <div class="bg-white tab-content w-100 p-3 flex-grow-1 overflow-auto z-1 d-flex flex-column rounded-bottom-3">
+            <div *ngIf="activeTab === 'contract'" class="tab-pane flex-grow-1 d-flex flex-column fade show active"
+                id="contract" role="tabpanel">
+                <form [formGroup]="filterContractForm">
+                    <div class="row g-3">
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select [(ngModel)]="category_name_contract" class="form-select form-select-sm" formControlName="category" id="category">
+                                    <option value="" selected>Select Category</option>
+                                    <option value="Construction">Construction</option>
+                                    <option value="Dredging & Reclamation">Dredging & Reclamation</option>
+                                    <option value="Equipments">Equipments</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select [(ngModel)]="document_type_contract" class="form-select form-select-sm" formControlName="document_type"
+                                    id="document_type">
+                                    <option value="" selected>Select Document Type</option>
+                                    <option value="EPC">EPC</option>
+                                    <option value="Service Contract">Service Contract</option>
+                                    <option value="Supply Contract">Supply Contract</option>
+                                    <option value="Pilot Boat Contract">Pilot Boat Contract</option>
+                                    <option value="Tug Boats Contract">Tug Boats Contract</option>
+                                    <option value="Mooring Boats Purchase Contract">Mooring Boats Purchase Contract
+                                    </option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-sm btn-real-blue text-white"
+                                (click)="searchContract()">Search</button>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-sm btn-real-blue text-white"
+                                (click)="fetch_egovernance_contract()">Clear Filter</button>
+                        </div>
+                    </div>
+                </form>
+                <hr>
+                <div class="d-flex pb-3">
+                    <button class="btn btn-sm btn-real-blue text-white me-auto" (click)="addContractDialog()"><i
+                            class="fa fa-plus me-2"></i>Add</button>
+                    <button (click)="exportToPDF('contract')" class="btn btn-sm btn-lighter ms-3"><i
+                            class="fa fa-file-pdf-o me-2"></i>Export to PDF</button>
+                    <button (click)="exportToExcelContractGrid('normal_grid')" class="btn btn-sm btn-lighter ms-3"><i
+                            class="fa fa-file-excel-o me-2"></i>Export to Excel</button>
+                    <div class="form-group ms-3">
+                        <input (input)="onSearchContract($event)" type="text" class="form-control form-control-sm"
+                            placeholder="Search in all Columns...">
+                    </div>
+                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-3"><i class="fa fa-x-import"></i></button> -->
+                </div>
+                <div class="flex-grow-1 border position-relative">
+                    <div class="position-absolute h-100 w-100 overflow-auto">
+                        <!-- Place Grid Here -->
+                        <kendo-grid [data]="contractGridData" [style.height.%]="100" [pageSize]="pageSizeContract"
+                            [skip]="skipContract" [pageable]="true" (pageChange)="pageChangeContract($event)"
+                            [columnMenu]="{ filter: true }" #contractgrid>
+
+                            <kendo-grid-column field="id" [includeInChooser]="false" title="Id" [hidden]="true"></kendo-grid-column>
+                            <kendo-grid-column [width]="90" field="sr_no" title="Sr No"></kendo-grid-column>
+                            <kendo-grid-column [width]="300" field="document_name" title="Document Name"></kendo-grid-column>
+                            <kendo-grid-command-column [width]="125" title="Versioning">
+                                <ng-template kendoGridCellTemplate let-dataItem>                                    
+                                    <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                        (click)="get_egovernance_record_by_id_contract(dataItem)"><i
+                                            class="fa fa-eye me-2"></i>Versioning</button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                            <kendo-grid-column [width]="300" field="document_description" title="Document Description"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+                            <kendo-grid-column [width]="220" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+                            <kendo-grid-column [width]="130" field="upload_date" title="Upload Date"></kendo-grid-column>
+                            <kendo-grid-column [width]="150" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_department" title="Spoc Department"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>
+                            <!-- <kendo-grid-column field="document" title="Download"></kendo-grid-column> -->
+                            <kendo-grid-column [width]="200" field="document" title="Download">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_statutory(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <a target="_blank" (click)="get_document_egovernance(dataItem.document)" class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold" >{{dataItem.document}}</a>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document" title="Upload">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_contract(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                        (click)="get_egovernance_record_by_id_contract(dataItem)"><i
+                                            class="fa fa-eye me-2"></i>Versioning</button> -->
+                                    <button *ngIf="role_id != 6" class="btn btn-sm btn-real-blue text-white ms-2"
+                                            (click)="fileInputContract.click()"><i
+                                                class="fa fa-plus me-2"></i>Upload Document</button>
+                                    <input #fileInputContract type="file" style="display: none;" (change)="onUploadDocumentContract($event , dataItem)" />
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+                            <!-- <kendo-grid-command-column title="Action">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+
+                                </ng-template>
+                            </kendo-grid-command-column> -->
+                            <kendo-grid-command-column [width]="200" title="Action">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_contract(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                        (click)="get_egovernance_record_by_id_contract(dataItem)"><i
+                                            class="fa fa-eye me-2"></i>Versioning</button> -->
+                                    <button *ngIf="role_id == 1 || role_id == 2 || role_id == 7" class="btn btn-sm btn-real-blue text-white ms-2"
+                                            (click)="delete_egovernance_contract(dataItem)"><i
+                                                class="fa fa-trash me-2"></i>Delete</button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+
+
+
+                            <kendo-grid-excel fileName="Contract.xlsx"></kendo-grid-excel>
+                            <kendo-grid-pdf [paperSize]="['50cm', '130cm']" fileName="Contract.pdf" [allPages]="true" 
+                                [repeatHeaders]="true" [landscape]="true">
+
+                                <kendo-grid-column [width]="90" field="sr_no" title="Sr No"></kendo-grid-column>
+                                <kendo-grid-column [width]="300" field="document_name" title="Document Name"></kendo-grid-column>
+                                <kendo-grid-column [width]="300" field="document_description" title="Document Description"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+                                <kendo-grid-column [width]="220" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+                                <kendo-grid-column [width]="130" field="upload_date" title="Upload Date"></kendo-grid-column>
+                                <kendo-grid-column [width]="150" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="spoc_department" title="Spoc Department"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>
+                                <!-- <kendo-grid-column field="document" title="Download"></kendo-grid-column> -->
+                                <kendo-grid-column [width]="200" field="document" title="Download"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+
+                                <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm"
+                                    bottom="2cm"></kendo-grid-pdf-margin>
+
+                                <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                    <div class="page-template">
+                                        <div class="header">
+                                            <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+                                        </div>
+                                        <div class="footer">
+                                            Page {{ pageNum }} of {{ totalPages }}
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-pdf>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="activeTab === 'statutory'" class="tab-pane flex-grow-1 d-flex flex-column fade show active"
+                id="statutory" role="tabpanel">
+                <form [formGroup]="filterStatutoryForm">
+                    <div class="row g-3">
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select [(ngModel)]="category_name_statutory" class="form-select form-select-sm" formControlName="category" id="category">
+                                    <option value="" selected>Select Category</option>
+                                    <option value="Environment">Environment</option>
+                                    <option value="Project (Construction)">Project (Construction)</option>
+                                    <option value="Project">Project</option>
+                                    <option value="Marine">Marine</option>
+                                    <option value="Security">Security</option>
+                                    <option value="Customs">Customs</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select [(ngModel)]="document_type_statutory" class="form-select form-select-sm" formControlName="document_type"
+                                    id="document_type">
+                                    <option value="" selected>Select Document Type</option>
+                                    <option value="Regulatory">Regulatory</option>
+                                    <option value="Other Permissions">Other Permissions</option>
+                                    <option value="Marine">Marine</option>
+                                    <option value="Regulatory">Regulatory</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-sm btn-real-blue text-white"
+                                (click)="searchStatutory()">Search</button>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-sm btn-real-blue text-white"
+                                (click)="fetch_egovernance_statutory()">Clear Filter</button>
+                        </div>
+                    </div>
+                </form>
+                <hr>
+                <div class="d-flex pb-3">
+                    <button class="btn btn-sm btn-real-blue text-white me-auto" (click)="addStatutoryDialog()"><i
+                            class="fa fa-plus me-2"></i>Add</button>
+                    <button (click)="exportToPDF('statutory')" class="btn btn-sm btn-lighter ms-3"><i
+                            class="fa fa-file-pdf-o me-2"></i>Export to PDF</button>
+                    <button (click)="exportToExcelStatutoryGrid('normal_statutory')" class="btn btn-sm btn-lighter ms-3"><i
+                            class="fa fa-file-excel-o me-2"></i>Export to Excel</button>
+                    <div class="form-group ms-3">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search in all Columns...">
+                    </div>
+                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-3"><i class="fa fa-x-import"></i></button> -->
+                </div>
+                <div class="flex-grow-1 border position-relative">
+                    <div class="position-absolute overflow-auto h-100 w-100">
+                        <!-- Place Grid Here -->
+                        <kendo-grid [data]="statutoryGridData" [style.height.%]="100" [pageSize]="pageSizeStatutory"
+                            [skip]="skipStatutory" [pageable]="true" (pageChange)="pageChangeStatutory($event)"
+                            [columnMenu]="{ filter: true }" #statutorygrid> <kendo-grid-column field="id" title="Id"
+                                [hidden]="true"></kendo-grid-column>
+                            <kendo-grid-column [width]="90" field="sr_no" title="Sr No"></kendo-grid-column>
+                            <kendo-grid-column [width]="300" field="document_name" title="Document Name"></kendo-grid-column>
+                            <kendo-grid-command-column [width]="125" title="Versioning">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                    (click)="get_egovernance_record_by_id_statutory(dataItem)"><i
+                                        class="fa fa-eye me-2"></i>Versioning</button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                            <kendo-grid-column [width]="300" field="document_description" title="Document Description"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+                            <kendo-grid-column [width]="220" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+                            <kendo-grid-column [width]="130" field="upload_date" title="Upload Date"></kendo-grid-column>
+                            <kendo-grid-column [width]="150" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                            <!-- <kendo-grid-column field="spoc_department" title="Spoc Department"></kendo-grid-column> -->
+                            <kendo-grid-column [width]="200" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>
+                            <!-- <kendo-grid-column field="document" title="Download"></kendo-grid-column> -->
+                            <kendo-grid-column [width]="200" field="document" title="Download">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_statutory(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <a class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="get_document_egovernance(dataItem.document)">{{dataItem.document}}</a>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document" title="Upload">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_contract(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                        (click)="get_egovernance_record_by_id_contract(dataItem)"><i
+                                            class="fa fa-eye me-2"></i>Versioning</button> -->
+                                    <button *ngIf="role_id != 6" class="btn btn-sm btn-real-blue text-white ms-2"
+                                            (click)="fileInputStatutory.click()"><i
+                                                class="fa fa-plus me-2"></i>Upload Document</button>
+                                    <input #fileInputStatutory type="file" style="display: none;" (change)="onUploadDocumentStatutory($event , dataItem)" />
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                            <kendo-grid-column [width]="200"  field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+                            <!-- <kendo-grid-command-column title="Action">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+
+                                </ng-template>
+                            </kendo-grid-command-column> -->
+                            <kendo-grid-command-column title="Action">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_statutory(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                    (click)="get_egovernance_record_by_id_statutory(dataItem)"><i
+                                        class="fa fa-eye me-2"></i>Versioning</button> -->
+                                        <button class="btn btn-sm btn-real-blue text-white ms-2" *ngIf="role_id == 1 || role_id == 2 || role_id == 7" 
+                                        (click)="delete_egovernance_statutory(dataItem)"><i
+                                            class="fa fa-trash me-2"></i>Delete</button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+
+
+                            <kendo-grid-excel fileName="Statutory.xlsx"></kendo-grid-excel>
+                            <kendo-grid-pdf [paperSize]="['50cm', '130cm']" fileName="Statutory.pdf" [allPages]="true" paperSize="A2"
+                                [repeatHeaders]="true" [landscape]="true">
+
+                                <kendo-grid-column [width]="90" field="sr_no" title="Sr No"></kendo-grid-column>
+                                <kendo-grid-column [width]="300" field="document_name" title="Document Name"></kendo-grid-column>
+                                <kendo-grid-column [width]="300" field="document_description" title="Document Description"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+                                <kendo-grid-column [width]="220" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+                                <kendo-grid-column [width]="130" field="upload_date" title="Upload Date"></kendo-grid-column>
+                                <kendo-grid-column [width]="150" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="document" title="Download"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                                <kendo-grid-column [width]="200"  field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+                                <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm"
+                                    bottom="2cm"></kendo-grid-pdf-margin>
+
+                                <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                    <div class="page-template">
+                                        <div class="header">
+                                            <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+                                        </div>
+                                        <div class="footer">
+                                            Page {{ pageNum }} of {{ totalPages }}
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-pdf>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="activeTab === 'userManual'" class="tab-pane flex-grow-1 d-flex flex-column fade show active"
+                id="userManual" role="tabpanel">
+                <form>
+                    <div class="row g-3">
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select class="form-select form-select-sm">
+                                    <option value="" disabled selected>Select Document Type</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-sm btn-real-blue text-white">Search</button>
+                        </div>
+                    </div>
+                </form>
+                <hr>
+                <div class="d-flex pb-3">
+                    <div class="form-group ms-auto">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search in all Columns...">
+                    </div>
+                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-3"><i class="fa fa-x-import"></i></button> -->
+                </div>
+                <div class="flex-grow-1 border position-relative">
+                    <div class="position-absolute overflow-auto h-100 w-100">
+                        <!-- Place Grid Here -->
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="activeTab === 'asBuilt'" class="tab-pane flex-grow-1 d-flex flex-column fade show active"
+                id="asBuilt" role="tabpanel">
+
+                <form>
+                    <div class="row g-3">
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select class="form-select form-select-sm">
+                                    <option value="" disabled selected>Select Category</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-3">
+                            <div class="form-group">
+                                <select class="form-select form-select-sm">
+                                    <option value="" disabled selected>Select Document Type</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-sm btn-real-blue text-white">Search</button>
+                        </div>
+                    </div>
+                </form>
+                <hr>
+                <div class="d-flex pb-3">
+                    <div class="form-group ms-auto">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search in all Columns...">
+                    </div>
+                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-3"><i class="fa fa-x-import"></i></button> -->
+                </div>
+                <div class="flex-grow-1 border position-relative">
+                    <div class="position-absolute overflow-auto h-100 w-100">
+                        <!-- Place Grid Here -->
+                         <kendo-grid
+[data]="asBuiltGridData"
+[style.height.%]="100"
+[pageSize]="pageSizeAsBuilt"
+[skip]="skipAsBuilt"
+[pageable]="true"
+(pageChange)="pageChangeAsBuilt($event)"
+[columnMenu]="{ filter: true }"
+#asbuiltgrid>
+
+<kendo-grid-column field="id" title="Id" [hidden]="true"></kendo-grid-column>
+
+<kendo-grid-column [width]="90" field="sr_no" title="Sr No"></kendo-grid-column>
+
+<kendo-grid-column [width]="120" field="plot_no" title="Plot No"></kendo-grid-column>
+
+<kendo-grid-column [width]="150" field="block_no" title="Block No"></kendo-grid-column>
+
+<kendo-grid-column [width]="350" field="file_name" title="File Name"></kendo-grid-column>
+
+<kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+
+<kendo-grid-column [width]="200" field="layer" title="Layer"></kendo-grid-column>
+
+<kendo-grid-column [width]="220" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+
+<kendo-grid-column [width]="200" field="upload_date" title="Upload Date"></kendo-grid-column>
+
+<kendo-grid-column [width]="200" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+
+<kendo-grid-column [width]="250" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>
+
+
+<!-- Download -->
+<kendo-grid-column [width]="200" field="document" title="Download">
+<ng-template kendoGridCellTemplate let-dataItem>
+<a class="custom-link"
+(click)="get_document_egovernance(dataItem.document)">
+{{dataItem.document}}
+</a>
+</ng-template>
+</kendo-grid-column>
+
+
+<!-- Upload -->
+<kendo-grid-column [width]="200" title="Upload">
+<ng-template kendoGridCellTemplate let-dataItem>
+
+<button *ngIf="role_id != 6"
+class="btn btn-sm btn-real-blue text-white"
+(click)="fileInputAsBuilt.click()">
+
+<i class="fa fa-plus me-2"></i>Upload Document
+</button>
+
+<input #fileInputAsBuilt
+type="file"
+style="display:none"
+(change)="onUploadDocumentAsBuilt($event,dataItem)"/>
+
+</ng-template>
+</kendo-grid-column>
+
+
+<kendo-grid-column [width]="200" field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+
+<kendo-grid-column [width]="250" field="remarks" title="Remarks"></kendo-grid-column>
+
+<kendo-grid-excel fileName="AsBuilt.xlsx"></kendo-grid-excel>
+
+</kendo-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Add Contract -->
+<div class="modal fade" id="addContractModal" tabindex="-1" aria-labelledby="addContractModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form class="modal-content rounded-4" [formGroup]="addContractForm" *ngIf="addContractForm" #addContract="ngForm">
+            <div class="modal-header d-flex py-1 align-items-center">
+                <h6 class="m-0 text-truncate me-3 fw-bold">Add Contract</h6><button
+                    class="btn btn-flat ms-auto text-darker" data-bs-dismiss="modal" id="close-contract-popup"><i
+                        class="fa fa-close"></i></button>
+            </div>
+            <div [class]="'modal-body' | themeSwitch">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="sr_no" class="form-label">Sr No</label>
+                            <input type="number" formControlName="sr_no" id="sr_no" class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="document_name" class="form-label">Document Name</label>
+                            <input type="text" formControlName="document_name" id="document_name"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="authority" class="form-label">Authority</label>
+                            <input type="text" formControlName="authority" id="authority"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="category" class="form-label">Category</label>
+                            <!-- <input type="text" formControlName="category" id="category" class="form-control relative-error"> -->
+                            <select class="form-control relative-error" formControlName="category" id="category">
+                                <option value="" selected>Select Category</option>
+                                <option value="Construction">Construction</option>
+                                <option value="Dredging & Reclamation">Dredging & Reclamation</option>
+                                <option value="Equipments">Equipments</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="document_type" class="form-label">Document Type</label>
+                            <!-- <input type="text" formControlName="document_type" id="document_type" class="form-control relative-error"> -->
+                            <select class="form-control relative-error" formControlName="document_type"
+                                id="document_type">
+                                <option value="" selected>Select Document Type</option>
+                                <option value="EPC">EPC</option>
+                                <option value="Service Contract">Service Contract</option>
+                                <option value="Supply Contract">Supply Contract</option>
+                                <option value="Pilot Boat Contract">Pilot Boat Contract</option>
+                                <option value="Tug Boats Contract">Tug Boats Contract</option>
+                                <option value="Mooring Boats Purchase Contract">Mooring Boats Purchase Contract</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="document_date" class="form-label">Document Date Obtained</label>
+                            <input type="date" formControlName="document_date" id="document_date"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="upload_date" class="form-label">Upload Date</label>
+                            <input type="date" formControlName="upload_date" id="upload_date"
+                                class="form-control relative-error">  [format]="'DD-MM-YYYY'"
+                        </div>
+                    </div> -->
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="spoc_name" class="form-label">SPOC Name</label>
+                            <input type="text" formControlName="spoc_name" id="spoc_name"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="spoc_department" class="form-label">SPOC Department</label>
+                            <input type="text" formControlName="spoc_department" id="spoc_department"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group position-relative">
+                            <label for="document_description" class="form-label">Document Description</label>
+                            <textarea formControlName="document_description" id="document_description"
+                                class="form-control relative-error" rows="5"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="spoc_email" class="form-label">SPOC Email ID</label>
+                            <input type="email" formControlName="spoc_email" id="spoc_email"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="attachment" class="form-label">Attachment</label>
+                            <file-upload class=" relative-error" formControlName="attachment" [multiple]="false"
+                                [acceptedFileTypes]="['.jpg', '.jpeg', '.png', '.pdf']" 
+                                (change)="onChangeContractFile($event)"></file-upload>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group position-relative">
+                            <label for="remarks" class="form-label">Remarks</label>
+                            <textarea formControlName="remarks" id="remarks" class="form-control relative-error"
+                                rows="5"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" [disabled]="!addContract.form.valid" class="btn btn-red-purple ms-auto" (click)="onContractSubmit()">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Modal Add Statutory -->
+<div class="modal fade" id="addStatutoryModal" tabindex="-1" aria-labelledby="addStatutoryModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form class="modal-content rounded-4" [formGroup]="addStatutoryForm" *ngIf="addStatutoryForm" #addStatutory_form = "ngForm">
+            <!-- (ngSubmit)="onStatutorySubmit()" -->
+            <div class="modal-header d-flex py-1 align-items-center">
+                <h6 class="m-0 text-truncate me-3 fw-bold">Add Statutory</h6><button
+                    class="btn btn-flat ms-auto text-darker" data-bs-dismiss="modal" id="close-statutory-popup"><i
+                        class="fa fa-close"></i></button>
+            </div>
+            <div [class]="'modal-body' | themeSwitch">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="sr_no" class="form-label">Sr No</label>
+                            <input type="number" formControlName="sr_no" id="sr_no" class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="document_name" class="form-label">Document Name</label>
+                            <input type="text" formControlName="document_name" id="document_name"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="authority" class="form-label">Authority</label>
+                            <input type="text" formControlName="authority" id="authority"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="category" class="form-label">Category</label>
+                            <!-- <input type="text" formControlName="category" id="category" class="form-control relative-error"> -->
+                            <select class="form-control relative-error" formControlName="category" id="category">
+                                <option value="" selected>Select Category</option>
+                                <option value="Environment">Environment</option>
+                                <option value="Project (Construction)">Project (Construction)</option>
+                                <option value="Project">Project</option>
+                                <option value="Marine">Marine</option>
+                                <option value="Security">Security</option>
+                                <option value="Customs">Customs</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="document_type" class="form-label">Document Type</label>
+                            <!-- <input type="text" formControlName="document_type" id="document_type" class="form-control relative-error"> -->
+                            <select class="form-control relative-error" formControlName="document_type"
+                                id="document_type">
+                                <option value="" selected>Select Document Type</option>
+                                <option value="Regulatory">Regulatory</option>
+                                <option value="Other Permissions">Other Permissions</option>
+                                <option value="Marine">Marine</option>
+                                <option value="Regulatory">Regulatory</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="document_date" class="form-label">Document Date Obtained</label>
+                            <input type="date" formControlName="document_date" id="document_date"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="upload_date" class="form-label">Upload Date</label>
+                            <input type="date" formControlName="upload_date" id="upload_date"
+                                class="form-control relative-error"> 
+                        </div>
+                    </div> -->
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="spoc_name" class="form-label">SPOC Name</label>
+                            <input type="text" formControlName="spoc_name" id="spoc_name"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group position-relative">
+                            <label for="document_description" class="form-label">Document Description</label>
+                            <textarea formControlName="document_description" id="document_description"
+                                class="form-control relative-error" rows="5"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="spoc_email" class="form-label">SPOC Email ID</label>
+                            <input type="email" formControlName="spoc_email" id="spoc_email"
+                                class="form-control relative-error">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group position-relative">
+                            <label for="attachment" class="form-label">Attachment</label>
+                            <file-upload class=" relative-error" formControlName="attachment" [multiple]="false"
+                                [acceptedFileTypes]="['.jpg','.png','.pdf']"
+                                (change)="onChangeStatutoryFile($event)"></file-upload>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group position-relative">
+                            <label for="remarks" class="form-label">Remarks</label>
+                            <textarea formControlName="remarks" id="remarks" class="form-control relative-error"
+                                rows="5"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" [disabled]="!addStatutory_form.form.valid" class="btn btn-red-purple ms-auto" (click)="onStatutorySubmit()">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content rounded-3 bg-transparent shadow h-100">
+            <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2">
+                <h6 class="m-0 text-truncate me-3">Contract Version</h6>
+                <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+                    remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                            class="fa fa-x-minimize"></i></small></button>
+                <button class="btn btn-flat ms-2 text-white p-0 d-flex align-items-center justify-content-center"
+                    id="feedback_form_close" remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                            class="fa fa-x-close"></i></small></button>
+            </div>
+            <div [class]="'modal-body bg-white position-relative p-0 d-flex flex-column' | themeSwitch">
+
+                <div class="d-flex mt-3 justify-content-end">
+                    <button (click)="exportToPDF('contractVersion')" class="btn btn-sm btn-lighter me-3"><i
+                            class="fa fa-file-pdf-o me-2"></i>Export to PDF</button>
+                    <button (click)="exportToExcelContractGrid('version')" class="btn btn-sm btn-lighter me-3"><i
+                            class="fa fa-file-excel-o me-2"></i>Export to Excel</button>
+                    <!-- <div class="form-group ms-3">
+                        <input (input)="onSearchContract($event)" type="text" class="form-control form-control-sm" placeholder="Search in all Columns...">
+                    </div>
+                    <button class="btn btn-sm btn-real-blue text-white ms-3"><i class="fa fa-x-import"></i></button> -->
+                </div>
+                <div class="flex-grow-1 position-relative">
+                    <div class="h-100 position-absolute w-100 p-3">
+
+
+                        <kendo-grid [data]="contractGridDataVersion" [pageSize]="pageSizeContractVersion"
+                            [skip]="skipContractVersion" [pageable]="true"
+                            (pageChange)="pageChangeContractVersion($event)" [columnMenu]="{ filter: true }"
+                            #contractgridVersion class="h-100 w-100">
+
+                            <kendo-grid-column [width]="60" field="id" [includeInChooser]="false" title="Id"
+                                [hidden]="true"></kendo-grid-column>
+                            <kendo-grid-column [width]="110" field="sr_no" title="Sr No"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_name"
+                                title="Document Name"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_type"
+                                title="Document Type"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_date_obtained"
+                                title="Document Date Obtained"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="upload_date"
+                                title="Upload Date"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_description"
+                                title="Document Description"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_department"
+                                title="Spoc Department"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_email_id"
+                                title="Spoc Email Id"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document" title="Download">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_statutory(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <a target="_blank" (click)="get_document_egovernance(dataItem.document)" class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-html="true"
+                                    data-bs-custom-class="instruction rounded-3 shadow fw-bold">{{dataItem.document}}</a>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document" title="Upload">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <!-- <button (click)="get_egovernance_record_by_id_contract(dataItem)"
+                                        class="k-button k-button-icontext">
+                                        <span class="k-icon k-i-eye"></span>
+                                        View
+                                    </button> -->
+                                    <!-- <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                        (click)="get_egovernance_record_by_id_contract(dataItem)"><i
+                                            class="fa fa-eye me-2"></i>Versioning</button> -->
+                                    <button *ngIf="role_id != 6" class="btn btn-sm btn-real-blue text-white ms-2"
+                                            (click)="fileInputContractVersion.click()"><i
+                                                class="fa fa-plus me-2"></i>Upload Document</button>
+                                    <input #fileInputContractVersion type="file" style="display: none;" (change)="onUploadDocumentContract($event , dataItem)" />
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="uploaded_on"
+                                title="Uploaded On"></kendo-grid-column>
+                                <kendo-grid-command-column title="Action" [width]="100" *ngIf="role_id == 1 || role_id == 2 || role_id == 7">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                            <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                            (click)="delete_egovernance_contract(dataItem)"><i
+                                                class="fa fa-trash me-2"></i>Delete</button>
+                                    </ng-template>
+                                </kendo-grid-command-column>
+
+
+                            <kendo-grid-excel fileName="Contract.xlsx"></kendo-grid-excel>
+                            <kendo-grid-pdf [paperSize]="['50cm', '130cm']" fileName="Contract.pdf" [allPages]="true" paperSize="A2"
+                                [repeatHeaders]="true" [landscape]="true">
+
+                                <kendo-grid-column field="id" [includeInChooser]="false" title="Id" [hidden]="true"></kendo-grid-column>
+                                <kendo-grid-column [width]="90" field="sr_no" title="Sr No"></kendo-grid-column>
+                                <kendo-grid-column [width]="300" field="document_name" title="Document Name"></kendo-grid-column>
+                                <kendo-grid-column [width]="300" field="document_description" title="Document Description"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+                                <kendo-grid-column [width]="220" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+                                <kendo-grid-column [width]="130" field="upload_date" title="Upload Date"></kendo-grid-column>
+                                <kendo-grid-column [width]="150" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="spoc_department" title="Spoc Department"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>
+                                <!-- <kendo-grid-column field="document" title="Download"></kendo-grid-column> -->
+                                <kendo-grid-column [width]="200" field="document" title="Download"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                                <kendo-grid-column [width]="200" field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+
+                                <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm"
+                                    bottom="2cm"></kendo-grid-pdf-margin>
+
+                                <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                    <div class="page-template">
+                                        <div class="header">
+                                            <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+                                        </div>
+                                        <div class="footer">
+                                            Page {{ pageNum }} of {{ totalPages }}
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-pdf>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="ModalStatutory" tabindex="-1" aria-labelledby="ModalStatutory" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content rounded-3 bg-transparent shadow h-100">
+            <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2">
+                <h6 class="m-0 text-truncate me-3">Statutory Version</h6>
+                <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+                    remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                            class="fa fa-x-minimize"></i></small></button>
+                <button class="btn btn-flat ms-2 text-white p-0 d-flex align-items-center justify-content-center"
+                    id="feedback_form_close" remSize [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i
+                            class="fa fa-x-close"></i></small></button>
+            </div>
+            <div [class]="'modal-body bg-white position-relative p-0 d-flex flex-column' | themeSwitch">
+
+                <div class="d-flex mt-3 justify-content-end">
+                    <button (click)="exportToPDF('statutoryVersion')" class="btn btn-sm btn-lighter me-3"><i
+                            class="fa fa-file-pdf-o me-2"></i>Export to PDF</button>
+                    <button (click)="exportToExcelStatutoryGrid('statutory_version')" class="btn btn-sm btn-lighter me-3"><i
+                            class="fa fa-file-excel-o me-2"></i>Export to Excel</button>
+                    <!-- <div class="form-group ms-3">
+                        <input (input)="onSearchContract($event)" type="text" class="form-control form-control-sm" placeholder="Search in all Columns...">
+                    </div>
+                    <button class="btn btn-sm btn-real-blue text-white ms-3"><i class="fa fa-x-import"></i></button> -->
+                </div>
+                <div class="flex-grow-1 position-relative">
+                <div class="h-100 position-absolute w-100 p-3">
+                    <kendo-grid [data]="statutoryGridDataVersion" [style.height.%]="100"
+                        [pageSize]="pageSizeStatutoryVersion" [skip]="skipStatutoryVersion" [pageable]="true"
+                        (pageChange)="pageChangeStatutoryVersion($event)" [columnMenu]="{ filter: true }"
+                        #statutorygridVersion> <kendo-grid-column field="id" title="Id"
+                            [hidden]="true"></kendo-grid-column>
+                        <kendo-grid-column [width]="110" field="sr_no" title="Sr No"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="document_name"
+                            title="Document Name"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="document_type"
+                            title="Document Type"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="document_date_obtained"
+                            title="Document Date Obtained"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="upload_date" title="Upload Date"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="document_description"
+                            title="Document Description"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="spoc_email_id"
+                            title="Spoc Email Id"></kendo-grid-column>
+                        <!-- <kendo-grid-column [width]="200" field="document" title="Download"></kendo-grid-column> -->
+                        <kendo-grid-column [width]="200" field="document" title="Download">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <!-- <button (click)="get_egovernance_record_by_id_statutory(dataItem)"
+                                    class="k-button k-button-icontext">
+                                    <span class="k-icon k-i-eye"></span>
+                                    View
+                                </button> -->
+                                <a target="_blank" (click)="get_document_egovernance(dataItem.document)"class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+                                data-bs-placement="bottom" data-bs-html="true"
+                                data-bs-custom-class="instruction rounded-3 shadow fw-bold">{{dataItem.document}}</a>
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="document" title="Upload">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <!-- <button (click)="get_egovernance_record_by_id_contract(dataItem)"
+                                    class="k-button k-button-icontext">
+                                    <span class="k-icon k-i-eye"></span>
+                                    View
+                                </button> -->
+                                <!-- <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                    (click)="get_egovernance_record_by_id_contract(dataItem)"><i
+                                        class="fa fa-eye me-2"></i>Versioning</button> -->
+                                <button *ngIf="role_id != 6" class="btn btn-sm btn-real-blue text-white ms-2"
+                                        (click)="fileInputStatutoryVersion.click()"><i
+                                            class="fa fa-plus me-2"></i>Upload Document</button>
+                                <input #fileInputStatutoryVersion type="file" style="display: none;" (change)="onUploadDocumentStatutory($event , dataItem)" />
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                        <kendo-grid-column [width]="200" field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+                        <!-- <kendo-grid-column field="spoc_department" title="Spoc Department"></kendo-grid-column> -->
+                        
+                        <kendo-grid-command-column title="Action" [width]="100" *ngIf="role_id == 1 || role_id == 2 || role_id == 7">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button class="btn btn-sm btn-real-blue text-white ms-2 m-1"
+                                    (click)="delete_egovernance_statutory(dataItem)"><i
+                                        class="fa fa-trash me-2"></i>Delete</button>
+                            </ng-template>
+                        </kendo-grid-command-column>
+
+
+                        <kendo-grid-excel fileName="Statutory.xlsx"></kendo-grid-excel>
+                        <kendo-grid-pdf [paperSize]="['50cm', '130cm']" fileName="Statutory.pdf" [allPages]="true" paperSize="A2" [repeatHeaders]="true"
+                            [landscape]="true">
+
+                            <kendo-grid-column [width]="110" field="sr_no" title="Sr No"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_name" title="Document Name"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="authority" title="Authority"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="category" title="Category"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_type" title="Document Type"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_date_obtained" title="Document Date Obtained"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="upload_date" title="Upload Date"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="document_description" title="Document Description"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_name" title="Spoc Name"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="spoc_email_id" title="Spoc Email Id"></kendo-grid-column>                        
+                            <kendo-grid-column [width]="200" field="document" title="Download"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="remarks" title="Remarks"></kendo-grid-column>
+                            <kendo-grid-column [width]="200" field="uploaded_on" title="Uploaded On"></kendo-grid-column>
+
+                            <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm"
+                                bottom="2cm"></kendo-grid-pdf-margin>
+
+                            <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                <div class="page-template">
+                                    <div class="header">
+                                        <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+                                    </div>
+                                    <div class="footer">
+                                        Page {{ pageNum }} of {{ totalPages }}
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </kendo-grid-pdf>
+                    </kendo-grid>
+                </div>
+                </div>
+                <!-- Place Grid Here -->
+                 
+            </div>
+        </div>
+    </div>
+</div>

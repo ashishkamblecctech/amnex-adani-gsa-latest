@@ -1,0 +1,1621 @@
+<div class="bg-white position-relative">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-3 col-md-3 col-lg-3 col-sm-3">
+
+                <div class="accordion position-sticky top-5 h-100-vh overflow-auto" id="sidebarAccordion">
+                    <!-- Landing Page -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+                                (click)="scrollToSection('landingSection')" [ngClass]="{ 'active': activeSection === 'landingSection' }">
+                                1. Landing Page
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#sidebarAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item" (click)="scrollToSection('businessSection')"
+                                        [ngClass]="{ 'active': activeSection === 'businessSection' }">
+                                        1.1 Business
+                                    </li>
+                                    <li class="list-group-item" (click)="scrollToSection('helpSection')"
+                                        [ngClass]="{ 'active': activeSection === 'helpSection' }">
+                                        1.2 Help
+                                    </li>
+                                    <li class="list-group-item" (click)="scrollToSection('otherWebsitesSection')"
+                                        [ngClass]="{ 'active': activeSection === 'otherWebsitesSection' }">
+                                        1.3 Other Websites
+                                    </li>
+                                    <li class="list-group-item" (click)="scrollToSection('aboutGSASection')"
+                                        [ngClass]="{ 'active': activeSection === 'aboutGSASection' }">
+                                        1.4 About GSA
+                                    </li>
+                                    <li class="list-group-item" (click)="scrollToSection('privacyPolicySection')"
+                                        [ngClass]="{ 'active': activeSection === 'privacyPolicySection' }">
+                                        1.5 Privacy Policy
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"
+                                (click)="scrollToSection('loginSection')" [ngClass]="{ 'active': activeSection === 'loginSection' }">
+                                2. User Login
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                            data-bs-parent="#sidebarAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item" (click)="scrollToSection('forgotPasswordSection')"
+                                        [ngClass]="{ 'active': activeSection === 'forgotPasswordSection' }">
+                                        2.1 Forgot Password
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Registration (No Nested Items) -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree"
+                                (click)="scrollToSection('registrationSection')" [ngClass]="{ 'active': activeSection === 'registrationSection' }">
+                                3. User Registration
+                            </button>
+                        </h2>
+
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour"
+                                (click)="scrollToSection('profileSection')" [ngClass]="{ 'active': activeSection === 'profileSection' }">
+                                4. Profile Page
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                            data-bs-parent="#sidebarAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item" (click)="scrollToSection('adminModuleIconSection')"
+                                        [ngClass]="{ 'active': activeSection === 'adminModuleIconSection' }">
+                                        4.1 Admin Module Icon
+                                    </li>
+                                    <li class="list-group-item" (click)="scrollToSection('myWorkspaceSection')"
+                                        [ngClass]="{ 'active': activeSection === 'myWorkspaceSection' }">
+                                        4.2 My Workspace
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Site Page (2D) -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingProject">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseProject" aria-expanded="false" aria-controls="collapseProject"
+                                (click)="scrollToSection('projectSection')" [ngClass]="{ 'active': activeSection === 'projectSection' }"> 
+                                5. Project Site Page – 2D
+                            </button>
+                        </h2>
+                        <div id="collapseProject" class="accordion-collapse collapse" aria-labelledby="headingProject"
+                            data-bs-parent="#sidebarAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'mapNavigationSection' }" (click)="scrollToSection('mapNavigationSection')">5.1 Map Navigation Tools</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'baseMapGallerySection' }" (click)="scrollToSection('baseMapGallerySection')">5.2 Base Map Gallery</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'moduleListSection' }" (click)="scrollToSection('moduleListSection')">5.3 Module List</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'layerListSection' }" (click)="scrollToSection('layerListSection')">5.4 Layer List</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'operationalListSection' }" (click)="scrollToSection('operationalListSection')">5.5 Operational List</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'drawingToolSection' }" (click)="scrollToSection('drawingToolSection')">5.6 Drawing Tool</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'measurementToolSection' }" (click)="scrollToSection('measurementToolSection')">5.7 Measurement Tool</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'bookmarkToolSection' }" (click)="scrollToSection('bookmarkToolSection')">5.8 Bookmark Tool</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'identifyToolSection' }" (click)="scrollToSection('identifyToolSection')">5.9 Identify Tool/Information Tool</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'feedbackSection' }" (click)="scrollToSection('feedbackSection')">5.10 Feedback </li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'editingSection' }" (click)="scrollToSection('editingSection')">5.11 Editing </li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'exportSection' }" (click)="scrollToSection('exportSection')">5.12 Export</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'importSection' }" (click)="scrollToSection('importSection')">5.13 Import</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'shareSection' }" (click)="scrollToSection('shareSection')">5.14 Share</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'layerTransparencySection' }" (click)="scrollToSection('layerTransparencySection')">5.15 Layer Transparency</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'notificationSection' }" (click)="scrollToSection('notificationSection')">5.16 Notification</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'powerToolsSection' }" (click)="scrollToSection('powerToolsSection')">5.17 PowerTools</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'analyticalToolsSection' }" (click)="scrollToSection('analyticalToolsSection')">5.18 Analytical Tools</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'misDashboardSection' }" (click)="scrollToSection('misDashboardSection')">5.19 MIS Dashboard</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'eGovernanceSection' }" (click)="scrollToSection('eGovernanceSection')">5.20E-Governance</li> 
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingProject3D">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseProject3D" aria-expanded="true"
+                                aria-controls="collapseProject3D" (click)="scrollToSection('project3dSection')" [ngClass]="{ 'active': activeSection === 'project3dSection' }"> 6
+                                Project Site Page – 3D
+                            </button>
+                        </h2>
+                        <div id="collapseProject3D" class="accordion-collapse collapse"
+                            aria-labelledby="headingProject3D" data-bs-parent="#accordionProject3D">
+                            <div class="accordion-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'mapNavigation3DSection' }" (click)="scrollToSection('mapNavigation3DSection')">6.1 Map Navigation Tools</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'measurement3DSection' }" (click)="scrollToSection('measurement3DSection')">6.2 Measurement Tool</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'elevationProfileSection' }" (click)="scrollToSection('elevationProfileSection')">6.3 Elevation Profile</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingAdmin">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseAdmin" aria-expanded="false" aria-controls="collapseAdmin"
+                                (click)="scrollToSection('adminSection')">
+                                7 Admin Module
+                            </button>
+                        </h2>
+                        <div id="collapseAdmin" class="accordion-collapse collapse" aria-labelledby="headingAdmin"
+                            data-bs-parent="#accordionAdmin">
+                            <div class="accordion-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'userManagementSection' }" (click)="scrollToSection('userManagementSection')">7.1 User Management</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'moduleManagementSection' }" (click)="scrollToSection('moduleManagementSection')">7.2 Module Management</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'dataManagementSection' }" (click)="scrollToSection('dataManagementSection')">7.3 Data Management</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'issueFeedbackSection' }" (click)="scrollToSection('issueFeedbackSection')">7.4 Issue & Feedback Management</li>
+                                    <li class="list-group-item" [ngClass]="{ 'active': activeSection === 'helpSupportSection' }" (click)="scrollToSection('helpSupportSection')">7.5 Help & Support Management</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-9 col-md-9 col-lg-9 col-sm-9">
+                <div class="content border-double">
+                    <section #landingSection id="landingSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            1 Landing Page
+                        </h2>
+                        <p>The landing page serves as the gateway to essential information and services related to the
+                            web application. A brief description of its components includes Project Overview, News and
+                            Updates, Business, Link to other business pages, User Guide, Contact details.</p>
+
+                        <img src="assets/images/User_Manual/1_Landing Page.jpg" class="img-fluid mb-2 width-setauto"
+                            alt="Landing" />
+
+                        <div class="px-2">
+                            <section #businessSection id="businessSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    1.1 Business
+                                </h5>
+                                <ul>
+                                    <li>
+                                        Click on <img src="assets/images/User_Manual/Business.jpg"
+                                            class="img-fluid mb-2 max-w-80-px" alt="Landing" /> to view respective
+                                        project
+                                        sites in the list
+                                        below and view each site on
+                                        map.
+                                    </li>
+                                    <li>
+                                        Select a project site from the dropdown or map to navigate to the project site,
+                                        if
+                                        logged in. You'll be redirected to the login page if not logged in.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #helpSection id="helpSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    1.2 Help
+                                </h5>
+                                <ul>
+                                    <li>
+                                        Click on <img src="assets/images/User_Manual/Help.jpg"
+                                            class="img-fluid mb-2 max-w-45-px" alt="Landing" /> to see the user manual /
+                                        report platform issue.
+                                    </li>
+
+                                </ul>
+                            </section>
+                            <section #otherWebsitesSection id="otherWebsitesSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    1.3 Other Websites
+                                </h5>
+                                <ul>
+                                    <li>
+                                        Click on <img src="assets/images/User_Manual/Other websites.jpg"
+                                            class="img-fluid mb-2 max-w-90-px" alt="Landing" /> and select each option
+                                        to
+                                        navigate to the
+                                        respective website.
+                                    </li>
+
+                                </ul>
+                            </section>
+                            <section #aboutGSASection id="aboutGSASection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    1.4 About GSA
+                                </h5>
+                                <ul>
+                                    <li>
+                                        This section gives an overview of the Gati Shakti Platform – its Background &
+                                        Need,
+                                        Vision, Benefits and Team. Click on Read more to view the entire content
+                                    </li>
+
+                                </ul>
+                            </section>
+                            <section #privacyPolicySection id="privacyPolicySection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    1.5 Privacy Policy
+                                </h5>
+                                <ul>
+                                    <li>
+                                        Click on Privacy Policy in the footer to view the data policies pertaining to
+                                        the
+                                        web portal.
+                                    </li>
+
+                                </ul>
+                            </section>
+                        </div>
+                    </section>
+                    <section #loginSection id="loginSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            2 User Login
+                        </h2>
+                        <img src="assets/images/User_Manual/2_User Login.jpg" class="img-fluid mb-2 width-setauto"
+                            alt="User Login" />
+                        <div class="px-2">
+                            <section #forgotPasswordSection id="forgotPasswordSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    2.1 Forgot Password
+                                </h5>
+                                <ul>
+                                    <li>
+                                        <strong>Step 1:</strong> Enter the registered Email ID and an OTP will be sent
+                                        to
+                                        the mail.
+                                        <div>
+                                            <img src="assets/images/User_Manual/4_1forgot password.jpg"
+                                                class="img-fluid mb-2 width-setauto" alt="User Login" />
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <strong>Step 2:</strong> Enter the received OTP in the portal and Click on
+                                        Submit.
+                                        <div>
+                                            <img src="assets/images/User_Manual/4_2forgot password.jpg"
+                                                class="img-fluid mb-2 width-setauto" alt="User Login" />
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <strong>Step 3:</strong> Set a new Password to login and Click on Submit.
+                                        <div>
+                                            <img src="assets/images/User_Manual/4_3forgot password.jpg"
+                                                class="img-fluid mb-2 width-setauto" alt="User Login" />
+                                        </div>
+                                    </li>
+                                </ul>
+                                <p>
+
+                                    A success message of “ <span class="bg-success text-white px-2 py-1">Your Password
+                                        has
+                                        been changed
+                                        successfully</span>“ will be displayed on the screen.
+                                    Click on <span class="bg-success text-white px-2 py-1">LOGIN</span>to Return to the
+                                    Login Page.
+
+                                </p>
+                            </section>
+                        </div>
+                    </section>
+                    <section #registrationSection id="registrationSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            3 User Registration
+                        </h2>
+                        <img src="assets/images/User_Manual/3_User Registration.jpg"
+                            class="img-fluid mb-2 width-setauto" alt="User Registration" />
+                        <p>
+                            You need to fill up the details i.e. Email ID, Employee ID, Password, User type(Data
+                            Viewer/Data Editor), Business and Project Site (from the drop-down option) to register.
+                        </p>
+                        <p>
+                            <strong>Note:</strong> Data Viewer: Can View and Analyze the Data
+                            Data Editor: Can View, Add and Update the Data.
+
+                        </p>
+                    </section>
+                    <section #profileSection id="profileSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            4 Profile Page
+                        </h2>
+                        <img src="assets/images/User_Manual/5_Profile_Page.jpg" class="img-fluid mb-2 width-setauto"
+                            alt="Profile" />
+
+                        <div class="px-2">
+                            <section #adminModuleIconSection id="adminModuleIconSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    4.1 Admin Module Icon
+                                </h5>
+                                <p>
+
+                                </p>
+                                <ul>
+                                    <li>
+                                        Click on admin module icon <img
+                                            src="assets/images/User_Manual/Notification pop-up.jpg"
+                                            class="img-fluid mb-2 max-w-26-px" alt="Profile" /> from the header to
+                                        navigate
+                                        to admin page (covered in
+                                        Admin Page)
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #myWorkspaceSection id="myWorkspaceSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    4.2 My Workspace
+                                </h5>
+                                <img src="assets/images/User_Manual/6_My_Workspace.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        You can click on ‘Edit’ <img src="assets/images/User_Manual/Edit_Icon.jpg"
+                                            class="img-fluid mb-2 max-w-26-px" alt="Landing" /> option from Profile page
+                                        to
+                                        get to the My Workspace page.
+                                    </li>
+                                </ul>
+                            </section>
+                        </div>
+                    </section>
+                    <section #projectSection id="projectSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            5 Project Site Page – 2D
+                        </h2>
+                        <img src="assets/images/User_Manual/7_ProjectSite_Page.jpg"
+                            class="img-fluid mb-2 width-setauto" alt="Profile" />
+                        <div class="px-2">
+                            <section #mapNavigationSection id="mapNavigationSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.1 Map Navigation Tools
+                                </h5>
+
+                                <ul>
+                                    <li>
+                                        <div><strong>Fit to Full Extent </strong><img
+                                                src="assets/images/User_Manual/Fit to full extent.jpg"
+                                                class="img-fluid mb-2 max-w-25-px" alt="Profile" /></div>
+                                        <div>Enables to view the entire geographic extent of mapped data with a single
+                                            click. </div>
+                                    </li>
+                                    <li>
+                                        <div><strong>Full Screen</strong><img
+                                                src="assets/images/User_Manual/Full Screen.jpg"
+                                                class="img-fluid mb-2 max-w-25-px" alt="Profile" /></div>
+                                        <div>A display mode where the application will be visible entirely without any
+                                            borders, tabs or toolbars.</div>
+                                    </li>
+                                    <li>
+                                        <div><strong>Overview Map</strong></div>
+                                        <div>A simplified, bird's-eye view of a larger geographic area</div>
+                                        <div>Click on <img src="assets/images/User_Manual/Overview map icon.jpg"
+                                                class="img-fluid mb-2 max-w-25-px" alt="Profile" /> button to view the
+                                            overview map on portal.</div>
+                                    </li>
+                                    <li>
+                                        <div><strong>Location Details</strong><img
+                                                src="assets/images/User_Manual/Lat Long Details.jpg"
+                                                class="img-fluid mb-2 max-w-120-px" alt="Profile" /></div>
+                                        <div>Location details will display Latitude and Longitude(at the bottom of the
+                                            page)
+                                            of a particular location where the mouse is pointing within map extent/AOI.
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div><strong>Co-ordinate Search</strong></div>
+                                        <div>Click on <img src="assets/images/User_Manual/Edit_Icon.jpg"
+                                                class="img-fluid mb-2 max-w-25-px" alt="Profile" /> button next to the
+                                            location details to search location by entering
+                                            Latitude(X) and Longitude(Y).</div>
+                                        <div>After Entering the X, Y values click on “Search” button and it will direct
+                                            to
+                                            that location on the map and a pin-point at that location will be displayed.
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #baseMapGallerySection id="baseMapGallerySection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.2 Base map Gallery
+                                </h5>
+                                <div class="d-flex align-items-center ">
+                                    <ul>
+                                        <li>
+                                            By default, a drone image will be displayed first on the project site page.
+                                        </li>
+                                        <li>
+                                            Selecting any of these base maps sets it as the active base map for the
+                                            Application.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Basemap Gallery.jpg"
+                                        class="img-fluid mb-2 ms-auto" alt="Profile" />
+                                </div>
+                            </section>
+                            <section #moduleListSection id="moduleListSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.3 Module List
+                                </h5>
+
+                                <ul>
+                                    <li>
+                                        Click on the module list (left panel) to view the respective module on the
+                                        project
+                                        map.
+                                    </li>
+                                    <li>
+                                        There are total 9 modules within the module list.
+                                    </li>
+                                    <li>
+                                        Click on <img src="assets/images/User_Manual/Expand icon.jpg"
+                                            class="img-fluid mb-2 max-w-25-px" alt="Profile" /> button to expand and
+                                        view
+                                        the module
+                                        layers list.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #layerListSection id="layerListSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.4 Layer List
+                                </h5>
+                                <img src="assets/images/User_Manual/Layer_List.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        Based on the module selected, layer list will be displayed on post Log-in page.
+                                    </li>
+                                    <li>
+                                        Layers will be categorized into different levels i.e., Level 1, Level 2 and
+                                        Level3.
+                                    </li>
+
+                                </ul>
+                                <p>
+                                    <strong>Note: </strong>The levels will differ based on module selection.
+                                </p>
+                            </section>
+                            <section #operationalListSection id="operationalListSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.5 Operational List
+                                </h5>
+                                <img src="assets/images/User_Manual/Operational_List.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        The operational layer list will automatically expand when a layer is added to
+                                        it.
+                                    </li>
+                                    <li>
+                                        You can relocate the operational list to any location on the project site page.
+                                    </li>
+                                    <li>
+                                        <strong>Note:</strong> If you haven’t saved the operational list, it will not be
+                                        recovered after logging out
+                                    </li>
+                                    <li>
+                                        Upon selection, a table for the selected layer will appear at the bottom of the
+                                        portal.
+                                    </li>
+                                </ul>
+                                <img src="assets/images/User_Manual/Attribute_Table.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                            </section>
+                            <section #drawingToolSection id="drawingToolSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.6 Drawing Tool
+                                </h5>
+                                <img src="assets/images/User_Manual/DrawingTool.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        Select a Shape and click on the map to start drawing.
+                                    </li>
+                                    <li>
+                                        You can move, resize, rotate and delete your shapes by selecting them and using
+                                        the
+                                        respective options.
+                                    </li>
+                                    <li>
+                                        <strong>Note:</strong> Any changes made using the draw tool will be
+                                        user-specific
+                                        and will be erased upon logging out of the application if not saved.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #measurementToolSection id="measurementToolSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.7 Measurement Tool
+                                </h5>
+                                <img src="assets/images/User_Manual/MeasurementTool.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        By selecting any of the measurement tools, your mouse pointer will change to a
+                                        cross-hair pointer to draw on a map. After drawing on map, double click to
+                                        release
+                                        the Tool.
+                                    </li>
+                                    <li>
+                                        The Tool will function as toggle button, allowing you to start and stop
+                                        measuring.
+                                    </li>
+
+                                </ul>
+                            </section>
+                            <section #bookmarkToolSection id="bookmarkToolSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.8 Bookmark Tool
+                                </h5>
+                                <img src="assets/images/User_Manual/Bookmark.png" class="img-fluid mb-2 width-setauto"
+                                    alt="Profile" />
+                                <ul>
+                                    <li>
+                                        This tool allows you to save and quickly revisit specific views or locations
+                                        within
+                                        the map.
+                                    </li>
+                                    <li>
+                                        Once saved, selecting the bookmark from the list will display the map at that
+                                        specific view or location.
+                                    </li>
+                                    <li>
+                                        Saved bookmarks are user-specific, meaning only you can access the bookmarks you
+                                        create.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #identifyToolSection id="identifyToolSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.9 Identify Tool/Information Tool
+                                </h5>
+                                <img src="assets/images/User_Manual/Information Tool.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        The “i” button will work as a toggle to turn the functionality on or off.
+                                    </li>
+                                    <li>
+                                        When you click on the Identify Tool, the tool will be activated, and the button
+                                        will
+                                        be highlighted to indicate that the functionality is currently active. You can
+                                        then
+                                        click on the map to select a feature.
+                                    </li>
+                                    <li>
+                                        Click on the Identify Tool again to deactivate the functionality.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #feedbackSection id="feedbackSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.10 Feedback
+                                </h5>
+                                <img src="assets/images/User_Manual/Feedback.jpg" class="img-fluid mb-2 width-setauto"
+                                    alt="Profile" />
+                                <ul>
+                                    <li>
+                                        A feedback option will be available at the bottom of the Information Tool dialog
+                                        box, allowing you to provide feedback for any feature.
+                                    </li>
+                                    <li>
+                                        The list of feedback submissions will be visible to the admin when they log in
+                                        through the admin portal, where they can review and take further action on your
+                                        shared feedback.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #editingSection id="editingSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.11 Editing
+                                </h5>
+                                <img src="assets/images/User_Manual/Attribute Editing.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        <strong>Note:</strong> Only users with Data Editor Role will be able to use this
+                                        functionality.
+                                        The fields for the feature will be as per the data model, and you won’t be able
+                                        to
+                                        make
+                                        changes to these fields while adding a new feature.
+
+                                    </li>
+                                    <li>
+                                        The information for the new feature will not be integrated into the existing
+                                        database until it is approved by a senior authority.
+                                    </li>
+                                    <li>
+                                        Once an approver user approves the added information, it will then be integrated
+                                        into the existing layer.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #exportSection id="exportSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.12 Export
+                                </h5>
+                                <img src="assets/images/User_Manual/Map_Export.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    <strong>Note:</strong>
+                                </p>
+                                <ul>
+                                    <li>
+                                        For KML files, make sure the file is in the same projection as the existing data
+                                        to
+                                        ensure it aligns correctly.
+
+                                    </li>
+                                    <li>
+                                        The uploaded files will be user-specific, meaning they will only be accessible
+                                        to
+                                        you and will be deleted once logged out of the portal.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #importSection id="importSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.13 Import
+                                </h5>
+                                <img src="assets/images/User_Manual/Import_Tool.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    <strong>Note:</strong>
+                                </p>
+                                <ul>
+                                    <li>
+                                        For JPG/JPEG files, you’ll need to enter the latitude and longitude of all four
+                                        corners of the image to ensure it is positioned accurately on the map.
+                                    </li>
+                                    <li>
+                                        The uploaded files will be user-specific, meaning they will only be accessible
+                                        to
+                                        you and will be deleted once logged out of the portal.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #shareSection id="shareSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.14 Share
+                                </h5>
+                                <ul>
+                                    <li>
+                                        User will be able to share the map using Email and screenshot attachment
+                                        function.
+                                    </li>
+                                    <li>
+                                        Share function will take a snapshot of the visible screen including the marking
+                                        done
+                                        on the map using draw tool. This functionality will help users in sharing the
+                                        marked
+                                        areas where changes are required.
+                                    </li>
+                                    <li>
+                                        When the user clicks on Share option, the system will redirect to Outlook to
+                                        enter
+                                        an email address of recipients, message/description. The current map extent
+                                        snapshot
+                                        will automatically be attached with that email.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #layerTransparencySection id="layerTransparencySection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.15 Layer Transparency
+                                </h5>
+                                <img src="assets/images/User_Manual/Layer_Transparency.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        The Layer Transparency feature allows you to adjust the visibility of layers
+                                        displayed on the map by changing their transparency
+                                    </li>
+                                    <li>
+                                        <strong>Note:</strong> In the drop-down list, you will only see layers that are
+                                        part
+                                        of the operational layer list (those that are currently active or visible on the
+                                        map).
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #notificationSection id="notificationSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.16 Notification
+                                </h5>
+
+                                <ul>
+                                    <li>
+                                        You will have access to the notification option located at the top right panel
+                                        of
+                                        the web portal. <img src="assets/images/User_Manual/Notification pop-up.jpg"
+                                            class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                    </li>
+                                    <li>
+                                        An icon will display a pop-up showing the number of new notifications, alerting
+                                        you
+                                        to any available updates.
+                                    </li>
+                                    <li>
+                                        By clicking the notification button, you can view the complete list of
+                                        notifications.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #powerToolsSection id="powerToolsSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.17 Power Tools
+                                </h5>
+                                <img src="assets/images/User_Manual/Power_Tools.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <img src="assets/images/User_Manual/Power Tools.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+
+                                <div class="px-2">
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Underground Utility Overlaps
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            This tool allows visualizing and managing underground utility infrastructure
+                                            directly through maps.
+                                        </li>
+                                        <li>
+                                            By integrating detailed overlays of utility networks such as water, sewer,
+                                            gas,
+                                            and electrical lines, you can view the spatial distribution and alignment of
+                                            these assets.
+                                        </li>
+                                    </ul>
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Port Buildings
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            This functionality allows you to view all port buildings directly on the map
+                                            with a single click.
+                                        </li>
+                                        <li>
+                                            Click on the legend icon to identify different port buildings, such as
+                                            electric
+                                            sub-stations, port assets, etc.
+                                        </li>
+                                    </ul>
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Land Development
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            This functionality allows you to view land status directly on the map
+                                            through a
+                                            single click.
+                                        </li>
+                                        <li>
+                                            Click on the legend icon to differentiate various land parcels based on its
+                                            development status i.e. Developed, In-progress and Proposed.
+                                        </li>
+                                    </ul>
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Swipe Tool
+                                    </h5>
+                                    <img src="assets/images/User_Manual/Swipe Tool.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                    <ul>
+                                        <li>
+                                            The Swipe tool allows you to easily compare the content of different layers
+                                            on
+                                            the map.
+                                        </li>
+                                        <li>
+                                            It will be available under the Special Tools>>Power Tools section on the Web
+                                            GIS
+                                            portal.
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        <strong>Note:</strong> Only layers available in the operational list will be
+                                        available in the drop-down.
+                                    </p>
+                                </div>
+                            </section>
+                            <section #analyticalToolsSection id="analyticalToolsSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.18 Analytical Tools
+                                </h5>
+
+
+                                <div class="px-2">
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Proximity Analysis
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            The Proximity Analysis tool helps you understand how close or far things are
+                                            from each other on the map.
+                                        </li>
+                                        <li>
+                                            To use it, select Proximity Analysis from the Analytical tool option.
+                                        </li>
+                                        <li>
+                                            You will see three options in the tool: By Location, By Layer, and By
+                                            Polygon.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Proximity_By_Location.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                    <ul>
+                                        <li>
+                                            For the By Location option, select a layer from the list and define the
+                                            distance
+                                            (ranging from 100m to 2000m).
+                                        </li>
+                                        <li>
+                                            A pop-up will appear with a message of “Please Click on Map”, allowing you
+                                            to
+                                            specify a location on the map.
+                                        </li>
+                                        <li>
+                                            Based on your entered distance, a buffer will be created around the point
+                                            you
+                                            placed on the map. Then click on Locate.
+                                        </li>
+                                        <li>
+                                            All features of the selected layer within that buffer will be highlighted on
+                                            the
+                                            map.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Proximity_By_Layer.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                    <ul>
+                                        <li>
+                                            For the By Layer option, first select a Source layer or Primary layer, and
+                                            choose a column from the layer’s attributes and one of its value from the
+                                            drop-down list.
+                                        </li>
+                                        <li>
+                                            Then set the distance (between 100m to 2000m) and click on Locate.
+                                        </li>
+                                        <li>
+                                            A buffer will be generated around the selected feature of the Primary layer
+                                            based on the distance you input.
+                                        </li>
+                                        <li>
+                                            Now select the Target layer or Secondary layer and click on Search Target
+                                            Layer.
+                                            All features of the Secondary layer within the buffer area will be displayed
+                                            on
+                                            the map.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Proximity_By_Polygon.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                    <ul>
+                                        <li>
+                                            For the <strong>By Polygon</strong> option, select a layer from the
+                                            drop-down
+                                            list.
+                                        </li>
+                                        <li>
+                                            You can either draw a polygon on the map or upload polygon geometry in KML
+                                            format.
+                                        </li>
+                                        <li>
+                                            Now select a layer from the drop-down list and search.
+                                        </li>
+                                        <li>
+                                            The result will highlight all the features of the selected layer that fall
+                                            within the polygon geometry on the map.
+                                        </li>
+                                        <li>
+                                            <strong>Note:</strong> For all three options, the layer in the Operational
+                                            Layer
+                                            list must be checked for it to appear in the drop-down list of the
+                                            functionality.
+                                        </li>
+                                    </ul>
+
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Corridor Analysis
+                                    </h5>
+                                    <img src="assets/images/User_Manual/Corridor_Analysis_Image.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Profile" />
+
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Query Tool
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            Queries help you identify and focus on a set of predefined features to find
+                                            relevant information.
+                                        </li>
+                                        <li>
+                                            By selecting Attribute Query, you can search and filter data based on the
+                                            attribute values of each feature and display the results based on your
+                                            selection.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Attribute_Query_New.jpg"
+                                        class="img-fluid mb-2 width-setauto" alt="Profile" />
+
+                                    <ul>
+                                        <li>
+                                            For Spatial Query, you can search and filter data of a layer based on a
+                                            specific
+                                            area or geometry you select.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Spatial_Query.jpg"
+                                        class="img-fluid mb-2 width-setauto" alt="Spatial Query" />
+                                    <ul>
+                                        <li>
+                                            Clicking on the Pre-defined option will show you a list of all predefined
+                                            queries. You can click on any of these queries to view direct results.
+                                        </li>
+                                    </ul>
+                                    <img src="assets/images/User_Manual/Predefined_Query.jpg"
+                                        class="img-fluid mb-2 width-setauto" alt="Pre-defined" />
+
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Co-ordinate to Point
+                                    </h5>
+                                    <p>
+                                        Use the Coordinate to Point functionality to convert tabular coordinate data
+                                        into
+                                        spatial points on a map.
+                                    </p>
+                                    <img src="assets/images/User_Manual/Co-ordinate to Point_Image.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Co-ordinate to Point" />
+
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Spatial Analysis
+                                    </h5>
+
+                                    <img src="assets/images/User_Manual/Spatial Analysis.png"
+                                        class="img-fluid mb-2 width-setauto" alt="Co-ordinate to Point" />
+                                    <p>
+                                        <strong>Note:</strong> The drop-down list will, by default, include three
+                                        available
+                                        layers: Master Plan Zoning, Revenue Boundaries, and CRZ Categories.
+                                    </p>
+                                </div>
+                            </section>
+                            <section #misDashboardSection id="misDashboardSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.19 MIS Dashboard
+                                </h5>
+                                <img src="assets/images/User_Manual/Dashboard.png" class="img-fluid mb-2 width-setauto"
+                                    alt="Profile" />
+                                <div class="px-2">
+                                    <ul>
+                                        <li>
+                                            The MIS Dashboard feature allows you to view various types of charts based
+                                            on
+                                            the selected module. This information serves as a summary of the dataset
+                                            available within the selected module.
+                                        </li>
+                                        <li>
+                                            <strong>Note:</strong> The pie chart will be generated based on the
+                                            available
+                                            data in the Web GIS application database.
+                                        </li>
+                                    </ul>
+
+                                </div>
+                            </section>
+                            <section #eGovernanceSection id="eGovernanceSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    5.20 E-Governance
+                                </h5>
+
+                                <div class="px-2">
+                                    <ul>
+                                        <li>
+                                            The E-Governance module serves as a central repository for all essential
+                                            project-related documents, providing a unified platform for you to manage
+                                            and
+                                            access them efficiently.
+                                        </li>
+                                        <li>
+                                            To access this module, click on the E-Governance Module on the project site
+                                            page, which will redirect you to the dedicated E-Governance page.
+                                        </li>
+                                    </ul>
+
+                                </div>
+                                <img src="assets/images/User_Manual/E_Gov_1.jpg" class="img-fluid mb-2 width-setauto"
+                                    alt="Profile" />
+                                <ul>
+                                    <li>
+                                        You can view the versioning column, and by clicking on the versioning button,
+                                        you
+                                        will be able to access, view and download different versions of the document.
+                                    </li>
+                                </ul>
+                                <img src="assets/images/User_Manual/E-Governance_Versioning.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        <strong>Note:</strong> GSA Admin team and Data Editor will have the rights to
+                                        add
+                                        and remove the documents.
+                                    </li>
+                                </ul>
+                            </section>
+                        </div>
+
+                    </section>
+
+                    <section #project3dSection id="project3dSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            6 Project Site Page – 3D
+                        </h2>
+                        <div class="px-2">
+                            <section #mapNavigation3DSection id="mapNavigation3DSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    6.1 Map Navigation Tools
+                                </h5>
+                                <div class="px-2">
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Fit to Full Extent <img src="assets/images/User_Manual/Fit to full extent.jpg"
+                                            class="img-fluid  max-w-25-px" alt="Profile" />
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            Enables to view the entire geographic extent of mapped data with a single
+                                            click.
+                                        </li>
+                                    </ul>
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Full Screen <img src="assets/images/User_Manual/Full Screen.jpg"
+                                            class="img-fluid  max-w-20-px" alt="Profile" />
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            A display mode where the application will be visible entirely without any
+                                            borders, tabs or toolbars
+                                        </li>
+                                    </ul>
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Overview Map
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            A simplified, bird's-eye view of a larger geographic area
+                                        </li>
+                                        <li>
+                                            Click on <img src="assets/images/User_Manual/Overview map icon.jpg"
+                                                class="img-fluid mb-2 max-w-25-px" alt="Profile" /> button to view the
+                                            overview map on
+                                            portal.
+                                        </li>
+                                    </ul>
+                                    <h5 class="text-red-purple fw-bold mb-4">
+                                        Location Details <img src="assets/images/User_Manual/Lat Long Details.jpg"
+                                            class="img-fluid mb-2 max-w-120-px" alt="Profile" />
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            Location details will display Latitude and Longitude(at the bottom of the
+                                            page)
+                                            of a particular location where the mouse is pointing within map extent/AOI
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </section>
+                            <section #measurement3DSection id="measurement3DSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    6.2 Measurement Tool
+                                </h5>
+                                <img src="assets/images/User_Manual/MeasurementTool_3d.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        By selecting any of the measurement tools, your mouse pointer will change to a
+                                        cross-hair pointer to draw on a map. After drawing on map, double click to
+                                        release
+                                        the Tool.
+                                    </li>
+                                    <li>
+                                        The Tool will function as toggle button, allowing you to start and stop
+                                        measuring.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #elevationProfileSection id="elevationProfileSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    6.3 Elevation Profile
+                                </h5>
+                                <img src="assets/images/User_Manual/Elevation Profile_1.png"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <ul>
+                                    <li>
+                                        The Elevation Profile functionality allows you to visualize and analyze
+                                        elevation
+                                        changes along a specified path or line within a 3D scene or terrain.
+                                    </li>
+                                    <li>
+                                        The Tool will function as toggle button, allowing you to start and stop
+                                        measuring.-
+                                        The elevation profile will be displayed as a graph, with elevation on the Y-axis
+                                        and
+                                        distance on the X-axis. This lets you see how the elevation changes along the
+                                        path.
+                                    </li>
+                                    <li>
+                                        You can also save or export the profile graph and related data for further
+                                        analysis.
+                                    </li>
+                                </ul>
+                            </section>
+                        </div>
+                    </section>
+                    <section #adminSection id="adminSection">
+                        <h2 class="text-red-purple fw-bold mb-4">
+                            7 Admin Module
+                        </h2>
+                        <div class="px-2">
+                            <section #userManagementSection id="userManagementSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    7.1 User Management
+                                </h5>
+                                <img src="assets/images/User_Manual/User Management.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    You will be able to view the User Management option under Admin Module after logging
+                                    in
+                                    to the Portal. It allows admin to manage user registration, approval, and access for
+                                    users like <strong>Data Viewers</strong> and <strong>Data Editors</strong>.
+                                </p>
+                                <div class="px-2">
+
+                                    <ul>
+                                        <li>
+                                            As a <strong>Core Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View the list</strong> of all user registration requests
+                                                    submitted by users.
+                                                </li>
+                                                <li>
+                                                    Can view the information of new user like Name, Email Address,
+                                                    Employee
+                                                    ID, and the business or project they requested access to.
+                                                </li>
+                                                <li>
+                                                    <strong>Change the status</strong> of requests based on the action
+                                                    taken, such as approving or rejecting registration requests.
+                                                </li>
+                                                <li>
+                                                    <strong>Create new users</strong> directly from the User Management
+                                                    module, allowing to manually add users to the system.
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Super Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View the list</strong> of Data Editor Registration requests,
+                                                    if
+                                                    the requests have been approved by the core admin.
+                                                </li>
+                                                <li>
+                                                    Can view the information of new user like Name, Email Address,
+                                                    Employee
+                                                    ID, and the business or project they requested access to.
+                                                </li>
+                                                <li>
+                                                    <strong>Change the status</strong> of requests based on the action
+                                                    taken, such as approving or rejecting registration requests.
+                                                </li>
+                                                <li>
+                                                    <strong>Create new users</strong> directly from the User Management
+                                                    module, allowing to manually add users to the system.
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>GSA Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View the list</strong> of all user registration requests
+                                                    submitted by new users, including Data Viewers and Data Editors.
+                                                </li>
+
+                                            </ol>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+                            <section #moduleManagementSection id="moduleManagementSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    7.2 Module Management
+                                </h5>
+                                <img src="assets/images/User_Manual/Module Management.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    You will be able to view the Module Management option under Admin Module after
+                                    logging
+                                    in to the Portal. It allows Admin to assign specific modules and layers to new users
+                                    (Data Viewers or Data Editors) based on their roles and responsibilities within the
+                                    portal. This functionality helps control access and permissions to different parts
+                                    of
+                                    the system.
+                                </p>
+                                <div class="px-2">
+                                    <ul>
+                                        <li>
+                                            As a <strong>Core Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>Assign modules and layers</strong> to new users (Data
+                                                    Viewer/Data Editor) after they are registered and approved.
+                                                </li>
+                                                <li>
+                                                    To assign modules and layers to a user:
+                                                    <ol>
+                                                        <li>
+                                                            Select the <strong>employee ID</strong> of the user from the
+                                                            available list.
+                                                        </li>
+                                                        <li>
+                                                            Choose the appropriate <strong>modules</strong> and
+                                                            <strong>layers</strong> to assign to the user based on their
+                                                            role.
+                                                        </li>
+                                                        <li>
+                                                            Click the <strong>"Save"</strong> button to confirm and save
+                                                            the
+                                                            assigned modules and layers for that user.
+                                                        </li>
+                                                    </ol>
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Super Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>Assign modules and layers</strong> to users, only after the
+                                                    user
+                                                    has been approved by the <strong>Core Admin</strong>.
+                                                </li>
+                                                <li>
+                                                    If the <strong>Core Admin</strong> has already assigned modules and
+                                                    layers to a user, you will be able to:
+                                                    <ol>
+                                                        <li>
+                                                            <strong>View</strong> the modules and layers already
+                                                            assigned to
+                                                            the user.
+                                                        </li>
+                                                        <li>
+                                                            <strong>Make further changes</strong> to the modules and
+                                                            layers
+                                                            as needed.
+                                                        </li>
+                                                        <li>
+                                                            After making any necessary changes, click the
+                                                            <strong>"Save"</strong> button to update the user's access.
+                                                        </li>
+                                                    </ol>
+                                                </li>
+                                            </ol>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+                            <section #dataManagementSection id="dataManagementSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    7.3 Data Management
+                                </h5>
+                                <img src="assets/images/User_Manual/Module Management.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    You will be able to view the Data Management option under Admin Module after logging
+                                    in
+                                    to the Portal. It allows users to manage data update requests, track their status,
+                                    and
+                                    perform necessary actions based on their role within the portal.
+                                </p>
+                                <div class="px-2">
+                                    <ul>
+                                        <li>
+                                            As a <strong>Data Editor</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> the data update requests that you have
+                                                    submitted
+                                                    through the "Attribute Editing" functionality.
+                                                </li>
+                                                <li>
+                                                    <strong>Track</strong> the status of each data update request you
+                                                    have
+                                                    shared.
+
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Core Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all data update requests submitted by all Data
+                                                    editor
+                                                </li>
+                                                <li>
+                                                    <strong>Change the status</strong> of requests based on the action
+                                                    taken, such as validating or approving requests.
+
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Super Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all data update requests submitted by Data
+                                                    Editor,
+                                                    if approved by the Core Admin.
+                                                </li>
+                                                <li>
+                                                    <strong>Change the status</strong> of requests, based on the action
+                                                    taken, such as final approval.
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>GSA Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all data update requests submitted by Data
+                                                    Editor.
+                                                </li>
+                                                <li>
+                                                    <strong>Track</strong> the progress of the requests but cannot
+                                                    directly
+                                                    approve or reject them
+                                                </li>
+                                            </ol>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <p>
+                                    Data Updation Status:
+                                </p>
+                                <ul>
+                                    <li>
+                                        <strong>CA Validation In-Progress:</strong> Data modified by Data Editor is
+                                        under
+                                        validation by the respective Core Admin.
+                                    </li>
+                                    <li>
+                                        <strong>SA Approval In-Progress:</strong> Request approved by Core Admin and is
+                                        with
+                                        Super Admin for approval.
+                                    </li>
+                                    <li>
+                                        <strong>Published:</strong> Change request approved by Super Admin and is
+                                        published
+                                        in the platform.
+                                    </li>
+                                    <li>
+                                        <strong>Rejected:</strong> Request upheld or denied.
+                                        <ol>
+                                            <li>
+                                                Note: The data will be published and made visible on the web portal
+                                                after
+                                                receiving final approval from the Super Admin.
+                                            </li>
+                                        </ol>
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #issueFeedbackSection id="issueFeedbackSection">
+
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    7.4 Issue & Feedback Management
+                                </h5>
+                                <img src="assets/images/User_Manual/Issue and Feedback.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    You will be able to view the issue and feedback management module after logging in
+                                    to
+                                    the portal. The Issue and Feedback Management module allows users to submit, track,
+                                    and
+                                    manage feedback related to data or platform issues.
+                                </p>
+                                <div class="px-2">
+                                    <ul>
+                                        <li>
+                                            As a <strong>Data Admin</strong>, you can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> the list of feedback that you have submitted.
+                                                </li>
+                                                <li>
+                                                    <strong>Track</strong> the status of each feedback item you’ve
+                                                    submitted.
+                                                </li>
+
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Super Admin, Core Admin,</strong> or <strong>GSA
+                                                Admin</strong>,
+                                            you have elevated access to the feedback management system. You can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all feedback submissions made by all users,
+                                                    including your own.
+                                                </li>
+                                                <li>
+                                                    <strong>Track</strong> the status of all feedback items across the
+                                                    system.
+                                                </li>
+
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Data Editor</strong>, you have the ability to view all
+                                            submitted
+                                            feedback and take action on it. You can:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all feedback, including details such as Module
+                                                    and
+                                                    Layer name, Feedback raised by (user) and Description/Justification
+                                                    of
+                                                    the feedback.
+                                                </li>
+                                                <li>
+                                                    <strong>Take action</strong> on feedback based on its justification
+                                                    and
+                                                    approval status
+                                                </li>
+
+                                            </ol>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <p>
+                                    Feedback Status is as follows:
+                                </p>
+                                <ul>
+                                    <li>
+                                        <strong>Open:</strong> No action taken on the feedback received.
+                                    </li>
+                                    <li>
+                                        <strong> In-Progress:</strong> Data Editor changes the state from Open to
+                                        In-Progress if changes are to be made or else puts the feedback into On-Hold
+                                        status
+                                        with appropriate reasons.
+                                    </li>
+                                    <li>
+                                        <strong>Closed:</strong> Data Editor closes the feedback line item when the
+                                        updated
+                                        data is published into the platform as per the Data Management Approval flow.
+                                    </li>
+                                    <li>
+                                        <strong>Hold:</strong> Data editor can keep the feedback on Hold status with
+                                        appropriate reason.
+                                    </li>
+                                </ul>
+                            </section>
+                            <section #helpSupportSection id="helpSupportSection">
+                                <h5 class="text-red-purple fw-bold mb-4">
+                                    7.5 Help & Support Management
+                                </h5>
+                                <img src="assets/images/User_Manual/Help and Support.jpg"
+                                    class="img-fluid mb-2 width-setauto" alt="Profile" />
+                                <p>
+                                    You will be able to view the Help & Support option under Admin Module after logging
+                                    in
+                                    to the Portal. This section provides access to messages and inquiries sent through
+                                    the
+                                    "Contact Us" section of the portal.
+                                </p>
+                                <div class="px-2">
+                                    <ul>
+                                        <li>
+                                            As a <strong>Data Editor</strong> an <strong>Data Viewer</strong>, you can
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> the messages and inquiries that you have sent
+                                                    through the Contact Us section.
+                                                </li>
+                                                <li>
+                                                    <strong>Track</strong> the current status of each message or inquiry
+                                                    you’ve submitted.
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Super Admin</strong>, you have the ability to:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all messages and inquiries submitted by all
+                                                    users.
+                                                </li>
+                                                <li>
+                                                    <strong>Track</strong> the status of each user’s message or inquiry.
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            As a <strong>Core Admin (CA)</strong> or <strong>GSA Admin</strong> (GSA),
+                                            you
+                                            have extended permissions:
+                                            <ol>
+                                                <li>
+                                                    <strong>View</strong> all messages and inquiries submitted by all
+                                                    users.
+                                                </li>
+                                                <li>
+                                                    <strong>Change the status</strong> of messages or inquiries, based
+                                                    on
+                                                    the action taken.
+
+                                                </li>
+                                            </ol>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <p>
+                                    Feedback Action & Status
+                                </p>
+                                <ul>
+                                    <li>
+                                        <strong>Open:</strong> No action taken on the feedback received.
+                                    </li>
+                                    <li>
+                                        <strong> In-Progress:</strong> GSA Admin team, CA changes the status when action
+                                        is
+                                        taken on the support request.
+                                    </li>
+                                    <li>
+                                        <strong>Closed:</strong> GSA Admin team, CA changes the status to Closed when
+                                        the
+                                        user’s request/issue is fulfilled / resolved.
+                                    </li>
+                                    <li>
+                                        <strong>Hold:</strong> GSA Admin team, CA changes the status to Hold with
+                                        appropriate reason.
+                                    </li>
+                                </ul>
+                            </section>
+                        </div>
+
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

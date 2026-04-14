@@ -1,0 +1,31 @@
+header {
+    background: transparent linear-gradient(90deg, var(--bs-real-blue) 0%, var(--bs-red-purple) 100%) 0% 0% no-repeat padding-box;
+
+    .logo-container {
+        z-index: 0;
+        position: inherit;
+    }
+
+    .header-container {
+        background: url(../../../assets/images/svg/header-back.svg) no-repeat left top;
+        background-size: auto 100%;
+    }
+}
+
+.page-header {
+    padding: 3.571rem 0;
+    background: transparent linear-gradient(90deg, var(--bs-real-blue) 0%, #2676B2 42%, var(--bs-red-purple) 100%) 0% 0% no-repeat padding-box;
+    color: var(--bs-white);
+    margin-bottom: 1.5rem;
+
+    h2 {
+        font-size: 2.714rem;
+        font-weight: 600;
+    }
+
+    .link-list {
+        a {
+            font-size: 1rem;
+        }
+    }
+}

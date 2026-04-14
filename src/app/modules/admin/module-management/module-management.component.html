@@ -1,0 +1,131 @@
+<!-- <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+    <div formArrayName="employees">
+        <div *ngFor="let employee of employeeForm.get('employees')['controls']; let i = index" [formGroupName]="i">
+            <label for="employeeId">Employee ID:</label>
+            <select formControlName="employeeId" id="employeeId">
+            </select>
+
+            <label for="role">Role:</label>
+            <select formControlName="role" id="role">
+            </select>
+
+            <label for="business">Business:</label>
+            <select formControlName="business" id="business">
+            </select>
+
+            <div formGroupName="access">
+                <div formGroupName="planning">
+                    <label>Planning:</label>
+                    <input type="checkbox" formControlName="selectAll" (change)="toggleSelectAll('planning', i)" /> Select All
+                    <input type="checkbox" formControlName="option1" /> NA
+                    <input type="checkbox" formControlName="option2" /> NA
+                    <input type="checkbox" formControlName="option3" /> NA
+                </div>
+                <div formGroupName="land">
+                    <label>Land:</label>
+                    <input type="checkbox" formControlName="selectAll" (change)="toggleSelectAll('land', i)" /> Select All
+                    <input type="checkbox" formControlName="option1" /> NA
+                    <input type="checkbox" formControlName="option2" /> NA
+                    <input type="checkbox" formControlName="option3" /> NA
+                </div>
+                <div formGroupName="utility">
+                    <label>Utility:</label>
+                    <input type="checkbox" formControlName="selectAll" (change)="toggleSelectAll('utility', i)" /> Select All
+                    <input type="checkbox" formControlName="electric" /> Electric
+                    <input type="checkbox" formControlName="telecommunication" /> Telecommunication
+                    <input type="checkbox" formControlName="water" /> Water
+                </div>
+            </div>
+            <button type="button" (click)="removeEmployee(i)">Remove Employee</button>
+        </div>
+    </div>
+    <button type="button" (click)="addEmployee()">Add Employee</button>
+    <button type="submit">Submit</button>
+</form> -->
+<form class="container-fluid py-1">
+    <div class="row g-3 align-items-center">
+        <div class="col-auto">
+            <div class="form-group">
+                <label for="" class="form-label mb-1 fw-bold">Employee ID</label>
+                <select id="employee_id" class="form-select relative-error" (change)="get_user_assign_business($event)" >
+                    <option value="" selected>Select Employee Id</option>
+                    <option *ngFor="let employee of employee_data" [value]="employee.user_id">{{ employee.employee_id }}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-auto">
+            <div class="form-group">
+                <label for="" class="form-label mb-1 fw-bold">Bussiness</label>
+                <select id="business_id" class="form-select relative-error" (change)="get_user_assign_project_location($event)">
+                    <option value="" selected>Select Business</option>
+                    <option *ngFor="let business of business_data" [value]="business.business_id">{{ business.business_name }}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-auto">
+            <div class="form-group">
+                <label for="" class="form-label mb-1 fw-bold">Project Site</label>
+                <select id="project_id" class="form-select relative-error" (change)="get_all_module_by_user()">
+                    <option value="" selected>Select Project Site</option>
+                    <option *ngFor="let project of project_data" [value]="project.project_id">{{ project.project_name }}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-auto ms-auto">
+            <div class="form-group">
+                <div class="form-check">
+                    <input [disabled]="isviewerr" class="form-check-input" type="checkbox" value="" (change)="toggleAllViewer($event)">
+                    <label class="form-check-label" for="">
+                        Select All Viewer
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="col-auto">
+            <div class="form-group">
+                <div class="form-check">
+                    <input [disabled]="isEditor" class="form-check-input" type="checkbox" value="" (change)="toggleAllDE($event)">
+                    <label class="form-check-label" for="">
+                        Select All D.E
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <hr class="mt-0">
+        </div>
+    </div>
+</form>
+<div class="container-fluid">
+    <div class="row g-4">
+        <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col" *ngFor="let item of modules">
+            <h6 class="mb-3 px-3 py-2 text-center bg-lighter border-top border-bottom border-light fw-bold">{{ item.title }}</h6>
+            <div class="d-flex text-center">
+                <span class="ms-auto fw-bold" remSize [minWPX]="48" [wPX]="48" [fs]="13">Viewer</span>
+                <span class="ms-2 fw-bold" remSize [minWPX]="22" [wPX]="22" [fs]="13">DE</span>
+            </div>
+            <div class="d-flex align-items-center text-center">
+                <span class="fw-bold" remSize [fs]="13">Select All</span>
+                <span class="ms-auto" remSize [minWPX]="48" [wPX]="48">
+                    <input disabled={{isviewerr}} [(ngModel)]="item.viewerEnable" class="form-check-input border-dark" type="checkbox" [id]="'viewerAll-'+item.id" (change)="toggleAll(item, 'viewerEnable', $event)">
+                </span>
+                <span class="ms-2" remSize [minWPX]="22" [wPX]="22">
+                    <input disabled={{isEditor}}  [(ngModel)]="item.deEnable" class="form-check-input border-dark" type="checkbox" [id]="'deAll-'+item.id" (change)="toggleAll(item, 'deEnable', $event)">
+                </span>
+            </div>            
+            <hr class="my-2">
+            <div class="d-flex align-items-center mb-2" *ngFor="let i of item.children">
+                <span class="fw-600 text-start text-black" remSize [fs]="13">{{ i.title }}</span>
+                <span class="ms-auto text-center" remSize [minWPX]="48" [wPX]="48">
+                    <input disabled={{isviewerr}} (change)="check_uncheck_module($event , i)" class="form-check-input border-dark" type="checkbox" [(ngModel)]="i.viewerEnable">
+                </span>
+                <span class="ms-2 text-center" remSize [minWPX]="22" [wPX]="22">
+                    <input disabled={{isEditor}} (change)="check_uncheck_module($event , i)"  class="form-check-input border-dark" type="checkbox" [(ngModel)]="i.deEnable">
+                </span>
+            </div>
+        </div>
+        <div class="col-12 d-flex justify-content-center">
+            <button class="btn btn-real-blue text-white fw-bold" (click)="save_selected_module()">Save</button>
+        </div>
+    </div>
+</div>

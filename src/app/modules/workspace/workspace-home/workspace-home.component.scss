@@ -1,0 +1,10 @@
+// @import url('../../../../assets/style/map-main.css');
+
+
+
+
+:host::ng-deep{
+    .esri-view .esri-view-root{
+        height: 100%;
+    }
+}

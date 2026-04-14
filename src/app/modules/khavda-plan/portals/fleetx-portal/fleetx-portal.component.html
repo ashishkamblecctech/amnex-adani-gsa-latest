@@ -1,0 +1,100 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex align-items-center justify-content-between mb-2 blue-title">
+        <h6 class="fw-bold m-0 me-3 text-white">Fleet X</h6>
+        <div class="btn-group">
+            <button title="Minimize" class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2"
+                (click)="toggleFleetX()"></button>
+            <button title="Close" (click)="khavdaPlanComponent.toggleFleetxPortal(); toggelFleetTooltilPortal('all')"
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+        </div>
+    </div>
+    <div class="text-center h-100 overflow-auto" *ngIf="!isFleet">
+
+        <form [formGroup]="fleetxPortalForm">
+            <div>
+                <select class="form-select text-white mb-2 bg-light-black" (change)="onChangeState($event)"
+                    formControlName="state">
+                    <option value="">Select State</option>
+                    <option selected value="24296">Mundra</option>
+                    <option value="27749">AGEL</option>
+                </select>
+            </div>
+        </form>
+
+        <div class="overflow-auto custom-height">
+            <div class="rounded-2 bg-dark-gray mb-2">
+                <div
+                    class="d-flex align-items-center justify-content-between w-100 p-2 content-row total-number flex-column flex-wrap">
+                    <span class="text-white text-center mb-2 mx-auto">Total Vehicles ({{total_vehicles}})</span>
+                    <div class="d-flex align-items-center justify-content-between w-100">
+                        <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48"
+                            (click)="filterStatus('STARTED')" [class.activeCard]="activeStatusFilter === 'STARTED'">
+                            <span class="text-white mb-1 font-18-px">{{started}}</span>
+                            <span class="py-1 px-3 text-success rounded-4 small bg-success bg-opacity-25 fw-semibold">Started</span>
+                        </div>
+                        <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48"
+                            (click)="filterStatus('COMPLETED')"
+                            [class.activeCard]="activeStatusFilter === 'COMPLETED'">
+                            <span class="text-white mb-1 font-18-px">{{completed}}</span>
+                            <span
+                                class="py-1 px-3 text-primary rounded-4 small bg-primary bg-opacity-25 fw-semibold">Completed</span>
+                        </div>
+
+                    </div>
+                    <br>
+                    <div class="d-flex align-items-center justify-content-between w-100">
+                        <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48"
+                            (click)="filterStatus('LATE')" [class.activeCard]="activeStatusFilter === 'LATE'">
+                            <span class="text-white mb-1 font-18-px">{{late}}</span>
+                            <span
+                                class="py-1 px-3 text-danger rounded-4 small bg-danger bg-opacity-25 fw-semibold">Job Late</span>
+                        </div>
+                        <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48"
+                            (click)="filterStatus('SCHEDULED')"
+                            [class.activeCard]="activeStatusFilter === 'SCHEDULED'">
+                            <span class="text-white mb-1 font-18-px">{{scheduled}}</span>
+                            <span
+                                class="py-1 px-3 text-warning rounded-4 small bg-warning bg-opacity-25 fw-semibold">Job Scheduled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a class="btn btn-flat btn-sm text-white p-2 mx-auto mt-3 mb-0 bg-real-blue"
+            href="https://app.fleetx.io/users/login" target="_blank" title="Visit Fleetx Platform">Visit Fleetx
+            Platform</a>
+    </div>
+</div>
+<div class="position-absolute fleetx-khavda" id="fleetTooltipDetails" #fleetTooltipDetails>
+    <div class="d-flex flex-column max-h-100-p rounded-2 p-3 fleetx-wrapper">
+        <div class="d-flex align-items-center justify-content-between mb-0">
+            <h6 class="fw-bold m-0 me-3">{{vechileId}} | {{clickedFleetxVechicleNummber}}</h6>
+            <div class="btn-group d-flex align-items-center">
+                <button (click)="toggelFleetTooltilPortal('graphic')"
+                    class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close" title="Close"></button>
+            </div>
+        </div>
+        <div class="tooltip-block-details">
+            <p class="text-gray mt-1">Driver Name : {{driverName}} </p>
+            <ul class="text-white m-0 p-0 list-unstyled border-0">
+                <!-- <li>
+                    <span>Status</span><span class="text-success">Running</span>
+                </li> -->
+                <li *ngFor="let item of fleet_info_key_value">
+                    <span><b>{{ item.key }}</b></span>{{ item.value }}
+                </li>
+            </ul>
+
+            <div class="location ps-4  my-3 d-flex align-items-center justify-content-start">
+                <span class="text-white" style="word-break: break-word;overflow-wrap: break-word;display: block;">{{address}}</span>
+            </div>
+
+            <p class="p-0 mb-2 py-2 m-0 last-updated d-flex align-items-center position-absolute top-auto bottom-0">
+                Last Updated : <span class="ms-2 text-opacity-25">{{ lastUpdatedTowerDateTime | date:'dd/MM/yyyy hh:mm
+                    a'}}</span>
+            </p>
+
+        </div>
+    </div>
+</div>

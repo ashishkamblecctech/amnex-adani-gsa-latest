@@ -1,0 +1,180 @@
+<div class="h-100 w-100 d-flex flex-column">
+    <div class="container-fluid">
+        <div class="row gx-3">
+            <div class="col-md-6 col-lg-3" >
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_transport_area"><i
+                            class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{total_transport_area}} hA</span><i
+                            class="ms-3 text-secondary">Total Transport Area</i></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" >
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_road_area"><i
+                            class="icon fa fa-x-road me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{total_road_area}} hA</span><i
+                            class="ms-3 text-secondary">Total Road Area</i></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" >
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_road_length">
+                        <i class="icon fa fa-x-distance me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{total_road_length}} km</span><i
+                            class="ms-3 text-secondary">Total Road Length</i></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" >
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_bridges_flyover"><i
+                            class="icon fa fa-x-distance me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{bridges_flyover}}</span><i
+                            class="ms-3 text-secondary">Bridges / Flyover </i></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid flex-grow-1 d-flex flex-column">
+        <div class="row gx-3 flex-grow-1">
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Road Area (Area in ha)</h6>
+                    </div>
+                    <div class="row gx-3 flex-grow-1" remSize [hPX]="180">
+                        <div class="col-md-8 h-100">
+                            <div class="chart-box flex-grow-1 position-relative h-100">
+                                <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #roadAreaChart>
+                                    <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                        <p class="m-0">NA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 h-100 d-flex">
+                            <div class="legends p-3 w-100 overflow-auto my-auto" remSize [mHP]="100" #roadAreaLegends>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Development Status (Area in ha)</h6>
+                    </div>
+                    <div class="row gx-3 flex-grow-1" remSize [hPX]="180">
+                        <div class="col-md-8 h-100">
+                            <div class="chart-box flex-grow-1 position-relative h-100">
+                                <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100"#developmentStatusChart>
+                                    <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                        <p class="m-0">NA</p>
+                                    </div>
+                                </div>
+                                    
+                            </div>
+                        </div>
+                        <div class="col-md-4 h-100 d-flex">
+                            <div class="legends p-3 w-100 overflow-auto my-auto" remSize [mHP]="100"
+                                #developmentStatusLegends></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-3">
+        <div class="row gx-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_railway_area"><i
+                            class="icon fa fa-x-train me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{total_railway_area}} hA</span><i
+                            class="ms-3 text-secondary">Total Railway Area</i></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_railway_network_length"><i
+                            class="icon fa fa-x-train-network me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{railway_network_length}} km</span><i
+                            class="ms-3 text-secondary">Railway Network Length</i>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_yard_area"><i
+                            class="icon fa fa-x-train-workshop me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{yard_area}} hA</span><i
+                            class="ms-3 text-secondary">Yard Area</i></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_locomotive_engines_no"><i
+                            class="icon fa fa-x-train-engine me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10 "
+                            remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                            class="title me-auto h5 m-0 fw-600">{{locomotive_engines_no}}</span><i
+                            class="ms-3 text-secondary">Locomotive Engines (no.)</i></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid flex-grow-1 d-flex flex-column">
+        <div class="row g-3 flex-grow-1 mb-3" [ngClass]="{ 'hidden-block': !(project_id == 7 || project_id == 12 || project_id == 1) }">  <!-- *ngIf="project_id != 199 && project_id != 84 && project_id != 85" -->
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Railway Network (Length in Km)</h6>
+                    </div>
+                    <div class="row gx-3 flex-grow-1" remSize [hPX]="180">
+                        <div class="col-md-8 h-100">
+                            <div class="chart-box flex-grow-1 position-relative h-100">
+                                <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #railwayNetworkChart>
+                                    <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                        <p class="m-0">NA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 h-100 d-flex">
+                            <div class="legends p-3 w-100 overflow-auto my-auto" remSize [mHP]="100" #railwayNetworkLegends></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Railway Yard (Area in ha)</h6>
+                    </div>
+                    <div class="row gx-3 flex-grow-1" remSize [hPX]="180">
+                        <div class="col-md-8 h-100">
+                            <div class="chart-box flex-grow-1 position-relative h-100">
+                                <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #railwayYardChart>
+                                    <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                        <p class="m-0">NA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 h-100 d-flex">
+                            <div class="legends p-3 w-100 overflow-auto my-auto" remSize [mHP]="100"
+                                #railwayYardLegends></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

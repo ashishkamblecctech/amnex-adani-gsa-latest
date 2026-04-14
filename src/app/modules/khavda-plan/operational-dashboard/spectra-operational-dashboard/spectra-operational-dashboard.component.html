@@ -1,0 +1,154 @@
+<div class="d-flex flex-column align-items-start w-100 bg-more-dark-gray p-2 all-data" [class.active]="!isMinimized">
+    <div class="d-flex align-items-stretch w-100">
+        <div class="d-flex gap-2 align-items-center justify-content-between w-100 pb-2" remSize>
+            <h6 class="fw-bold text-white m-0 me-3">Drone Survey Details</h6>
+            <button
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" title="Minimize" (click)="toggleMinimize()"></button>
+        </div>
+    </div>
+    <div class="bg-darker p-1 pt-2 w-100 border-top border-secondary" #energyProduction *ngIf="!isMinimized">
+        <div class="d-flex gap-2 flex-column flex-wrap mb-2">
+            <ul class="nav nav-tabs mb-0 bg-dark-gray border-0">
+                <li class="nav-item bg-transparent border-0">
+                    <button class="nav-link bg-transparent text-white border-0"
+                        [class.active]="activeTab === 'Block/Inverter Progress'" (click)="setTab('Block/Inverter Progress')">
+                        Block / Inverter
+                    </button>
+                </li>
+                <li class="nav-item bg-transparent border-0">
+                    <button class="nav-link bg-transparent text-white border-0"
+                        [class.active]="activeTab === 'Robot Progress'" (click)="setTab('Robot Progress')">
+                        Robot Progress
+                    </button>
+                </li>
+                <li class="nav-item bg-transparent border-0">
+                    <button class="nav-link bg-transparent text-white border-0"
+                        [class.active]="activeTab === 'AC Work Progress'" (click)="setTab('AC Work Progress')">
+                        Ac Work Progress
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="d-flex gap-2 flex-column flex-wrap" > <!-- *ngIf="activeTab == 'Block/Inverter Progress'"-->
+            <div class="card bg-transparent p-0 pb-2 mb-3 rounded-0">
+                <div class="row">
+                    <div class="gap-3 d-flex flex-nowrap align-items-center">
+                        <div class=" d-flex align-items-center justify-content-start gap-2">
+                            <p class="fw-bold mb-0 text-white">Filter</p>
+                            <img src="assets/images/svg/filter.svg" alt="Filter" />
+                        </div>
+
+                        <div class="filter-contnet" *ngIf="activeTab == 'Block/Inverter Progress'">
+                            <select 
+                                class="form-select bg-light-black text-white font-12-px fw-bold" (change)="onBlockChanges($event)" [(ngModel)]="selectedBlock">
+                                <option *ngFor="let block of blockDropDownValue" [value]="block.block_name">
+                                    {{ block.block_name }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="date" id="chartFilterDate" *ngIf="activeTab != 'AC Work Progress'">
+                            <kendo-datepicker class="bg-light-black text-white" adaptiveMode="auto"
+                                [min]="minFilterDate" [max]="maxFilterDate"
+                                [disabledDates]="isDateDisabled"
+                                [(ngModel)]="selectedFilterDate" placeholder="DD-MM-YYYY"
+                                format="dd/MM/yyyy"
+                                (valueChange)="onChartDateChange($event)" title="Calendar"></kendo-datepicker>
+                        </div>
+
+                        <div class="date" id="acChartFilterDate" *ngIf="activeTab == 'AC Work Progress'">
+                            <kendo-datepicker class="bg-light-black text-white" adaptiveMode="auto"
+                                [min]="minFilterDate" [max]="maxFilterDate"
+                                [disabledDates]="isACDateDisabled"
+                                [(ngModel)]="selectedACFilterDate" placeholder="DD-MM-YYYY"
+                                format="dd/MM/yyyy"
+                                (valueChange)="onACChartDateChange($event)" title="Calendar"></kendo-datepicker>
+                        </div>
+
+                        <!-- <div class="mw-auto">
+                            <button class="btn btn-white w-100" (click)="clear()">Clear</button>
+                        </div> -->
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-column flex-wrap">
+            <ng-container [ngSwitch]="activeTab">
+
+                <!-- AC Work Progress TAB -->
+                <div *ngSwitchCase="'Block/Inverter Progress'">
+                    <div class="row g-3">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-9">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning fw-semibold">Block Progress
+                                            </h6>
+                                            <div id="blockProgressChart" class="w-100" remSize [hPX]="150">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning text-center bg-black p-2 fw-semibold">Inverter Progress</h6>
+                                            <div id="inverterProgressChart" class="w-100" remSize
+                                                [hPX]="150"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Robot Progress TAB -->
+                <div *ngSwitchCase="'Robot Progress'">
+                    <div class="row g-3">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning fw-semibold">Robot Progress</h6>
+                                            <div id="robotProgressChart" class="w-100" remSize [hPX]="150">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- AC Work Progress TAB -->
+                <div *ngSwitchCase="'AC Work Progress'">
+                    <div class="row g-3">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning fw-semibold">Ac Work Progress</h6>
+                                            <div id="acWorkProgressChart" class="w-100" remSize [hPX]="150">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </ng-container>
+        </div>
+    </div>
+</div>

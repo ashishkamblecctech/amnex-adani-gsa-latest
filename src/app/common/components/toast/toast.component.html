@@ -1,0 +1,11 @@
+<div class="toast-container position-fixed top-0 start-50 translate-middle-x p-5 overflow-hidden h-100 pe-none">
+    <div *ngFor="let toast of toasts" class="toast pe-auto fade show shadow" [ngClass]="{'bg-success': toast.type === 'success', 'bg-danger': toast.type === 'error', 'bg-real-blue': toast.type === 'info'}" role="alert" @toastAnimation>
+        <div class="toast-header bg-darker bg-opacity-25 text-white">
+            <strong class="me-auto">{{ toast.title }}</strong>
+            <button *ngIf="!toast.autoHide" type="button" class="btn py-0 btn-outline-lighter border-0 outline-none" (click)="remove(toast.id)" aria-label="Close"><i class="fa fa-close"></i></button>
+        </div>
+        <div class="toast-body text-white">
+            {{ toast.message }}
+        </div>
+    </div>
+</div>

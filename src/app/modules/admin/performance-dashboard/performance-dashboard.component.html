@@ -1,0 +1,217 @@
+<div class="h-100 w-100 overflow-auto pb-3">
+    <div class="container-fluid">
+        <div class="row gx-3">
+            <div class="col">
+                <div (click)="gotoUserManagement()"  class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <i class="icon fa fa-user me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                        <span class="title me-auto h5 m-0 fw-600">{{registered_user}}</span>
+                        <i class="w-100 mt-3 text-secondary">Registered</i>
+                    </p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <i class="icon fa fa-user me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                        <span class="title me-auto h5 m-0 fw-600">{{loggedin}}</span>
+                        <i class="w-100 mt-3 text-secondary">Logged In</i>
+                    </p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <i class="icon fa fa-x-clock me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                        <span class="title me-auto h5 m-0 fw-600">{{avg_session_time}} Min</span>
+                        <i class="w-100 mt-3 text-secondary">Avg. Session Time</i>
+                    </p>
+                </div>
+            </div>
+            <!-- <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <i class="icon fa fa-x-drop me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                        <span class="title me-auto h5 m-0 fw-600">{{page_wise_drop_count}}</span><i class="w-100 mt-3 text-secondary">Page Drop Off</i>
+                    </p>
+                </div>
+            </div> -->
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <i class="icon fa fa-x-git-pull me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                        <span class="title me-auto h5 m-0 fw-600">{{request_count}}</span>
+                        <i class="w-100 mt-3 text-secondary">Registration Request Count</i>
+                    </p>
+
+                </div>
+            </div>
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <label for="business_id" class="form-label">Filter</label>
+                        <select id="business_id" class="form-select relative-error" (change)="filterChartData($event)">
+                            <option value="" disabled>Select Day</option>
+                            <option value="1" selected>Today</option>
+                            <option value="7">Last 7 Days</option>
+                            <option value="15">Last 15 Days</option>
+                        </select>                        
+                    </p>
+                </div>
+            </div>
+            <div class="col" style="display: none;">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3">
+                    <p class="m-0 d-flex align-items-center w-100 flex-wrap">
+                        <button (click)="generateArcGisToken()" class="btn btn-lighter ms-3"><i class="fa fa-file-excel-o me-2"></i>Generate ArcGIS Token</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="container-fluid mb-2">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <div class="title mb-3">
+                                <h6 class="fw-bold m-0">Errors</h6>
+                                <i class="text-secondary mt-2 d-block">Total Errors</i>
+                            </div>
+                        </div>
+                        <div class="ms-3 text-end">
+                            <!-- <button class="btn btn-flat btn-sm"><i class="fa fa-ellipsis-h"></i></button> -->
+                            <b class="d-block text-danger">{{total_error}}</b>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1" remSize [hPX]="280">
+                        <div class="chart-box flex-grow-1 position-relative h-100">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100 overflow-auto">
+                                <ul class="list-unstyled m-0">
+                                    <li *ngFor="let error of error_data" class="border-top py-2 d-flex">
+                                        <b>Error:<small class="d-flex mt-2 fw-normal"><i>{{error.created_on}}</i></small></b>
+                                        <p class="flex-grow-1 mx-3">{{error.description.split(":")[0]}}</p>
+                                    </li>
+                                    <!-- <li class="border-top py-2 d-flex">
+                                        <b>Download Error:<small class="d-flex mt-2 fw-normal"><i>21/02/2024</i></small></b>
+                                        <p class="flex-grow-1 mx-3">Description</p>
+                                        <b class="h5 mb-auto me-3 mt-3">100</b>
+                                    </li>
+                                    <li class="border-top py-2 d-flex">
+                                        <b>Download Error:<small class="d-flex mt-2 fw-normal"><i>21/02/2024</i></small></b>
+                                        <p class="flex-grow-1 mx-3">Description</p>
+                                        <b class="h5 mb-auto me-3 mt-3">100</b>
+                                    </li>
+                                    <li class="border-top py-2 d-flex">
+                                        <b>Download Error:<small class="d-flex mt-2 fw-normal"><i>21/02/2024</i></small></b>
+                                        <p class="flex-grow-1 mx-3">Description</p>
+                                        <b class="h5 mb-auto me-3 mt-3">100</b>
+                                    </li>
+                                    <li class="border-top py-2 d-flex">
+                                        <b>Download Error:<small class="d-flex mt-2 fw-normal"><i>21/02/2024</i></small></b>
+                                        <p class="flex-grow-1 mx-3">Description</p>
+                                        <b class="h5 mb-auto me-3 mt-3">100</b>
+                                    </li>
+                                    <li class="border-top py-2 d-flex">
+                                        <b>Download Error:<small class="d-flex mt-2 fw-normal"><i>21/02/2024</i></small></b>
+                                        <p class="flex-grow-1 mx-3">Description</p>
+                                        <b class="h5 mb-auto me-3 mt-3">100</b>
+                                    </li> -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Page Drop Off</h6>
+                    </div>
+                    <div class="flex-grow-1" remSize [hPX]="280">
+                        <div class="chart-box flex-grow-1 position-relative h-100">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #availability>
+                                <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                    <p class="m-0">No data available for the chart.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-3">
+        <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+            <!-- <div class="title mb-3">
+                <h6 class="fw-bold m-0">API Response</h6>
+            </div> -->
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="chart-box flex-grow-1 position-relative border rounded" remSize [hPX]="280">
+                        <div class="position-absolute max-w-100-p w-100 h-100" #users>
+                            <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                <p class="m-0">No data available for the chart.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chart-box flex-grow-1 position-relative border rounded" remSize [hPX]="280">
+                        <div class="position-absolute max-w-100-p w-100 h-100" #chartDemo1>
+                            <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                <p class="m-0">No data available for the chart.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chart-box flex-grow-1 position-relative border rounded" remSize [hPX]="280">
+                        <div class="position-absolute max-w-100-p w-100 h-100" #chartDemo2>
+                            <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                <p class="m-0">No data available for the chart.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Tools/Feature Utilization</h6>
+                    </div>
+                    <div class="flex-grow-1" remSize [hPX]="280">
+                        <div class="chart-box flex-grow-1 position-relative h-100">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #utilization>
+                                <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                    <p class="m-0">No data available for the chart.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">Resolution SLA</h6>
+                    </div>
+                    <div class="flex-grow-1" remSize [hPX]="280">
+                        <div class="chart-box flex-grow-1 position-relative h-100">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #resolutionSLA>
+                                <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                    <p class="m-0">No data available for the chart.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

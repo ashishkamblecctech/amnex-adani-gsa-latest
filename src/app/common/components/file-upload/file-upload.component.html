@@ -1,0 +1,2 @@
+<input type="file" (change)="onFileChange($event)" [disabled]="isDisabled" [attr.accept]="acceptedFileTypes.length > 0 ? acceptedFileTypes.join(',') : null" [attr.multiple]="multiple ? true : null" style="display: none;" #fileInput class="form-control" tabindex="-1" />
+<div class="file-names-container d-flex w-100" tabindex="-1"></div>

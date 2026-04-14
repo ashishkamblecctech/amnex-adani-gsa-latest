@@ -1,0 +1,49 @@
+<div class="h-100 w-100 d-flex flex-column">
+    <div class="container-fluid">
+        <div class="row gx-3">
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_project_area"><i class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span class="title me-auto h5 m-0 fw-600 text-nowrap">{{total_project_area}} hA</span><i class="ms-3 text-secondary text-nowrap">Total Project Area</i></p>
+                </div>
+            </div>
+            <!-- <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100"><i class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span class="title me-auto h5 m-0 fw-600 text-nowrap">{{port_water_limit_area}} hA</span><i class="ms-3 text-secondary text-nowrap">Port Water Limit Area</i>
+                    </p>
+                </div>
+            </div> -->
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_crz_area">
+                        <i class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span class="title me-auto h5 m-0 fw-600 text-nowrap">{{total_crz_area}} hA</span><i class="ms-3 text-secondary text-nowrap">Total CRZ Area</i></p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                    <p class="m-0 d-flex align-items-center w-100" *ngIf="has_HTL">
+                        <i class="icon fa fa-x-tide me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10 " remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span class="title me-auto text-nowrap h5 m-0 fw-600">{{HTL}} Km<i class="fa fa-x-graph-line-up text-success"></i> / {{LTL}} Km <i
+                                class="fa fa-x-graph-line-down text-danger"></i></span><span class="ms-3 d-flex flex-column align-items-end"><i class="text-secondary text-nowrap">
+                                </i><small class="text-secondary text-nowrap">High/Low Tide line</small></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid flex-grow-1 d-flex flex-column mb-3">
+        <div class="row gx-3 flex-grow-1">
+            <div class="col-md-12">
+                <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                    <div class="title mb-3">
+                        <h6 class="fw-bold m-0">CRZ Area Categories (Area in hA)</h6>
+                    </div>
+                    <div class="chart-box flex-grow-1 position-relative h-100">
+                        <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #CRZAreaCategoriesChart>
+                            <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                <p class="m-0">N/A.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

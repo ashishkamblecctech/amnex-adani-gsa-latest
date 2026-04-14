@@ -1,0 +1,453 @@
+@import '../../../assets/style/mediaquery.scss';
+
+header {
+
+    .logo-container {
+        z-index: 0;
+        position: inherit;
+        background: url(../../../assets/images/svg/header-back-left.svg) no-repeat right top;
+        background-size: auto 100%;
+    }
+
+    .header-container {
+        background: transparent linear-gradient(90deg, var(--bs-real-blue) 0%, var(--bs-red-purple) 100%) 0% 0% no-repeat padding-box;
+        background-size: auto 100%;
+
+        .controls {
+            .btn {
+
+                &:hover,
+                &:focus,
+                &:active {
+                    background-color: var(--bs-harvest-gold) !important;
+                }
+            }
+        }
+    }
+}
+
+.page-header {
+    padding: 3.571rem 0;
+    background: transparent linear-gradient(90deg, var(--bs-real-blue) 0%, #2676B2 42%, var(--bs-red-purple) 100%) 0% 0% no-repeat padding-box;
+    color: var(--bs-white);
+    margin-bottom: 1.5rem;
+
+    h2 {
+        font-size: 2.714rem;
+        font-weight: 600;
+    }
+
+    .link-list {
+        a {
+            font-size: 1rem;
+        }
+    }
+}
+
+.sidebar-container {
+    .navbar-nav {
+        .nav-item {
+            .nav-link {
+                font-size: 0.75rem;
+                font-weight: bold;
+                position: relative;
+                margin-left: 0.357rem;
+                &:not(.not-link) {
+                    &:after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: -0.357rem;
+                        width: 0.357rem;
+                        height: 100%;
+                    }
+
+                    &.active {
+                        &:after {
+                            background: var(--bs-harvest-gold);
+                        }
+                    }
+
+                    &:hover:not(.active) {
+                        &:after {
+                            background: var(--bs-secondary);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.control-container {
+    min-height: calc(100% - 9.643rem);
+    height: calc(100% - 9.643rem);
+    width: 23.334rem;
+
+    @include media-query(xl) {
+        width: 23.334rem;
+        min-height: calc(100% - 9.643rem);
+        height: calc(100% - 9.643rem);
+    }
+
+    @include media-query(xxl) {
+        width: 22.8571rem;
+        min-height: calc(100% - 9.643rem);
+        height: calc(100% - 9.643rem);
+    }
+}
+
+.drag-placeholder {
+    background-color: var(--bs-real-blue);
+    height: 100%;
+    /* Ensures it takes up the space of the original item */
+    display: block;
+}
+
+.drag-handler {
+    cursor: move;
+}
+
+.overlap-map-control {
+    height: 100%;
+    padding-left: 0.833rem;
+    z-index: 1;
+
+    @include media-query(xl) {
+        margin-left: -1.667rem;
+    }
+
+    @include media-query(xxl) {
+        margin-left: -3.5rem;
+    }
+}
+
+#layer_info_div {
+    max-height: 27.5rem;
+
+    @include media-query(xl) {
+        max-height: 27.5rem;
+        width: 29.1667rem;
+    }
+
+    @include media-query(xxl) {
+        max-height: 35.7143rem;
+        width: 32.6667rem;
+    }
+}
+
+#optional_layers {
+    width: 25.3333rem;
+
+    @include media-query(xl) {
+        width: 25.3333rem
+    }
+
+    @include media-query(xxl) {
+        width: 24.2857rem
+    }
+
+    .optional-layers-container {
+        max-height: 100%;
+    }
+}
+
+.map-types {
+    height: 8.33333rem;
+
+    @include media-query(xl) {
+        height: 8.33333rem
+    }
+
+    @include media-query(xxl) {
+        height: 9.64286rem;
+    }
+
+    li {
+        max-width: 5rem;
+        ;
+
+        @include media-query(xl) {
+            max-width: 5rem;
+        }
+
+        @include media-query(xxl) {
+            max-width: 6.42857rem;
+        }
+
+        .img-container {
+            width: 4.5rem;
+
+            @include media-query(xl) {
+                width: 4.5rem
+            }
+
+            @include media-query(xxl) {
+                width: 5.57143rem;
+            }
+        }
+    }
+}
+
+#maintenance-container {
+    @include media-query(xl) {
+        width: calc(100vw - 29.643rem);
+        left: 29.643rem;
+    }
+
+    @include media-query(xxl) {
+        width: calc(100vw - 29.643rem);
+        left: 29.643rem;
+    }
+
+    .maintenance-container {
+        @include media-query(xl) {
+            padding-left: 2.5rem;
+        }
+
+        @include media-query(xxl) {
+            padding-left: 2.857rem;
+        }
+
+        .maintenance-collapse {
+            @include media-query(xl) {
+                height: 2.5rem;
+                width: 2.5rem;
+            }
+
+            @include media-query(xxl) {
+                height: 2.857rem;
+                width: 2.857rem;
+            }
+        }
+
+        .maintenance-title {
+            @include media-query(xl) {
+                height: 2.5rem;
+            }
+
+            @include media-query(xxl) {
+                height: 2.857rem;
+            }
+        }
+
+        .maintenance-info {
+            @include media-query(xl) {
+                height: 27rem;
+            }
+
+            @include media-query(xxl) {
+                height: 31.25rem;
+            }
+        }
+    }
+}
+
+#feature-table-container {
+    @include media-query(xl) {
+        width: calc(100vw - 6.714rem - 24.2857rem);
+        left: 6.714rem;
+    }
+
+    @include media-query(xxl) {
+        width: calc(100vw - 6.714rem - 24.2857rem);
+        left: 6.714rem;
+    }
+
+    .feature-table-container {
+        @include media-query(xl) {
+            padding-left: 2.5rem;
+        }
+
+        @include media-query(xxl) {
+            padding-left: 2.857rem;
+        }
+
+        .feature-table-collapse {
+            @include media-query(xl) {
+                height: 2.5rem;
+                width: 2.5rem;
+            }
+
+            @include media-query(xxl) {
+                height: 2.857rem;
+                width: 2.857rem;
+            }
+        }
+
+        .feature-table-title {
+            @include media-query(xl) {
+                height: 2.5rem;
+            }
+
+            @include media-query(xxl) {
+                height: 2.857rem;
+            }
+        }
+
+        .feature-table-info {
+            @include media-query(xl) {
+                height: 27rem;
+            }
+
+            @include media-query(xxl) {
+                height: 31.25rem;
+            }
+        }
+    }
+}
+
+#overviewDiv {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 300px;
+    height: 200px;
+    border: 1px solid black;
+    z-index: 1;
+    overflow: hidden;
+}
+
+// #extentDiv {
+//     background-color: rgba(0, 0, 0, 0.5);
+//     position: absolute;
+//     z-index: 5;
+// }
+
+#menu {
+    padding: 0.8em;
+    padding-top: 8em;
+    max-width: 250px;
+}
+
+#sliceContainer {
+    width: inherit;
+}
+
+#sliceOptions {
+    margin: 0 15px;
+}
+
+#sliceOptions > button {
+    margin-bottom: 15px;
+}
+
+#sliceContainer {
+    max-width: 228px;
+}
+
+:host::ng-deep{
+    .esri-ui-top-right {
+        align-items: flex-end;
+        top: 100px;
+        right: 0;
+        left: 0;
+    }
+    .esri-ui-corner .esri-component > .esri-widget--panel, .esri-ui-corner .esri-component.esri-widget--panel{
+        background: #fff;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+
+    .esri-popup__main-container.esri-widget {
+        flex-direction: column;
+
+    }
+    .esri-popup__header-buttons {
+        // flex-direction: row;
+        // display: flex;
+        // gap: 0.25rem;
+        // padding: 5px;
+        // justify-content: end;
+        display: none !important;
+    }
+
+    .esri-popup__content.esri-popup--feature-updated.esri-popup--feature-updated-active{
+        overflow: auto;
+
+    }
+
+    .esri-popup__footer.esri-popup__footer--has-actions {
+        position: absolute;
+        left: 70px;
+    }
+
+    .esri-popup__main-container {
+        border: 1px solid #007BFF;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      
+      .esri-popup__header-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #007BFF;
+      }
+      
+      .esri-popup__content {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #333;
+      }
+
+      .esri-popup__inline-actions-container{
+        display: none !important;
+      }
+
+      .esri-popup__header-container{
+        display: none !important;
+      }
+
+      .esri-popup__feature-menu{
+        display: none !important;
+      }
+
+      .esri-popup__footer{
+        display: none !important;
+      }
+
+      .esri-popup__button--dock{
+        display: none !important;
+      }
+
+      .esri-view-width-less-than-medium .esri-popup__main-container {
+        max-width: 280px;
+        width: auto;
+        border-radius: 20px;
+    }
+.esri-view-width-medium .esri-popup__main-container {
+    width: auto;
+    max-width: 280px;
+    border-radius: 20px;
+}
+.esri-view-width-xlarge .esri-popup__main-container, .esri-view-width-large .esri-popup__main-container{
+    width: auto;
+    max-width: 280px;
+    border-radius: 20px;
+}
+.esri-ui .esri-popup{
+    border-radius: 20px;
+}
+.esri-popup__main-container{
+    background-color: #f8f8f8;
+}
+
+
+}
+
+.plot-selection-note-container {
+    z-index: 2000;
+    padding-top: 5rem;
+}
+
+.plot-selection-note {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.basemap-toggle-3d {
+    margin-left: 10rem;
+    margin-bottom: 1rem;
+    z-index: 1000;
+}

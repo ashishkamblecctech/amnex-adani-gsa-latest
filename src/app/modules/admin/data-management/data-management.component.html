@@ -1,0 +1,174 @@
+<div class="d-flex flex-column h-100">
+  <div class="d-flex mb-3">
+    <input type="text" (input)="onSearch($event)" class="form-control ms-auto w-auto"
+      placeholder="Search in all Columns...">
+    <button (click)="exportToPDF()" class="btn btn-lighter ms-3"><i class="fa fa-file-pdf-o me-2"></i>Export to
+      PDF</button>
+    <button (click)="exportToExcel()" class="btn btn-lighter ms-3"><i class="fa fa-file-excel-o me-2"></i>Export to
+      Excel</button>
+  </div>
+  <div class="flex-grow-1">
+    <kendo-grid [data]="gridData" [style.height.%]="100" [pageSize]="pageSize" [skip]="skip" [pageable]="true"
+      (pageChange)="pageChange($event)" [columnMenu]="{ filter: false, sort: false }" #grid>
+      <kendo-grid-column field="sr_no" title="Sr No" [width]="100"></kendo-grid-column>
+      <kendo-grid-column field="id" [includeInChooser]="false" [hidden]="true"></kendo-grid-column>
+      <kendo-grid-column field="objectid" title="Connection ID"></kendo-grid-column>
+      <kendo-grid-column field="layer_details.module_name" title="Module Name"></kendo-grid-column>
+      <kendo-grid-column field="layer_details.level_name" title="Level 1" [width]="300"></kendo-grid-column>
+      <kendo-grid-column field="gis_layer_id" [includeInChooser]="false" [hidden]="true" title="GIS Layer Id"></kendo-grid-column>
+      <kendo-grid-column field="service_url" [includeInChooser]="false" [hidden]="true" title="Service URL"></kendo-grid-column>
+      <kendo-grid-column field="layer_name" title="Layer Name"></kendo-grid-column>
+      <kendo-grid-command-column title="Difference">
+        <ng-template kendoGridCellTemplate let-dataItem>
+          <a class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+          data-bs-placement="bottom" data-bs-html="true"
+          data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="displayChanges(dataItem)">Display Changes</a>
+        </ng-template>
+      </kendo-grid-command-column>
+
+      
+
+      <kendo-grid-column field="firstname" title="Submitted By"></kendo-grid-column>
+      <!-- <kendo-grid-column field="approval_status" title="Approval Status"></kendo-grid-column> -->
+      <ng-template *ngIf="user_type != 5 && user_type != 6">
+      <kendo-grid-column field="approval_status" title="Approval Status">
+        <ng-template kendoGridCellTemplate let-dataItem>
+          <ng-container *ngIf="dataItem.approval_status == 'Approved'">
+          <span [style.color]="'green'">
+            {{ dataItem.approval_status }}
+          </span>
+        </ng-container>
+        <ng-container *ngIf="dataItem.approval_status == 'Rejected'">
+          <span [style.color]="'red'">
+            {{ dataItem.approval_status }}
+          </span>
+        </ng-container>
+        <ng-container *ngIf="dataItem.approval_status == 'Pending'">
+          <span [style.color]="'#D5B60A'">
+            {{ dataItem.approval_status }}
+          </span>
+        </ng-container>
+        <ng-container *ngIf="dataItem.approval_status == 'On-Hold'">
+          <span [style.color]="'orange'">
+            {{ dataItem.approval_status }}
+          </span>
+        </ng-container>
+        <ng-container *ngIf="dataItem.approval_status == ''">
+          <span [style.color]="''">
+            Pending
+          </span>
+        </ng-container>
+        </ng-template>
+      </kendo-grid-column>      
+    </ng-template>
+      <kendo-grid-command-column *ngIf="user_type != 5 && user_type != 6" title="Action">
+        <ng-template kendoGridCellTemplate let-dataItem>
+          <ng-container *ngIf="dataItem.approval_key != '404'">
+            <select [attr.disabled]="(dataItem.approval_key === '404') ? true : null"
+              (change)="change_approval_status(dataItem , $event)" id="action_type" class="form-select relative-error">
+              <option value="">Select</option>
+              <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}</option>
+            </select>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_key == '404'">
+            <h6>Approved</h6>
+          </ng-container>
+        </ng-template>
+
+      </kendo-grid-command-column>
+      <kendo-grid-excel fileName="Data_Management.xlsx"></kendo-grid-excel>
+      <kendo-grid-pdf fileName="Data_Management.pdf" [allPages]="true" paperSize="A3" [repeatHeaders]="true"
+        [landscape]="true">
+        <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm" bottom="2cm"></kendo-grid-pdf-margin>
+        <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+          <div class="page-template">
+            <div class="header">
+              <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+            </div>
+            <div class="footer">
+              Page {{ pageNum }} of {{ totalPages }}
+            </div>
+          </div>
+        </ng-template>
+      </kendo-grid-pdf>
+
+    </kendo-grid>
+  </div>
+</div>
+
+<!-- Modal Display Changes -->
+<div class="modal fade bg-transparent pe-none" #differenceModal tabindex="-1" aria-labelledby="differenceModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content rounded-3 shadow pe-auto">
+      <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2">
+        <h6 class="m-0 text-truncate me-3">Feature Atttribute Changes</h6>
+        <!-- <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"><small><i
+              class="fa fa-x-minimize"></i></small></button> -->
+        <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+          (click)="toggleDisplayChangesModal()"><small><i class="fa fa-x-close"></i></small></button>
+      </div>
+      <div [class]="'modal-body bg-white d-flex flex-column align-items-center justify-content-center p-0'">
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped" style="width: 480px;">
+            <thead class="thead-light">
+              <tr>
+                <th scope="col">Field Name</th>
+                <th scope="col">Old Value</th>
+                <th scope="col">New Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let array of column_value_arr">
+                <td><b>{{array}}</b></td>
+                <td>{{old_value_data[array]}}</td>
+                <td>{{new_value_data[array]}}</td>
+              </tr>
+              <!-- <tr>
+                <td>Voltage</td>
+                <td>220 kV</td>
+                <td>225 kV</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr>
+              <tr>
+                <td>Transformer Capacity</td>
+                <td>NA</td>
+                <td>NA</td>
+              </tr> -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- <div class="modal-footer d-flex"></div> -->
+    </div>
+  </div>
+</div>

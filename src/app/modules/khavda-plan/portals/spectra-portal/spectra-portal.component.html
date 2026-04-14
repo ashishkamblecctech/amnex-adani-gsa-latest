@@ -1,0 +1,79 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex align-items-center justify-content-between mb-0 purple-title">
+        <h6 class="fw-bold m-0 me-3 text-white">Drone Survey</h6>
+        <div class="btn-group">
+            <button title="Minimize" class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" (click)="toggleSpectra()"></button>
+            <button title="Close" (click)="khavdaPlanComponent.toggleSpectraPortal()"
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+        </div>
+    </div>
+    
+    <div class="text-center overflow-auto custom-height" *ngIf="!isSpectraSite">
+        <!-- KPI Cards Section -->
+        <div class="d-flex align-items-center gap-2 justify-content-between w-100 py-2 content-row total-number flex-column flex-wrap">
+            
+            <!-- Large Total Card -->
+            <div class="d-flex align-items-start justify-content-between w-100">
+                <div class="d-flex align-items-center justify-content-start gap-2 w-100 energyList p-3 rounded-2 bg-dark-gray">
+                    <!-- <i class="fa fa-server text-info" style="font-size: 1.75rem;"></i> -->
+                    <img  src="assets/images/svg/spectra/dronesurvey-white.svg" />
+                    <div class="d-flex align-items-start flex-column flex-wrap w-100">
+                        <h5 class="text-white m-0 me-3 fs-5">{{totalSpectra}}</h5>
+                        <h6 class="fs-7 text-white m-0 me-3 mt-1"><i>Total</i></h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Three Small KPI Cards -->
+            <div class="d-flex align-items-start justify-content-between w-100 gap-2">
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-blue text-start">
+                    <h5 class="text-white m-0 me-3">{{blockCount}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Block</i></h6>
+                </div>
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-pink text-start">
+                    <h5 class="text-white m-0 me-3">{{invertorCount}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Inverter</i>
+                    </h6>
+                </div>
+            </div>
+            <div class="d-flex align-items-start justify-content-between w-100 gap-2">
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-yellow text-start">
+                    <h5 class="text-white m-0 me-3">{{robotCount}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Robot</i></h6>
+                </div>
+                <div
+                    class="d-flex align-items-start energyList flex-column flex-wrap p-2 px-3 rounded-2 w-50 bg-dark-gray border-left-green text-start">
+                    <h5 class="text-white m-0 me-3">{{acCount}}</h5>
+                    <h6 class="fs-7 text-white m-0 mt-1"><i>Ac Work</i></h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div *ngIf="isSpectraSite" class="overflow-auto custom-height flex-grow-1">
+        <ul class="nav nav-tabs border-0 p-2" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" [ngClass]="{'active': activeTab === 'assetInfo'}" 
+                   (click)="activeTab = 'assetInfo'" role="tab">Asset Info</a>
+            </li>
+        </ul>
+
+        <div class="tab-content p-3">
+            <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'assetInfo'}" role="tabpanel">
+                <div class="row mx-0 position-relative text-white">
+                    <ul class="p-0 m-0 list-unstyled border-0" *ngFor="let item of spectra_info_key_value">
+                        <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between">
+                            {{ item.key }}
+                            <span class="w-50 text-opacity-25">{{ item.value }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div> -->
+</div>
+
+<div id="spectraTooltipDetails" class="tooltip-block-code" style="display: none;"></div>

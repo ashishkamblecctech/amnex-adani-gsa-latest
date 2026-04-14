@@ -1,0 +1,24 @@
+.avatar-container {
+    width: 5.714rem;
+    height: 5.714rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--bs-real-blue);
+    padding: 3px;
+    background: var(--bs-white);
+
+    img {
+        border-radius: 50%;
+        width: 100%;
+    }
+}
+
+.profile_pic {
+    background-color: indigo;
+    color: white;
+    padding: 0.5rem;
+    font-family: sans-serif;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    margin-top: 1rem;
+}

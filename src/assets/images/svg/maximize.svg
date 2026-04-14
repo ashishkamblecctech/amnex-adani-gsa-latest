@@ -1,0 +1,7 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+	<title>minimize-svg</title>
+	<style>
+		.s0 { fill: #ffffff } 
+	</style>
+	<path id="minimize" fill-rule="evenodd" class="s0" d="m1200 1200h-1200v-1200h703.8v150h-553.8v900h900v-553.8h150zm-150-940.2l-548 548-106-106 551.6-551.8h-207v-150h459.4v459.4h-150c0 0 0-200 0-199.6z"/>
+</svg>

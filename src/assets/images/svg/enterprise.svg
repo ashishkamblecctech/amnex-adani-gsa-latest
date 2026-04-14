@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">
+  <g id="enterprise" transform="translate(-0.875 -0.875)">
+    <path id="Path_148237" data-name="Path 148237" d="M8,8H9v2H8Z" transform="translate(-4.125 -4.125)" fill="#181a20"/>
+    <path id="Path_148238" data-name="Path 148238" d="M8,14H9v2H8Z" transform="translate(-4.125 -7.125)" fill="#181a20"/>
+    <path id="Path_148239" data-name="Path 148239" d="M14,8h1v2H14Z" transform="translate(-7.125 -4.125)" fill="#181a20"/>
+    <path id="Path_148240" data-name="Path 148240" d="M14,14h1v2H14Z" transform="translate(-7.125 -7.125)" fill="#181a20"/>
+    <path id="Path_148241" data-name="Path 148241" d="M8,20H9v2H8Z" transform="translate(-4.125 -10.125)" fill="#181a20"/>
+    <path id="Path_148242" data-name="Path 148242" d="M14,20h1v2H14Z" transform="translate(-7.125 -10.125)" fill="#181a20"/>
+    <path id="Path_148243" data-name="Path 148243" d="M16,8a1,1,0,0,0-1-1H12V3a1,1,0,0,0-1-1H3A1,1,0,0,0,2,3V16H16ZM3,3h8V15H3Zm9,12V8h3v7Z" transform="translate(-1.125 -1.125)" fill="#181a20"/>
+  </g>
+</svg>

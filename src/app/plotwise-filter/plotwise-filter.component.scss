@@ -1,0 +1,70 @@
+.pwf-grid {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  flex: 1;
+  height: 90%;
+  grid-auto-rows: 1fr;
+  align-content: start;
+}
+
+.pwf-item {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 6px;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.pwf-btn-disabled {
+  background-color: #f2f2f2;
+  color: #3A3734; /*Windows Grey*/
+  cursor: not-allowed;
+}
+
+
+.pwf-selected {
+  outline: 2px solid #e5e7eb;
+  background-color: 	#0d6efd;
+  color: white;
+}
+
+.pwf-footer {
+  border-top: 1px solid #ddd; /* horizontal line */
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: flex-start; /* or center / start */
+}
+
+.pwf-footer-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.pwf-footer-check input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+
+.pwf-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* optional if you want it to fill parent */
+}
+
+.toggleOn {
+  background-color: #E69200 !important;
+  color: #fff;
+}

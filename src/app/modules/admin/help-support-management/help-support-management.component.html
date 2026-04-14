@@ -1,0 +1,95 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex mb-3">
+        <input type="text" (input)="onSearch($event)" class="form-control ms-auto w-auto" placeholder="Search in all Columns...">
+        <button (click)="exportToPDF()" class="btn btn-lighter ms-3"><i class="fa fa-file-pdf-o me-2"></i>Export to PDF</button>
+        <button (click)="exportToExcel()" class="btn btn-lighter ms-3"><i class="fa fa-file-excel-o me-2"></i>Export to Excel</button>
+    </div>
+    <div class="flex-grow-1">
+        <kendo-grid [data]="gridData" 
+        [style.height.%]="100" 
+        [pageSize]="pageSize"
+        [skip]="skip"
+        [pageable]="true"
+        (pageChange)="pageChange($event)"
+        [columnMenu]="{ filter: false, sort: false }" #grid>
+            <kendo-grid-column field="sr_no" title="Sr No"></kendo-grid-column>
+            <kendo-grid-column field="name" title="Name"></kendo-grid-column>
+            <kendo-grid-column [includeInChooser]="false" [hidden]="true" field="id" title="id"></kendo-grid-column>
+            <kendo-grid-column field="email_id" title="Email Id"></kendo-grid-column>
+            <kendo-grid-command-column title="Attachment">
+              <ng-template kendoGridCellTemplate let-dataItem>
+                <a class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+                data-bs-placement="bottom" data-bs-html="true"
+                data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="getImageOfHelp(dataItem)">{{dataItem.file_name}}</a>
+              </ng-template>
+            </kendo-grid-command-column>
+            <kendo-grid-column field="message" title="Message"></kendo-grid-column>
+            <!-- <kendo-grid-column field="help_support_status" title="Status"></kendo-grid-column> -->
+            <kendo-grid-column field="help_support_status" title="Approval Status">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                  <ng-container *ngIf="dataItem.help_support_status == 'Open'">
+                  <span [style.color]="'green'">
+                    {{ dataItem.help_support_status }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="dataItem.help_support_status == 'Closed'">
+                  <span [style.color]="'red'">
+                    {{ dataItem.help_support_status }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="dataItem.help_support_status == 'In-progress'">
+                  <span [style.color]="'#D5B60A'">
+                    {{ dataItem.help_support_status }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="dataItem.help_support_status == 'Hold'">
+                  <span [style.color]="'orange'">
+                    {{ dataItem.help_support_status }}
+                  </span>
+                </ng-container>
+                </ng-template>
+              </kendo-grid-column>  
+            <!-- <kendo-grid-command-column title="Help Support Status">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <select (change)="change_help_support_status(dataItem , $event)" id="action_type" class="form-select relative-error">
+                        <option value="">Select</option>
+                        <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}</option>
+                    </select>
+                </ng-template>
+            </kendo-grid-command-column> -->
+
+            <kendo-grid-command-column *ngIf="can_edit == 'can_edit'" title="Action">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                  <ng-container *ngIf="dataItem.help_support_status != 'Closed'">
+                    <select (change)="change_help_support_status(dataItem , $event)" id="action_type" class="form-select relative-error">
+                        <option value="">Select</option>
+                        <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}</option>
+                    </select>
+                  </ng-container>
+                  <ng-container *ngIf="dataItem.help_support_status == 'Closed'">
+                    <h6>Closed</h6>
+                  </ng-container>
+                </ng-template>
+        
+              </kendo-grid-command-column>
+
+
+            <kendo-grid-excel fileName="Help_Support.xlsx"></kendo-grid-excel>
+            <kendo-grid-pdf fileName="Help_Support.pdf" [allPages]="true" paperSize="A3" [repeatHeaders]="true"
+            [landscape]="true">
+            <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm" bottom="2cm"></kendo-grid-pdf-margin>
+            <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                <div class="page-template">
+                    <div class="header">
+                        <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+                    </div>
+                    <div class="footer">
+                        Page {{ pageNum }} of {{ totalPages }}
+                    </div>
+                </div>
+            </ng-template>
+        </kendo-grid-pdf>
+            
+        </kendo-grid>
+    </div>
+</div>

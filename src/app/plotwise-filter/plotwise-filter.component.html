@@ -1,0 +1,62 @@
+<button
+  #btnRef
+  kendoButton
+  type="button"
+  [class.toggleOn]="isFilterHighlighted"
+  class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2 fa-1x"
+  [disabled]="disabled"
+  (click)="toggleWindow()"
+  aria-label="Open filter"
+  title="Filter"
+  style="width: 2.5rem; height: 2.5rem"
+>
+  <i class="fa fa-filter" aria-hidden="true"></i>
+</button>
+
+<kendo-window
+  *ngIf="isOpen"
+  [title]="title"
+  [top]="windowTop"
+  [left]="windowLeft"
+  [draggable]="true"
+  [resizable]="false"
+  (close)="close()"
+  class="pe-auto rounded-4"
+>
+  <kendo-window-titlebar>
+    <span class="k-window-title">Select Plot</span>
+    <button kendoWindowMinimizeAction></button>
+    <button kendoWindowCloseAction></button>
+    <button kendoWindowRestoreAction></button>
+  </kendo-window-titlebar>
+  <div class="pwf-container">
+    <div
+      class="pwf-grid"
+      [style.gridTemplateColumns]="'repeat(' + columns + ', 1fr)'"
+    >
+      <button
+        *ngFor="let opt of options; trackBy: trackByValue"
+        [disabled]="disabled || opt.disabled"
+        class="pwf-item pe-auto rounded-2"
+        [class.pwf-selected]="isSelectedValue(opt.value)"
+        [class.pwf-btn-disabled]="disabled || opt.disabled"
+        (click)="toggleItem(opt)"
+        [attr.aria-pressed]="isSelectedValue(opt.value)"
+        [title]="opt.text"
+      >
+        {{ opt.text }}
+      </button>
+    </div>
+
+    <div class="pwf-footer" *ngIf="showFooter">
+      <label class="pwf-footer-check">
+        <input
+          type="checkbox"
+          [(ngModel)]="filterActive"
+          (change)="toggleActiveClick()"
+        />
+        <span>Show Layers</span>
+      </label>
+    </div>
+  </div>
+</kendo-window>

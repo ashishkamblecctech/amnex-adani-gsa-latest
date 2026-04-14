@@ -1,0 +1,64 @@
+// Gradient icon box for KPI cards
+.gradient-icon-box {
+    background: linear-gradient(135deg, #0066B3, #8B3A8B);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+        color: white;
+        font-size: 1rem;
+    }
+}
+
+// Glassmorphism effect
+.glassmorphism-card {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+// Hover effect for KPI cards
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+    }
+}
+
+// Modal animations
+.modal.fade {
+    transition: opacity 0.3s ease;
+    
+    &.show {
+        opacity: 1;
+    }
+}
+
+// Table hover effect
+.table-hover tbody tr {
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+}
+
+// Gap utility for older Bootstrap versions
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-3 {
+    gap: 1rem;
+}
+
+.gap-4 {
+    gap: 1.5rem;
+}

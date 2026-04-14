@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="11.555" viewBox="0 0 16 11.555">
+  <g id="valve" transform="translate(12172 6922)">
+    <path id="Path_148435" data-name="Path 148435" d="M18.667,7.889a.444.444,0,1,0,0-.889H12.444a.444.444,0,1,0,0,.889h2.667v.889h-.978a.889.889,0,0,0-.889.889v.889h4.622V9.667a.889.889,0,0,0-.889-.889H16V7.889Z" transform="translate(-12179.556 -6929)" fill="#df7e00"/>
+    <path id="Path_148436" data-name="Path 148436" d="M33.747,21H32v3.556h1.747a.92.92,0,0,0,.92-.92V21.92A.92.92,0,0,0,33.747,21Z" transform="translate(-12190.667 -6936.778)" fill="#df7e00"/>
+    <path id="Path_148437" data-name="Path 148437" d="M2,21.92v1.716a.92.92,0,0,0,.92.92H4.667V21H2.92a.92.92,0,0,0-.92.92Z" transform="translate(-12174 -6936.778)" fill="#df7e00"/>
+    <path id="Path_148438" data-name="Path 148438" d="M18.889,17.889A.889.889,0,0,0,18,17H10.889a.889.889,0,0,0-.889.889v.889h0v3.556h0v.889a.889.889,0,0,0,.889.889H18a.889.889,0,0,0,.889-.889v-.889h0V18.778h0Z" transform="translate(-12178.444 -6934.556)" fill="#df7e00"/>
+  </g>
+</svg>

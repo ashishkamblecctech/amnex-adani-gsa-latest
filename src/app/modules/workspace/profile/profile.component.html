@@ -1,0 +1,137 @@
+<div class="container-fluid bg-lighter min-h-100-vh py-3 d-flex flex-column">
+    <div class="row g-3 flex-grow-1">
+        <div class="col-xl-2 col-lg-3 col-md-4 col-sm-5 col-6 d-flex flex-column align-items-start">
+            <button class="btn btn-flat fw-bold mt-1 mb-2" routerLink="/workspace"><i class="fa fa-angle-left me-2"></i>My Work Space</button>
+            <div class="card rounded-4 w-100 mb-3">
+                <div class="card-body py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="avatar-container me-3">
+                            <!-- <img src="assets/images/png/avatar.png" alt="" class="img-fluid"> -->
+                            <img id="profile_pic_id" [src]="profile_pic_url?profile_pic_url:'assets/images/png/user-img.png'" alt="" class="img-fluid">
+                        </div>
+                        <div class="avatar-control flex-grow-1">
+                            <h5 class="fw-bold">{{fullname}}</h5>
+                            <!-- <button class="btn btn-lapis btn">Change Profile Picture</button> -->
+                            <input type="file" (change)="get_profile_pic($event)" id="change-profile" hidden accept="image/*" />
+                            <label class="btn btn-sm btn-real-blue btn text-white" for="change-profile">Change Profile Picture</label>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center flex-wrap mt-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle bg-white border text-white me-3" remSize [wPX]="35" [hPX]="35">
+                            <i class="fa fa-x-mail gradient-text"></i>
+                        </div>
+                        <a href="mailto:adminuser@adani.com" class="text-decoration-none text-dark">{{email_id}}</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card rounded-4 w-100 flex-grow-1">
+                <div class="card-body py-4">
+                    <h6 class="fw-bold">Change Password</h6>
+                    <form [formGroup]="passwordForm" (ngSubmit)="onSubmitChangePassword()" class="pt-2">
+                        <div class="mb-3 form-group">
+                            <label for="oldPassword" class="form-label fw-600">Old Password</label>
+                            <input type="password" id="oldPassword" class="form-control relative-error" formControlName="oldPassword" placeholder="Enter old password" />
+                        </div>
+                        <div class="mb-3 form-group">
+                            <label for="newPassword" class="form-label fw-600">New Password</label>
+                            <input type="password" id="newPassword" class="form-control relative-error" formControlName="newPassword" placeholder="Enter new password" />
+                        </div>
+                        <div class="mb-3 form-group">
+                            <label for="confirmPassword" class="form-label fw-600">Confirm Password</label>
+                            <input type="password" id="confirmPassword" class="form-control relative-error" formControlName="confirmPassword" placeholder="Confirm new password" />
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <button type="button" class="btn btn-outline-dark mx-1" (click)="onClearPasswordForm()">Clear</button>
+                            <button type="submit" class="btn btn-red-purple mx-1" [disabled]="passwordForm.invalid">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-10 col-lg-9 col-md-8 col-sm-7 col-6  d-flex flex-column pt-1">
+            <div class="card rounded-4 w-100 flex-grow-1 mt-5">
+                <div class="card-body">
+                    <h5 class="text-red-purple fw-bold">{{employee_id}}</h5>
+                    <form [formGroup]="userForm" (ngSubmit)="onSubmitUserForm()" class="pt-2">
+                        <div class="row">
+                            <div class="col-xl-8 col-lg-10 col-12">
+                                <div class="row g-3">
+                                    <div class="col-lg-3 col-md-6 col-12">
+                                        <div class="form-group">
+                                            <label for="firstName" class="form-label fw-600">First Name</label>
+                                            <input type="text" id="oldPassword" class="form-control" formControlName="firstName" placeholder="Enter First Name" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-12">
+                                        <div class="form-group">
+                                            <label for="middleName" class="form-label fw-600">Middle Name</label>
+                                            <input type="text" id="oldPassword" class="form-control" formControlName="middleName" placeholder="Enter Middle Name" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-12">
+                                        <div class="form-group">
+                                            <label for="lastName" class="form-label fw-600">Last Name</label>
+                                            <input type="text" id="newPassword" class="form-control" formControlName="lastName" placeholder="Enter Last Name" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 col-12">
+                                        <div class="d-flex justify-content-start h-100 align-items-end">
+                                            <!-- <button type="button" class="btn btn-secondary mx-1" (click)="onClearUserForm()">Clear</button> -->
+                                            <button type="submit" class="btn btn-real-blue text-white" [disabled]="userForm.invalid">Save</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-12">
+                                        <div class="form-group">
+                                            <label for="email_id" class="form-label fw-600">Email</label>
+                                            <input type="text" id="confirmPassword" class="form-control relative-error" formControlName="email_id" placeholder="Enter email" [readonly]="true" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <hr>
+                    <h5 class="text-red-purple fw-bold">Project Lists</h5>
+                    <table class="table table-responsive mt-3">
+                        <thead>
+                            <tr class="bg-anti-flash-white">
+                                <th scope="col">Business Name</th>
+                                <th scope="col">Location / Project Name </th>
+                                <th scope="col">Role </th>
+                                <th scope="col">Status </th>
+                            </tr>
+                        </thead>
+                        <tbody remSize [fs]="13">
+                            <tr *ngFor="let business of businesses">
+                                <th scope="row">{{ business.business_name }}</th>
+                                <td>{{projectNames(business.projectLocation)}}</td>
+                                <td scope="row">{{ business.role_name }}</td>
+                                <td scope="row"><span class="text-success">Approved</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="cropperModal" tabindex="-1" aria-labelledby="cropperModalLabel" aria-hidden="true">
+    <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title fw-bold m-0" id="cropperModalLabel">Change Profile Picture</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex justify-content-center">
+                <div remSize [minHPX]="320" class="position-relative w-100 bg-anti-flash-white">
+                    <div class="position-absolute h-100 w-100 d-flex align-items-center justify-content-center">Image Loading...</div>
+                    <img id="cropper" alt="Crop" class="position-absolute h-100 w-100 d-none start-0 top-0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-darker" type="button" data-bs-dismiss="modal" aria-label="Close">Clear</button>
+                <button class="btn btn-real-blue text-white" (click)="handleCropEvent()">Crop & Save</button>
+            </div>
+        </div>
+    </div>
+</div>

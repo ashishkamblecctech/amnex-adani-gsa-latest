@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="14.714" viewBox="0 0 16 14.714">
+  <g id="water-pump" transform="translate(-2 -3)">
+    <path id="Path_148394" data-name="Path 148394" d="M17.429,26.714H2.571A.571.571,0,0,1,2,26.143v-.571A.571.571,0,0,1,2.571,25H17.429a.571.571,0,0,1,.571.571v.571A.571.571,0,0,1,17.429,26.714Z" transform="translate(0 -9)" fill="#4b4b4b"/>
+    <path id="Path_148395" data-name="Path 148395" d="M21.571,24.286A.571.571,0,0,1,21,23.714V22.571a.571.571,0,1,1,1.143,0v1.143A.571.571,0,0,1,21.571,24.286Z" transform="translate(-8.143 -7.714)" fill="#4b4b4b"/>
+    <path id="Path_148396" data-name="Path 148396" d="M8.571,24.286A.571.571,0,0,1,8,23.714V22.571a.571.571,0,1,1,1.143,0v1.143A.571.571,0,0,1,8.571,24.286Z" transform="translate(-2.571 -7.714)" fill="#4b4b4b"/>
+    <path id="Path_148397" data-name="Path 148397" d="M5.513,6.857H9.059A4.87,4.87,0,0,1,9.511,5.4a.57.57,0,0,0,.06-.255V4.571A.571.571,0,0,0,9,4H5.571A.571.571,0,0,0,5,4.571v.571a.57.57,0,0,0,.06.255A4.87,4.87,0,0,1,5.513,6.857Z" transform="translate(-1.286 -1)" fill="#4b4b4b"/>
+    <path id="Path_148398" data-name="Path 148398" d="M3.714,12.143H3.143v-.571a.571.571,0,1,0-1.143,0v5.714a.571.571,0,0,0,1.143,0v-.571h.571Z" transform="translate(0 -3)" fill="#4b4b4b"/>
+    <rect id="Rectangle_20193" data-name="Rectangle 20193" width="3" height="1" transform="translate(12 9)" fill="#4b4b4b"/>
+    <rect id="Rectangle_20194" data-name="Rectangle 20194" width="3" height="1" transform="translate(12 11)" fill="#4b4b4b"/>
+    <rect id="Rectangle_20195" data-name="Rectangle 20195" width="3" height="1" transform="translate(12 8)" fill="#4b4b4b"/>
+    <path id="Path_148399" data-name="Path 148399" d="M26.018,11H26v6.857h.018a2.27,2.27,0,0,0,2.268-2.268V13.268A2.27,2.27,0,0,0,26.018,11Z" transform="translate(-10.286 -3)" fill="#4b4b4b"/>
+    <rect id="Rectangle_20196" data-name="Rectangle 20196" width="3" height="1" transform="translate(12 13)" fill="#4b4b4b"/>
+    <rect id="Rectangle_20197" data-name="Rectangle 20197" width="3" height="1" transform="translate(12 14)" fill="#4b4b4b"/>
+    <rect id="Rectangle_20198" data-name="Rectangle 20198" width="4" height="8" transform="translate(4 7)" fill="#4b4b4b"/>
+    <path id="Path_148400" data-name="Path 148400" d="M16,10l1.143.571v6.857L16,18Z" transform="translate(-6 -2.571)" fill="#4b4b4b"/>
+    <path id="Path_148401" data-name="Path 148401" d="M14.143,10,13,10.571v6.857L14.143,18Z" transform="translate(-4.714 -2.571)" fill="#4b4b4b"/>
+  </g>
+</svg>

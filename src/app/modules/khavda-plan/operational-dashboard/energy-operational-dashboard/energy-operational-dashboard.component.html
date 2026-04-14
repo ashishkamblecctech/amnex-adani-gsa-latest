@@ -1,0 +1,224 @@
+<div class="d-flex flex-column align-items-start w-100 bg-more-dark-gray p-2 all-data" [class.active]="!isEnergyMinimized">
+    <div class="d-flex align-items-stretch w-100">
+        <div class="d-flex gap-2 align-items-center justify-content-between w-100 pb-2" remSize>
+            <h6 class="fw-bold text-white m-0 me-3">Energy Production</h6>
+            <button
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" title="Minimize" (click)="toggleEnergy()"></button>
+        </div>
+    </div>
+    <div class="bg-darker p-1 pt-2 w-100 border-top border-secondary" #energyProduction *ngIf="!isEnergyMinimized">
+        <div class="d-flex gap-2 flex-column flex-wrap mb-2">
+            <ul class="nav nav-tabs mb-0 bg-dark-gray border-0">
+                <li class="nav-item bg-transparent border-0">
+                    <button class="nav-link bg-transparent text-white border-0"
+                        [class.active]="activeEnergyTab === 'solar'" (click)="setTab('solar')">
+                        Solar
+                    </button>
+                </li>
+                <li class="nav-item bg-transparent border-0">
+                    <button class="nav-link bg-transparent text-white border-0"
+                        [class.active]="activeEnergyTab === 'wind'" (click)="setTab('wind')">
+                        Wind
+                    </button>
+                </li>
+                <li class="nav-item bg-transparent border-0">
+                    <button class="nav-link bg-transparent text-white border-0"
+                        [class.active]="activeEnergyTab === 'alarm'" (click)="setTab('alarm')">
+                        Alarms
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="d-flex gap-2 flex-column flex-wrap">
+            <div class="card bg-transparent p-0 pb-2 mb-3 rounded-0">
+                <div class="row">
+                    <div class="gap-3 d-flex flex-nowrap align-items-center">
+                        <div class=" d-flex align-items-center justify-content-start gap-2">
+                            <p class="fw-bold mb-0 text-white">Filter</p>
+                            <img src="assets/images/svg/filter.svg" alt="Filter" />
+                        </div>
+
+                        <!-- Solar & Alarm Filter Start-->
+                        <div class="filter-contnet" *ngIf="activeEnergyTab !== 'wind'">
+                            <select
+                                class="form-select bg-light-black text-white font-12-px fw-bold" (change)="onSolarPSSChanges($event)" [(ngModel)]="selectedPSS">
+                                <option value="">Select PSS No.</option>
+                                <option *ngFor="let pss of solarDropDownValue" [value]="pss.pssName">
+                                    {{ pss.pssNo }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="filter-contnet" *ngIf="activeEnergyTab !== 'wind'" >
+                            <select
+                                class="form-select bg-light-black text-white font-12-px fw-bold" [(ngModel)]="selectedAssetType">
+                                <option disabled>Select Asset Type</option>
+                                <option *ngFor="let assetType of listAssetType" [value]="assetType.value">
+                                    {{ assetType.viewValue }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="filter-contnet" *ngIf="activeEnergyTab !== 'wind'">
+                            <select class="form-select bg-light-black text-white font-12-px fw-bold" [(ngModel)]="selectedPlot" (change)="onSolarPlotChanges($event)">
+                                <option value="">Select Plot No.</option>
+                                <option *ngFor="let plot of listSolarPlotNo" [value]="plot.plotName">
+                                    {{ plot.plotValue }}
+                                </option>
+                            </select>
+                        </div>
+                        <!-- Solar & Alarm Filter End -->
+
+                        <!-- Wind Filter Start -->
+                        <div class="filter-contnet" *ngIf="activeEnergyTab !== 'solar' && activeEnergyTab !== 'alarm'">
+                            <select
+                                class="form-select bg-light-black text-white font-12-px fw-bold" (change)="onWindPSSChanges($event)" [(ngModel)]="selectedWindPSS">
+                                <option value="">Select PSS No.</option>
+                                <option *ngFor="let pss of windDropDonwnValue" [value]="pss.pssName">  <!-- [selected]="pss.pssName === 'khavda_pss3'"-->
+                                    {{ pss.pssNo }}
+                                </option>
+                            </select>
+                        </div>
+                        <!-- Wind Filter End -->
+
+                        <div class="date" id="chartFilterDate">
+                            <kendo-datepicker class="bg-light-black text-white" adaptiveMode="auto"
+                                [min]="minEnergyFilterDate" [max]="maxEnergyFilterDate"
+                                [(ngModel)]="selectedEnergyFilterDate" placeholder="DD-MM-YYYY"
+                                format="dd/MM/yyyy"
+                                (valueChange)="onEnergyChartDateChange($event)" title="Calendar"></kendo-datepicker>
+                        </div>
+
+
+                        <div class="mw-auto" *ngIf="activeEnergyTab !== 'wind'">
+                            <button class="btn btn-white w-100" (click)="clearSolar()">Clear</button>
+                        </div>
+
+                        <div class="mw-auto" *ngIf="activeEnergyTab !== 'solar' && activeEnergyTab !== 'alarm'">
+                            <button class="btn btn-white w-100" (click)="clearWind()">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- <div class="filter-contnet">
+                        <input type="date" class="form-control">
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+        <div class="d-flex gap-2 flex-column flex-wrap">
+            <ng-container [ngSwitch]="activeEnergyTab">
+
+                <!-- SOLAR TAB -->
+                <div *ngSwitchCase="'solar'">
+                    <div class="row g-3">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <div class="col-md-2 d-flex align-items-center flex-column gap-2">
+                                <div class="col-md-12" *ngFor="let item of solarCards">
+                                    <div class="card bg-dark-gray p-3 text-center">
+                                        <div
+                                            class="d-flex align-items-center justify-content-start gap-2">
+                                            <img [src]="'assets/images/svg/' + item.img" alt="" />
+                                            <div
+                                                class="d-flex align-items-start justify-content-start gap-2 flex-column">
+                                                <h6 class="text-warning mb-0 font-18-px">{{
+                                                    item.value }}</h6>
+                                                <small class="text-white font-12-px">{{ item.label
+                                                    }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="text-white small">Last Updated Time :
+                                    {{solarLastUpdatedTimeStamp}}</span>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning">Active Power Vs Irradiation
+                                            </h6>
+                                            <div id="powerChart" class="w-100" remSize [hPX]="150">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning">Reactive Power</h6>
+                                            <div id="reactivePowerChart" class="w-100" remSize
+                                                [hPX]="150"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIND TAB -->
+                <div *ngSwitchCase="'wind'">
+                    <div class="row g-3">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <div class="col-md-2 d-flex align-items-center flex-column gap-2">
+                                <div class="col-md-12" *ngFor="let item of windCards">
+                                    <div class="card bg-dark-gray p-3 text-center">
+                                        <div
+                                            class="d-flex align-items-center justify-content-start gap-2">
+                                            <img [src]="'assets/images/svg/' + item.img" alt="" />
+                                            <div
+                                                class="d-flex align-items-start justify-content-start gap-2 flex-column">
+                                                <h6 class="text-warning mb-0 font-18-px">{{
+                                                    item.value }}</h6>
+                                                <small class="text-white font-12-px">{{ item.label
+                                                    }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="text-white small">Last Updated Time : {{windLastUpdatedTimeStamp}}</span>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning">Active Power Vs Wind Speed</h6>
+                                            <div id="windChart" class="w-100" remSize [hPX]="150">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALARM TAB -->
+                <div *ngSwitchCase="'alarm'">
+                    <div class="row g-3">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <div class="col-md-10">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning">Solar</h6>
+                                            <div id="alarmSolarChart" class="w-100" remSize
+                                                [hPX]="150"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card bg-transparent p-0 border-0">
+                                            <h6 class="text-warning">Winds</h6>
+                                            <div id="alarmWindChart" class="w-100" remSize
+                                                [hPX]="150"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>

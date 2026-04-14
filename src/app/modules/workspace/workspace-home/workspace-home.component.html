@@ -1,0 +1,166 @@
+<div class="position-absolute h-100 w-100 bg-dark bg-opacity-50 d-block overflow-hidden" id="mapLive">
+</div>
+<div class="container-fluid pe-none">
+    <div class="row">
+        <div class="col-xl-3 col-lg-4 col-md-5 col-sm-6 col-7 pe-none pe-5">
+            <div class="card mt-4 me-5 rounded-4">
+                <div class="card-body pe-auto">
+                    <a [routerLink]="'/home'"><img src="assets/images/png/gati-shakti-adani.png" alt=""></a>
+                    <hr>
+                    <div class="d-flex align-items-center flex-wrap mb-3 text-start">
+                        <img src="{{profile_pic_url}}" alt="" class="d-block rounded-circle me-1" remSize [wPX]="50" [hPX]="50">
+                        <div class="me-auto">
+                            <p class="fw-bold mx-3 my-1 text-truncate text-nowrap">{{fullname}}</p>
+                            <p class="fw-bold mx-3 my-1 text-red-purple text-truncate text-nowrap">{{employee_id}}</p>
+                        </div>
+                        <a routerLink="/workspace/profile" class="m-2 ms-auto text-truncate text-nowrap text-decoration-none"><i class="fa fa-x-edit"></i></a>
+                    </div>
+                    <div class="d-flex align-items-center flex-wrap mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle bg-white border text-white me-3" remSize [wPX]="30" [hPX]="30">
+                            <i class="fa fa-x-mail gradient-text"></i>
+                        </div>
+                        <a href="mailto:adminuser@adani.com" class="text-decoration-none text-black">{{email_id}}</a>
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <div class="d-inline-block">
+                            <div class="btn-group d-flex align-items-center justify-content-center mx-auto w-auto mb-4" role="group">
+                                <!-- <button [disabled]="s.id === 'request'" type="button" class="btn w-auto py-2" *ngFor="let s of gallery" [class]="(s.selected ? 'btn-real-blue text-white pe-none' : 'btn-outline-real-blue')" (click)="toggleGallerySelection(s.id)">
+                                    {{ s.title }}
+                                </button> -->
+                                <button type="button" class="btn w-auto py-2" *ngFor="let s of gallery" [class]="(s.selected ? 'btn-real-blue text-white pe-none' : 'btn-outline-real-blue')" (click)="toggleGallerySelection(s.id)">
+                                    {{ s.title }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-container *ngFor="let s of gallery">
+                        <ng-container *ngIf="s.selected && s.id=='access'">
+                            <form [formGroup]="accessForm" (ngSubmit)="onAccessSubmit()">
+                                <div class="form-group position-relative form-floating mb-4">
+                                    <select formControlName="business_id" id="business_id" class="form-select relative-error" (change)="onAccessBusinessChange($event)">
+                                        <option value="" disabled>Select Business</option>
+                                        <option *ngFor="let business of businesses_access" [value]="business.business_id">{{ business.business_name }}</option>
+                                    </select>
+                                    <label for="business_id" class="form-label">Business</label>
+                                </div>
+                                <div class="form-group position-relative form-floating mb-4">
+                                    <!-- Multi Select Checkbox -->
+                                    <!--
+                                    <kendo-multiselect [data]="listItems" [(ngModel)]="searchvalue" [tagMapper]="tagMapper" [checkboxes]="{ checkOnClick: true }" [autoClose]="false" placeholder="Search All">
+                                        <ng-template kendoPrefixTemplate>
+                                            <kendo-icon name="search" size="large" class="k-i-search k-icon k-font-icon"></kendo-icon>
+                                        </ng-template>
+                                        <ng-template kendoMultiSelectHeaderTemplate>
+                                            <div class="d-flex gap-2 p-2 bg-list">
+                                                <input type="checkbox" kendoCheckBox>
+                                                Select All
+                                            </div>
+                                        </ng-template>
+                                    </kendo-multiselect>
+                                    -->
+                                    <select formControlName="location_type" id="location_type" class="form-select relative-error" (change)="onAccessLocationChange($event)">
+                                        <option value="" disabled>Select Location Type</option>
+                                        <option *ngFor="let project of project_access" [value]="project.project_id">{{ project.project_name }}</option>
+                                    </select>
+                                    <label for="location_type" class="form-label">Location / Project Name</label>
+                                </div>
+                              
+                               
+  
+                                <div class="d-flex">
+                                    <button kendoButton type="submit" class="btn btn-red-purple btn-lg ms-auto w-auto">Go</button>
+                                </div>
+                            </form>
+                        </ng-container>
+                        <ng-container *ngIf="s.selected && s.id=='request'">
+                            <form [formGroup]="requestForm" (ngSubmit)="onRequestSubmit()">
+                                <div class="form-group position-relative form-floating mb-3">
+                                    <kendo-multiselect
+                                        formControlName="business_type"
+                                        [data]="businesses"
+                                        textField="business_name"
+                                        valueField="business_id"
+                                        class="relative-error"
+                                        [checkboxes]="true"
+                                        [filterable]="true"
+                                        [valuePrimitive]="true"
+                                        [(ngModel)]="selectedBusinesses"
+                                        [tagMapper]="tagMapper"
+                                        placeholder="Select Business Type"
+                                        (valueChange)="onBusinessChange()">
+                                
+                                        <ng-template kendoMultiSelectHeaderTemplate>
+                                            <label style="display:flex; align-items:center; padding:4px 13px;">
+                                                <input
+                                                type="checkbox"
+                                                [checked]="allBusinessSelected"
+                                                [indeterminate]="isBusinessIndeterminate"
+                                                (change)="toggleSelectAllBusiness($event)"
+                                                style="margin-right:8px;"
+                                              />
+                                            <span>Select All</span>
+                                        </label>
+                                        </ng-template>
+                                    </kendo-multiselect>
+                                    <label for="business_type" class="form-label">Business Type</label>
+                                </div>
+                        
+                                <div class="form-group position-relative form-floating mb-3">
+                                    <kendo-multiselect
+                                        formControlName="location_type"
+                                        [data]="locations"
+                                        textField="location_name"
+                                        valueField="location_id"
+                                        class="relative-error"
+                                        [checkboxes]="true"
+                                        [filterable]="true"
+                                        [valuePrimitive]="true"
+                                        [(ngModel)]="selectedLocations"
+                                        [tagMapper]="locationTagMapper"
+                                        placeholder="Select Location"
+                                        (valueChange)="onLocationChange()">
+                                  
+                                        <ng-template kendoMultiSelectHeaderTemplate>
+                                          <label style="display:flex; align-items:center; padding:4px 13px;">
+                                            <input
+                                                type="checkbox"
+                                                [checked]="allLocationSelected"
+                                                [indeterminate]="isLocationIndeterminate"
+                                                (change)="toggleSelectAllLocations($event)"
+                                                style="margin-right:8px;"
+                                                />
+                                            <span>Select All</span>
+                                          </label>
+                                        </ng-template>
+                                    </kendo-multiselect>
+                                    <label for="location_type" class="form-label">Location/Project Name</label>
+                                  </div>
+                                <div class="d-flex">
+                                    <button kendoButton type="submit" class="btn btn-red-purple btn-lg ms-auto w-auto">Go</button>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade modal-adani" id="raiseRequest" tabindex="-1" aria-labelledby="raiseRequestLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-body d-flex align-items-center justify-content-center flex-column">
+                <div class="d-flex align-items-center justify-content-center mb-3">
+                    <i class="fa fa-x-lock fa-5x text-red-purple"></i>
+                </div>
+                <p class="text-center fw-bold m-0">You don't seem to have access to the requested Project Site!</p>
+            </div>
+            <div class="modal-footer d-flex justify-content-center align-items-center border-0">
+                <button type="button" class="btn btn-real-blue" (click)="false">Raise Request</button>
+            </div>
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close" (click)="close()"></button>
+        </div>
+    </div>
+</div>
+<div id="tooltip" style="position: absolute; display: none; background: white; padding: 5px; border: 1px solid #ccc;"></div>

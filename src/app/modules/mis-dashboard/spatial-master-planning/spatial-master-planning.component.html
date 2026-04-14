@@ -1,0 +1,184 @@
+<!-- ✅ Main Block (Shown when project_id != 224) -->
+<div class="h-100 w-100 d-flex flex-column" *ngIf="project_id != 224; else project224Block">
+    <div class="h-100 w-100 d-flex flex-column">
+        <div class="container-fluid">
+            <form [formGroup]="filterMasterPlannigForm" class="bg-white border-bottom rounded p-3 shadow mb-3">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="phasing" id="phasing">
+                                <option value="" selected>Select Phasing</option>
+                                <option *ngFor="let phasing of phasingList" [value]="phasing.value">{{ phasing.value }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="proposedLandUse"
+                                id="proposedLandUse">
+                                <option value="" selected>Select Proposed Land Use</option>
+                                <option *ngFor="let proposedLandUse of proposedLandUseList"
+                                    [value]="proposedLandUse.value">{{ proposedLandUse.value }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="developmentStatus"
+                                id="developmentStatus">
+                                <option value="" selected>Select Development Status</option>
+                                <option *ngFor="let developmentStatus of developmentStatusList"
+                                    [value]="developmentStatus.value">{{ developmentStatus.value }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" class="btn btn-sm btn-real-blue text-white"
+                            (click)="searchMasterPlanning()">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="container-fluid">
+            <div class="row gx-3">
+                <div class="col-md-4">
+                    <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                        <p class="m-0 d-flex align-items-center w-100" *ngIf="has_total_project_area"><i
+                                class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 "
+                                remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                                class="title me-auto h5 m-0 fw-600">{{total_project_area}} hA</span><i
+                                class="ms-3 text-secondary">{{label_1}}</i></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                        <p class="m-0 d-flex align-items-center w-100" *ngIf="has_port_operational_area"><i
+                                class="icon fa fa-x-gear-time me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10 "
+                                remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                                class="title me-auto h5 m-0 fw-600">{{port_operational_area}} hA</span><i
+                                class="ms-3 text-secondary">{{label_2}}</i></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="70">
+                        <p class="m-0 d-flex align-items-center w-100" *ngIf="has_other_port_area_boundary"><i
+                                class="icon fa fa-x-drop me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10 "
+                                remSize [wPX]="40" [hPX]="40" [fs]="20"></i><span
+                                class="title me-auto h5 m-0 fw-600">{{other_port_area_boundary}} hA</span><i
+                                class="ms-3 text-secondary">{{label_3}}</i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid flex-grow-1 d-flex flex-column mb-3">
+            <div class="row g-3 flex-grow-1">
+                <div class="col-md-4">
+                    <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                        <div class="title mb-3">
+                            <h6 class="fw-bold m-0">Phasewise Breakup (Area in hA)</h6>
+                        </div>
+                        <div class="chart-box flex-grow-1 position-relative" remSize [minHPX]="300">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #phasewiseBreakupChart>
+                                <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                    <p class="m-0">No data available for the chart.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="legends p-3 overflow-auto" #phasewiseBreakupLegends remSize [hPX]="160"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                        <div class="title mb-3">
+                            <h6 class="fw-bold m-0">Proposed Land Use Breakup (Area in hA)</h6>
+                        </div>
+                        <div class="chart-box flex-grow-1 position-relative" remSize [minHPX]="300">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                                #proposedLandUseBreakupChart>
+                                <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                    <p class="m-0">No data available for the chart.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="legends p-3 overflow-auto" #proposedLandUseBreakupLegends remSize [hPX]="160"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+                        <div class="title mb-3">
+                            <h6 class="fw-bold m-0">Development Status (Area in hA)</h6>
+                        </div>
+                        <div class="chart-box flex-grow-1 position-relative" remSize [minHPX]="300">
+                            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #developmentStatusChart>
+                                <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                                    <p class="m-0">No data available for the chart.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="legends p-3 overflow-auto" #developmentStatusLegends remSize [hPX]="160"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ❗ Else Block (Shown when Khavda Plan) -->
+<ng-template #project224Block>
+  <!-- Overview Card -->
+  <div class="container-fluid py-3">
+    <div class="row g-3">
+      <div class="col-lg-4 col-md-6">
+        <div class="bg-white border rounded-3 shadow-sm p-4 d-flex align-items-center hover-shadow transition">
+          <div
+            class="d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10 me-3"
+            style="width: 50px; height: 50px;">
+            <i class="fa fa-x-square-corner fs-4"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">{{ total_project_area }} hA</h5>
+            <small class="text-secondary">Total Project Area</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Section -->
+  <div class="container-fluid flex-grow-1 d-flex flex-column">
+  <div class="row g-3 flex-grow-1">
+    <div class="col-12">
+      <div
+        class="chart-wrapper h-100 w-100 d-flex flex-column rounded-3 bg-white shadow-sm border p-4 chart-container">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+          <h5 class="fw-bold mb-0 text-dark">Phasewise Breakup (Area in hA)</h5>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary d-flex align-items-center gap-2"
+            aria-label="Export Chart">
+            <i class="fa fa-download"></i>
+            <span>Export</span>
+          </button>
+        </div>
+        <div
+          class="chart-box position-relative d-flex align-items-center justify-content-center flex-grow-1"
+          style="height: 60vh; min-height: 300px;">
+          <div
+            class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+            #phasewiseBreakupChart_KA5>
+            <div
+              class="h-100 w-100 d-flex align-items-center justify-content-center text-muted flex-column">
+              <i class="fa fa-chart-area fs-2 mb-2 text-secondary opacity-50"></i>
+              <p class="m-0 fs-6"> No data available for this chart.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</ng-template>

@@ -1,0 +1,301 @@
+<div class="d-flex flex-column h-100">
+  <div class="d-flex mb-3">
+    <button *ngIf="user_type == 1 || user_type == 7" class="btn btn-sm btn-real-blue text-white me-auto" (click)="addUserModal()"><i
+        class="fa fa-plus me-2"></i>Add</button>
+    <input type="text" (input)="onSearch($event)" class="form-control ms-auto w-auto"
+      placeholder="Search in all Columns...">
+    <button (click)="exportToPDF()" class="btn btn-lighter ms-3"><i class="fa fa-file-pdf-o me-2"></i>Export to
+      PDF</button>
+    <button (click)="exportToExcel()" class="btn btn-lighter ms-3"><i class="fa fa-file-excel-o me-2"></i>Export to
+      Excel</button>
+  </div>
+  <div class="flex-grow-1">
+    <kendo-grid [data]="gridData" [style.height.%]="100" [pageSize]="pageSize" [skip]="skip" [pageable]="true"
+      (pageChange)="pageChange($event)" [columnMenu]="{ filter: false, sort: false }" #grid>
+      <kendo-grid-column field="id" title="ID" [includeInChooser]="false" [hidden]="true"></kendo-grid-column>
+      <kendo-grid-column field="project_id" title="Project Id" [includeInChooser]="false" [hidden]="true">
+      </kendo-grid-column>
+      <kendo-grid-column field="sr_no" title="Sr No"></kendo-grid-column>
+      <kendo-grid-column field="name" title="Name"></kendo-grid-column>
+      <kendo-grid-column field="role_name" title="Role"></kendo-grid-column>
+      <kendo-grid-column [includeInChooser]="false" [hidden]="true" field="rloe_id" title="Role"></kendo-grid-column>
+      <kendo-grid-column field="email_id" title="Email ID"></kendo-grid-column>
+      <kendo-grid-column field="employee_id" title="Employee ID"></kendo-grid-column>
+      <kendo-grid-column field="business_name" title="Business"></kendo-grid-column>
+      <kendo-grid-column field="project_sites" title="Project Sites"></kendo-grid-column>
+      <!-- <kendo-grid-column field="UserStatus" title="User Status"></kendo-grid-column> -->
+      <!-- <kendo-grid-column field="approval_status" title="Approval Status"></kendo-grid-column> -->
+      <kendo-grid-column field="approval_status" title="Approval Status">
+        <ng-template kendoGridCellTemplate let-dataItem>
+          <ng-container *ngIf="dataItem.approval_status == 'Approved'">
+            <span [style.color]="'green'">
+              {{ dataItem.approval_status }}
+            </span>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_status == 'Rejected'">
+            <span [style.color]="'red'">
+              {{ dataItem.approval_status }}
+            </span>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_status == 'Deleted'">
+            <span [style.color]="'red'">
+              {{ dataItem.approval_status }}
+            </span>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_status == 'On-hold'">
+            <span [style.color]="'orange'">
+              {{ dataItem.approval_status }}
+            </span>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_status == '' && dataItem.role_id == 5">
+            <span [style.color]="'blue'">
+              Pending
+            </span>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_status == '' && dataItem.role_id == 6 ">
+            <ng-container *ngIf="user_type == 1">
+            <span [style.color]="'blue'">
+              Approved By C.A
+            </span>
+          </ng-container>
+          <ng-container *ngIf="user_type == 2">
+            <span [style.color]="'blue'">
+              Pending
+            </span>
+          </ng-container>
+          </ng-container>
+        </ng-template>
+      </kendo-grid-column>
+
+      <!-- <kendo-grid-command-column title="Action">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <select (change)="approval_status(dataItem , $event)" id="action_type"
+                        class="form-select relative-error">
+                        <option value="">Select</option>
+                        <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}
+                        </option>
+                    </select>
+                </ng-template>
+            </kendo-grid-command-column> -->
+      <kendo-grid-command-column title="Action">
+        <ng-template kendoGridCellTemplate let-dataItem>
+          <ng-container *ngIf="dataItem.approval_status != 'Approved'">
+            <ng-container *ngIf="user_type == 1 && dataItem.role_id == 5">
+              <select (change)="approval_status(dataItem , $event)" id="action_type" class="form-select relative-error">
+                <option value="">Select</option>
+                <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}
+                </option>
+              </select>
+            </ng-container>
+            <ng-container *ngIf="user_type == 2">
+              <select (change)="approval_status(dataItem , $event)" id="action_type" class="form-select relative-error">
+                <option value="">Select</option>
+                <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}
+                </option>
+              </select>
+            </ng-container>
+          </ng-container>
+          <ng-container *ngIf="dataItem.approval_status == 'Approved'">
+            <h6>Approved</h6>
+          </ng-container>
+        </ng-template>
+
+      </kendo-grid-command-column>
+
+      <kendo-grid-excel fileName="User.xlsx"></kendo-grid-excel>
+      <kendo-grid-pdf fileName="User.pdf" [allPages]="true" paperSize="A2" [repeatHeaders]="true" [landscape]="true">
+        <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm" bottom="2cm"></kendo-grid-pdf-margin>
+        <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+          <div class="page-template">
+            <div class="header">
+              <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+            </div>
+            <div class="footer">
+              Page {{ pageNum }} of {{ totalPages }}
+            </div>
+          </div>
+        </ng-template>
+      </kendo-grid-pdf>
+    </kendo-grid>
+  </div>
+
+  <button class="mx-1 border-0 btn bg-lighter bg-opacity-25 text-lighter btn-fix rounded-circle d-none"
+    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+    data-bs-custom-class="instruction rounded-3 shadow fw-bold" [attr.data-bs-title]="'Tools'"
+    (click)="toggleremarksModal()" #toolsBtn><i class="fa fa-x-tools"></i></button>
+
+  <div class="modal fade bg-transparent" #remarksModal aria-labelledby="remarksModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable pe-auto" remSize [maxWPX]="380">
+      <div class="modal-header d-flex py-0 border-0 bg-darker text-lighter py-2">
+        <h6 class="m-0 text-truncate me-3">{{remarks_value}}</h6>
+        <!-- <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center" remSize
+          [wPX]="20" [hPX]="20" data-bs-dismiss="modal"><small><i class="fa fa-x-minimize"></i></small></button> -->
+        <button class="btn btn-flat ms-auto text-white p-0 d-flex align-items-center justify-content-center"
+          id="measurement_pop_close_btn" remSize [wPX]="20" [hPX]="20" (click)="toggleremarksModal()"><small><i
+              class="fa fa-x-close"></i></small></button>
+      </div>
+      <div
+        [class]="'modal-body bg-white d-flex flex-column align-items-center justify-content-center p-0' | themeSwitch">
+        <form [formGroup]="approvalRemarksForm" class="w-100 p-3" #approvalRemarks="ngForm">
+          <div class="form-group position-relative mb-3">
+            <label for="title" class="form-label">Remarks</label>
+            <input type="text" formControlName="remarks" class="form-control">
+          </div>
+          <div class="d-flex ">
+            <button type="button" class="btn btn-outline-real-blue ms-auto me-1" data-bs-dismiss="modal">Cancel</button>
+            <button [disabled]="!approvalRemarks.form.valid" class="btn btn-real-blue me-auto ms-1 text-white"
+              (click)="update_user_approval_status(user_details_dataItem , user_details_event)">Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <form class="modal-content rounded-4" [formGroup]="addUserForm" #userAddForm="ngForm">
+      <!-- (ngSubmit)="onStatutorySubmit()" -->
+      <div class="modal-header d-flex py-1 align-items-center">
+        <h6 class="m-0 text-truncate me-3 fw-bold">Add User</h6>
+        <button class="btn btn-flat ms-auto text-darker" id="closeAddUser" data-bs-dismiss="modal"><i class="fa fa-close"></i></button>
+      </div>
+      <div [class]="'modal-body' | themeSwitch">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="email_id" class="form-label">Email ID</label>
+              <input kendoTextBox formControlName="email_id" id="email_id" class="form-control relative-error" required
+                type="text" [label]="'e.g. 12345678@adani.com'" />              
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="emp_id" class="form-label">Employee ID</label>
+              <input kendoTextBox formControlName="emp_id" id="emp_id" class="form-control relative-error" required
+                type="number" [label]="'e.g. 12345678'" />              
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="password" class="form-label">Password</label>
+              <input kendoTextBox formControlName="password" id="password" class="form-control relative-error z-0"
+                togglePassword />              
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input kendoTextBox formControlName="confirmPassword" id="confirmPassword"
+                class="form-control relative-error z-0" togglePassword />
+                <h6 *ngIf="addUserForm.hasError('mismatch') && addUserForm.get('confirmPassword').value != '' " class="error-message text-danger">
+                  Passwords do not match
+                </h6>              
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="user_type" class="form-label">User Type</label>
+              <select formControlName="user_type" id="user_type" class="form-select relative-error">
+                <option value="" disabled>Select User Type</option>
+                <option value="5">Data Editor</option>
+                <option value="6">Viewer</option>
+              </select>              
+            </div>
+          </div>
+          <!--
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="business_type" class="form-label">Business Type</label>
+              <select formControlName="business_type" id="business_type" class="form-select relative-error" (change)="onBusinessChange($event)">
+                <option value="" disabled>Select Business Type</option>
+                <option *ngFor="let business of businesses" [value]="business.business_id">{{ business.business_name }}</option>
+            </select>            
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="location_type" class="form-label">Location/Project Name</label>
+              <select formControlName="location_type" id="location_type" class="form-select relative-error">
+                <option value="" disabled>Select Location Type</option>
+                <option *ngFor="let project of projects" [value]="project.project_id">{{ project.project_name }}</option>
+            </select>            
+            </div>
+          </div>
+          -->
+
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="business_type" class="form-label">Business Type</label>
+              <kendo-multiselect
+                formControlName="business_type"
+                [data]="businesses"
+                textField="business_name"
+                valueField="business_id"
+                class="relative-error"
+                [checkboxes]="true"
+                [filterable]="true"
+                [valuePrimitive]="true"
+                [(ngModel)]="selectedBusinesses"
+                [tagMapper]="tagMapper"
+                placeholder="Select Business Type"
+                (valueChange)="onBusinessChange()">
+        
+                <ng-template kendoMultiSelectHeaderTemplate>
+                    <label style="display:flex; align-items:center; padding:4px 13px;">
+                        <input
+                        type="checkbox"
+                        [checked]="allBusinessSelected"
+                        [indeterminate]="isBusinessIndeterminate"
+                        (change)="toggleSelectAllBusiness($event)"
+                        style="margin-right:8px;"
+                      />
+                    <span>Select All</span>
+                </label>
+                </ng-template>
+              </kendo-multiselect>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="location_type" class="form-label">Location/Project Name</label>
+              <kendo-multiselect
+                formControlName="location_type"
+                [data]="locations"
+                textField="location_name"
+                class="relative-error"
+                valueField="location_id"
+                [checkboxes]="true"
+                [filterable]="true"
+                [valuePrimitive]="true"
+                [(ngModel)]="selectedLocations"
+                [tagMapper]="locationTagMapper"
+                placeholder="Select Location"
+                (valueChange)="onLocationChange()">
+          
+                <ng-template kendoMultiSelectHeaderTemplate>
+                  <label style="display:flex; align-items:center; padding:4px 13px;">
+                    <input
+                        type="checkbox"
+                        [checked]="allLocationSelected"
+                        [indeterminate]="isLocationIndeterminate"
+                        (change)="toggleSelectAllLocations($event)"
+                        style="margin-right:8px;"
+                        />
+                    <span>Select All</span>
+                  </label>
+                </ng-template>
+              </kendo-multiselect>            
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" [disabled]="!userAddForm.form.valid" (click)="onSubmit()" class="btn btn-red-purple ms-auto">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,233 @@
+<div class="d-flex flex-column align-items-start w-100 all-data" >
+    <div class="d-flex align-items-stretch w-100">
+        <div class="d-flex gap-2  align-items-center justify-content-between w-100 bg-darker p-3"
+            remSize [hPX]="56">
+            <h6 class="fw-bold text-white m-0 me-3">Machinery Details</h6>
+            <button
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" (click)="toggleMachinery()" title="Minimize"></button><!--(click)="toggleMachinery() -->
+        </div>
+    </div>
+    <div class="bg-darker p-3 w-100 border-top border-secondary " #energyProduction *ngIf="!isMachineryMinimized"
+        [ngClass]="isexpandchart? 'fullscreenboxh': ''" remSize [hPX]="270">
+        <div class="d-flex gap-2">
+            <div class="d-flex flex-column" remSize [wP]="33">
+                <!-- <h6 class="fw-bold text-white m-0 me-3">{{value_above_count.toUpperCase()}}</h6> -->
+                <div class="d-flex gap-2 flex-wrap slider-new">
+                    <div class="cardbox bg-secondary bg-opacity-25 rounded-1 position-relative text-white d-flex flex-column p-2"
+                        remSize [wP]="48">
+                        <div class="d-flex gap-1 flex-wrap flex-column">
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <h5 class="text-white m-0 me-3">Utilization </h5>
+                                <span class="bg-warning rounded-3 py-0 px-2 text-white small">{{
+                                    current_utilization }} %</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-start">
+                                <div class="icon me-2 w-20">
+                                    <img src="assets/images/svg/utilization.svg"
+                                        alt="Utilization" />
+                                </div>
+                                <div class="d-flex gap-1 align-items-center w-80">
+                                     <!--<div  class="cardbox position-relative text-white d-flex flex-column" remSize [wP]="48">
+                                        <div class="d-flex flex-column align-items-start ps-2">
+                                            <span class="list-yellow">Last 1 day</span>
+                                            <span class="text-danger">{{current_utilization}} %</span>
+                                        </div>
+                                    </div> -->
+                                    <div class="cardbox position-relative text-white d-flex gap-3"
+                                        remSize [wP]="100">
+                                        <div class="d-flex gap-3 align-items-start ps-2 gap-3">
+                                            <span class="list-yellow mb-0">Last 7 days</span>
+                                            <span class="text-danger mb-0">{{last7_utilization}}
+                                                %</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cardbox bg-secondary bg-opacity-25 rounded-1 position-relative text-white d-flex flex-column p-2"
+                        remSize [wP]="48">
+                        <div class="d-flex gap-1 flex-wrap flex-column">
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <h5 class="text-white m-0 me-3">Productivity </h5>
+                                <span
+                                    class="bg-danger rounded-3 py-0 px-2 text-white small">{{current_productivity}}
+                                    %</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-start">
+                                <div class="icon me-2 w-20">
+                                    <img src="assets/images/svg/productivity.svg"
+                                        alt="Productivity" />
+                                </div>
+                                <div class="d-flex gap-1 align-items-center w-80">
+                                    <!-- <div  class="cardbox position-relative text-white d-flex flex-column" remSize [wP]="48">
+                                        <div class="d-flex flex-column align-items-start ps-2">
+                                            <span class="list-yellow mb-0">Last 1 day</span>
+                                            <span class="text-danger mb-0">{{current_productivity}} %</span>
+                                        </div>
+                                    </div> -->
+                                    <div class="cardbox position-relative text-white d-flex gap-3"
+                                        remSize [wP]="100">
+                                        <div class="d-flex gap-3 align-items-start ps-2 gap-3">
+                                            <span class="list-yellow mb-0">Last 7 days</span>
+                                            <span class="text-danger mb-0">{{last7_productivity}}
+                                                %</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cardbox bg-secondary bg-opacity-25 rounded-1 position-relative text-white d-flex flex-column p-2"
+                        remSize [wP]="48">
+                        <div class="d-flex gap-1 flex-wrap flex-column">
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <h5 class="text-white m-0 me-3">Fuel Consumed </h5>
+                                <span
+                                    class="bg-success rounded-3 py-0 px-2 text-white small">{{current_fuelConsumption}}
+                                    ltr</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-start">
+                                <div class="icon me-2 w-20">
+                                    <img src="assets/images/svg/fuel-consumed.svg"
+                                        alt="Fuel Consumed" />
+                                </div>
+                                <div class="d-flex gap-1 align-items-center w-80">
+                                    <!-- <div  class="cardbox position-relative text-white d-flex flex-column" remSize [wP]="48">
+                                        <div class="d-flex flex-column align-items-start ps-2">
+                                            <span class="list-yellow mb-0">Last 1 day</span>
+                                            <span class="text-danger mb-0">{{current_fuelConsumption}} ltr</span>
+                                        </div>
+                                    </div> -->
+                                    <div class="cardbox position-relative text-white d-flex gap-3"
+                                        remSize [wP]="100">
+                                        <div class="d-flex gap-3 align-items-start ps-2 gap-3">
+                                            <span class="list-yellow mb-0">Last 7 days</span>
+                                            <span class="text-danger mb-0">{{last7_fuelConsumption}}
+                                                ltr</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cardbox bg-secondary bg-opacity-25 rounded-1 position-relative text-white d-flex flex-column p-2"
+                        remSize [wP]="48">
+                        <div class="d-flex gap-1 flex-wrap flex-column">
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <h5 class="text-white m-0 me-3">Total Distance Travelled </h5>
+                                <span
+                                    class="bg-info rounded-3 py-0 px-2 text-white small">{{current_totalDistance}}
+                                    km</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-start">
+                                <div class="icon me-2 w-20">
+                                    <img src="assets/images/svg/total-distance-travelled.svg"
+                                        alt="Total Distance Travelled" />
+                                </div>
+                                <div class="d-flex gap-1 align-items-center w-80">
+                                    <!-- <div  class="cardbox position-relative text-white d-flex flex-column" remSize [wP]="48">
+                                        <div class="d-flex flex-column align-items-start ps-2">
+                                            <span class="list-yellow mb-0">Last 1 day</span>
+                                            <span class="text-danger mb-0">{{current_totalDistance}} km</span>
+                                        </div>
+                                    </div> -->
+                                    <div class="cardbox position-relative text-white d-flex gap-3"
+                                        remSize [wP]="100">
+                                        <div class="d-flex gap-3 align-items-start ps-2 gap-3">
+                                            <span class="list-yellow mb-0">Last 7 days</span>
+                                            <span class="text-danger mb-0">{{last7_totalDistance}}
+                                                km</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rightside-calc" remSize [wP]="67">
+                <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+                    <ul class="nav nav-tabs d-flex flex-row border-0" id="portTabs" role="tablist">
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link rounded-0 active bg-secondary bg-opacity-25 text-white border-0"
+                                id="newUtilization-tab" data-bs-toggle="tab" href="#utilization"
+                                role="tab" aria-selected="false">Utilization</a>
+                        </li>
+
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link rounded-0 bg-secondary bg-opacity-25 text-white border-0"
+                                href="#consumed" id="consumed-tab" data-bs-toggle="tab" role="tab"
+                                aria-selected="true">Fuel Consumed</a>
+                        </li>
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link rounded-0 bg-secondary bg-opacity-25 text-white border-0"
+                                href="#productivity" id="productivity-tab" data-bs-toggle="tab"
+                                role="tab" aria-selected="true">Productivity</a>
+                        </li>
+
+                        <li class="nav-item flex-grow-1 text-center" role="presentation">
+                            <a class="nav-link rounded-0 bg-secondary bg-opacity-25 text-white border-0"
+                                href="#distance-travelled" id="distance-travelled-tab"
+                                data-bs-toggle="tab" role="tab" aria-selected="true">Total Distance
+                                Travelled</a>
+                        </li>
+                    </ul>
+                    <button id="utilizationBackBtn"
+                        style="z-index: 10; background: #028BC3; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;display:none;">←
+                        Back</button>
+                    <button id="productivityBackBtn"
+                        style="z-index: 10; background: #028BC3; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;display:none;">←
+                        Back</button>
+                    <button id="consumedBackBtn"
+                        style="z-index: 10; background: #028BC3; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;display:none;">←
+                        Back</button>
+                    <button id="distanceTravelledBackBtn"
+                        style="z-index: 10; background: #028BC3; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;display:none;">←
+                        Back</button>
+                    <div class="date" id="chartFilterDate">
+                        <kendo-datepicker adaptiveMode="auto" class="bg-light-black text-white"
+                            [min]="minMachineFilterDate" [max]="maxMachineFilterDate"
+                            [(ngModel)]="selectedMachineFilterDate" placeholder="DD-MM-YYYY"
+                            format="dd/MM/yyyy"
+                            (valueChange)="onMachineChartDateChange($event)"></kendo-datepicker>
+                    </div>
+
+                </div>
+
+                <div class="tab-content w-100 p-3 px-0" remSize id="portTabsContent">
+                    <div class="tab-pane fade show active" id="utilization" role="tabpanel"
+                        aria-labelledby="newUtilization-tab">
+                        <!-- <button id="utilizationBackBtn" style="position: absolute; top: 0px; right: 10px; z-index: 10; background: #333; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;display:none;">← Back</button>
+                        <div class="row mx-0 position-relative">
+                            <div id="newUtilizationChart" class="w-100" remSize [hPX]="190"> </div>
+                        </div> -->
+                        <div id="newUtilizationChartContainer" class="row mx-0 position-relative">
+                            <div id="newUtilizationChart" class="w-100" remSize [hPX]="210"></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="consumed" role="tabpanel"
+                        aria-labelledby="consumed-tab">
+                        <div class="row mx-0 position-relative">
+                            <div id="newConsumedChart" class="w-100" remSize [hPX]="210"> </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="productivity" role="tabpanel"
+                        aria-labelledby="productivity-tab">
+                        <div class="row mx-0 position-relative">
+                            <div id="newProductivityChart" class="w-100" remSize [hPX]="210"> </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="distance-travelled" role="tabpanel"
+                        aria-labelledby="distance-travelled-tab">
+                        <div class="row mx-0 position-relative">
+                            <div id="newDistanceTravelledChart" class="w-100" remSize [hPX]="210">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

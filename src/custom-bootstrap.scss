@@ -1,0 +1,47 @@
+@import "@progress/kendo-theme-bootstrap/dist/all.scss";
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/mixins";
+
+$theme-colors: (
+    primary: #007bff,
+    secondary: #6c757d,
+    success: #28a745,
+    danger: #dc3545,
+    warning: #ffc107,
+    info: #17a2b8,
+    light: #CFCFCF,
+    lighter: #ECEDF4,
+    dark: #343a40,
+    lapis: #3167B0,
+    red-purple:#9D2F7A,
+    harvest-gold:#E69200,
+    flash-white: #F1F1F1,
+    real-blue:#028BC3,
+    darker:#181A20,
+    caramel:#FFE59E,
+    anti-flash-white: #EDF4F9,
+    celestial-blue: #409CCA
+);
+
+$form-floating-height: 2.625rem;
+$form-floating-label-transform: scale(0.85) translateY(-1.3rem) translateX(0rem);
+$form-floating-input-padding-t: 0.5rem;
+$form-floating-padding-x: 0.75rem;
+$form-floating-padding-y: 0.5rem;
+$form-floating-label-opacity: 1;
+$input-focus-box-shadow: none;
+$carousel-indicator-width: 10px;
+$carousel-indicator-height: 10px;
+$input-disabled-bg: #EDF4F9;
+
+.bg-adani {
+    background: transparent linear-gradient(90deg, #028BC3 0%, #9D2F7A 100%) 0% 0% no-repeat padding-box;
+}
+
+.bg-gradient-1 {
+    background: transparent linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.1));
+    background: transparent -webkit-linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.1));
+}
+
+@import "../node_modules/bootstrap/scss/bootstrap";

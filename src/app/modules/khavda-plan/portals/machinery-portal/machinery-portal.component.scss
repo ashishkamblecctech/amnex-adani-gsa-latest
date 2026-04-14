@@ -1,0 +1,218 @@
+.custom-checkbox {
+    background-color: #048AC2;
+    border-radius: 2px;
+    height: 15px;
+    width: 15px;
+    margin-top: 0;
+  }
+
+  
+.machinery-accordion {
+    .accordion-item {
+      padding: 15px 0 15px 0;
+      border-bottom: 1px solid #4B4B4B;
+      .content-row {
+        background-color: #2E313B;
+        border-radius: 4px;
+        padding: 8px;
+        margin: 15px 0 0;
+        span {
+          font-size: 13px;
+          &.bg-opacity-25 {
+            font-size: 10px;
+            padding: 3px 10px !important
+          }
+        }
+        &:last-child {
+          margin-bottom: 0px;
+        }
+      }
+    }
+  }
+
+.accordion-button::after {
+    content: "";
+    height: 15px;
+    width: 15px;
+    position: absolute;    
+    right: 0;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 1a.5.5 0 0 1 .5.5v6.5H15a.5.5 0 0 1 0 1H8.5V15a.5.5 0 0 1-1 0V9H1a.5.5 0 0 1 0-1h6.5V1.5A.5.5 0 0 1 8 1z'/></svg>");
+    
+}
+
+.accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 16 16'><path d='M2 7.5a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1z'/></svg>");
+    
+}
+
+
+
+.tooltip-block {
+  width: 270px !important;
+}
+
+.tooltip-block-details {
+    ul {
+      border-bottom: 1px solid #028BC3;
+      .nav-item {
+        padding: 0;
+        a {
+          padding: 5px 10px;
+          color: #fff !important;
+          cursor: pointer;
+          font-size: 13px;
+          font-weight: 600;
+          background-color: transparent !important;
+          &.active {
+            background-color: #028BC3 !important;
+            border-radius: 3px 3px 0 0 !important;
+          }
+        }
+       
+      }
+
+      .text-opacity-25 {
+        font-size: 13px;
+        font-weight: 400;
+      }
+    }
+}
+
+.tab-detail {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.last-updated {
+  color: #8F8F8F;
+  font-size: 13px;
+}
+
+.tooltipDetailsbox {
+  // transform: translate(210px, 285px);
+  transform: translate(165px, 320px);
+  z-index: 100000;
+}
+
+.tooltip-block {
+    border-radius: 5px;
+    background-color: #181A20;
+    padding: 8px; 
+    width: 140px !important;
+    display: block;
+    transform: translate(0%, -10px);
+
+ &::before {
+    position: absolute;
+    content: "";
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 12px solid #181A20;
+    height: 2px;
+    width: 2px;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+ }
+ .bg-tooltip {
+  background-color: #2E313B;
+  border-radius: 3px;
+ }
+}
+
+.total-number {
+  // background-color: #2E313B;
+  .w-23 {
+    font-size: 10px;
+  }
+}
+
+.energyList {
+  h5 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  h6 {
+    font-size: 12px;
+  }
+}
+
+#machineTooltip::after {
+  // content: "";
+  // position: absolute;
+  // bottom: -8px;
+  // left: 50%;
+  // transform: translateX(-50%);
+  // border-width: 8px;
+  // border-style: solid;
+  // border-color: #1a1a1a transparent transparent transparent;
+}
+
+.tooltip-block-details {
+  .tab-content {
+    height: 218px;
+    overflow: auto;
+  }
+}
+
+.z-99 {
+    z-index: 99 !important;
+}
+
+.z-999999, .modal {
+    z-index: 99999 !important;
+}
+
+
+.tooltipDetailsbox {
+    h6 {
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 10px;
+      line-height: 1.75;
+      border-radius: 12px;
+    }
+}
+
+.filter-contnet {
+  width: 100%;
+  max-width: 237px;
+}
+
+.card, .border-bottom {
+  border-bottom: 1px solid #2E313B !important; 
+}
+
+.all-data {
+  height: 340px;
+  background-color: #181A20;
+}
+
+.toggle-content {
+  max-height: calc(50vh - 100px);
+  overflow: hidden;
+}
+
+#tooltipDetails {
+  width: 300px !important;
+  max-width: 300px !important;
+}
+
+.activeCard {
+  border: 1px solid #eba843 !important;
+  
+}
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.custom-height {
+  max-height: calc(100% - 100px);
+}
+.vehicleNumber{
+  cursor: pointer;
+}

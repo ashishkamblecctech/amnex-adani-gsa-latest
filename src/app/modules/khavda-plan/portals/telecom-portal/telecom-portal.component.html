@@ -1,0 +1,186 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex align-items-center justify-content-between mb-2 blue-title">
+        <h6 class="fw-bold m-0 me-3 text-white">Telecom Tower Info</h6>
+        <div class="btn-group">
+            <button title="Minimize" class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-minimize me-2" (click)="toggleTelecome()"></button>
+            <button title="Close" (click)="khavdaPlanComponent.toggleTelecomPortal()"
+                class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+        </div>
+    </div>
+    <div class="text-center h-100" *ngIf="!isTelecomeTower">
+    <div class="overflow-auto custom-height">
+        <div class="rounded-2 bg-dark-gray mb-2">
+            <div
+                class="d-flex align-items-center justify-content-between w-100 p-2 content-row total-number flex-column flex-wrap">
+                <span class="text-white text-center mb-2 mx-auto">Total Tower</span>
+                <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48"
+                        (click)="filterTowerStatus('operating')" [class.activeCard]="activeTowerStatusFilter === 'operating'">
+                        <span class="text-white mb-1 font-18-px">{{onlineTowers}}</span>
+                        <span
+                            class="py-1 px-3 text-success rounded-4 small bg-success bg-opacity-25 fw-semibold">Online</span>
+                    </div>
+                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48"
+                        (click)="filterTowerStatus('non-operating')" [class.activeCard]="activeTowerStatusFilter === 'non-operating'">
+                        <span class="text-white mb-1 font-18-px">{{offlineTowers}}</span>
+                        <span
+                            class="py-1 px-3 text-danger rounded-4 small bg-danger bg-opacity-25 fw-semibold">Offline</span>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="d-flex align-items-center justify-content-between w-100 p-2 pt-0 content-row total-number flex-column flex-wrap ">
+                                                <span class="text-white text-center mb-2 mx-auto">Power Source</span> 
+                                                <div class="d-flex align-items-center justify-content-between w-100">
+                                                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48" (click)="filterVehicleStatus('online')">
+                                                        <span class="text-white mb-1 font-18-px">0</span>
+                                                        <span class="py-1 px-3 text-info rounded-4 small bg-info bg-opacity-25 fw-semibold">Grid</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center flex-column flex-wrap bg-black p-2 rounded-2 w-48" (click)="filterVehicleStatus('offline')">
+                                                        <span class="text-white mb-1 font-18-px">0</span>
+                                                        <span class="py-1 px-3 text-warning rounded-4 small bg-warning bg-opacity-25 fw-semibold">On Battery</span>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+        </div>
+
+        <!-- <div>
+                                            <select class="form-select bg-black text-white mb-2 bg-light-black" (change)="onPlotChange($event)">
+                                                <option value="">Select Plot</option>
+                                                <option value="Khavda_A5">Khavda_A5</option>
+                                            </select>
+                                        </div> -->
+        <div class="plot-list">
+            <!-- <div class="d-flex align-items-center gap-2 justify-content-between">
+                                                <h6 class="text-warning fw-semibold mb-0">Plot(A-5)</h6>
+                                                <div class="right-info d-flex align-items-center flex-nowrap justify-content-end gap-2">
+                                                    <span class="text-success dot green-dot">4</span>
+                                                    <span class="text-warning dot yellow-dot">2</span>
+                                                    <span class="text-danger dot red-dot">1</span>
+                                                </div>
+                                            </div> -->
+            <!-- <ul>
+                                                <li>Tower ID 1 <span class="text-info green-dot dot">Grid</span></li>
+                                                <li>Tower ID 2 <span class="green-dot dot"></span></li>
+                                                <li>Tower ID 3 <span class="text-warning green-dot dot">On
+                                                        Battery</span></li>
+                                            </ul> -->
+            <ul>
+                <li *ngFor="let t of towerStatusList">
+                    <span class="vehicleNumber" (click)="onTowerNameClick(t.name)">
+                        {{ t.name }}
+                    </span>
+                    <!-- <span class="dot" [ngClass]="t.cssClass">
+                                                        {{ t.powerSource }}
+                                                    </span> -->
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                        <img [src]="t.DGStatus ? 'assets/images/svg/fuel-pump-green.svg' : 'assets/images/svg/fuel-pump-red.svg'"
+                            style="width: 15px;" alt=" " />
+                        <i
+                            [class]="t.BatteryStatus ? 'fa fa-battery-full text-success' : 'fa fa-battery-full text-danger'"></i>
+                        <img [src]="t.SolarStatus ? 'assets/images/svg/sun-bright-green.svg' : 'assets/images/svg/sun-bright-red.svg'"
+                            style="width: 15px;" alt=" " />
+                        <img [src]="t.EBStatus ? 'assets/images/svg/electric-green.png' : 'assets/images/svg/electric-red.png'"
+                            style="width: 15px;" alt=" " />
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- <div id="accordionAdmin" class="d-flex flex-column flex-column flex-grow-1 machinery-accordion overflow-auto flex-nowrap">
+                                        <div class="accordion-item text-white bg-transparent" *ngFor="let category of equipmentCategorysList; let i = index">
+                                            <h2 class="accordion-header d-flex align-items-center justify-content-start gap-1" [id]="'heading-' + category.categoryName">
+                                                <input class="form-check-input custom-checkbox" type="checkbox" (change)="onCategoryCheckboxChange($event, category)"/>
+                                                <button class="accordion-button" [ngClass]="{ collapsed: i !== 0 }" type="button" data-bs-toggle="collapse"
+                                                [attr.data-bs-target]="'#collapse-' + category.categoryName"
+                                                [attr.aria-expanded]="i === 0"
+                                                [attr.aria-controls]="'collapse-' + category.categoryName">
+                                                <span class="input-group-text bg-transparent border-0 text-secondary">
+                                                    <i class="fa" [ngClass]="getCategoryIcon(category.categoryName)"></i>
+                                                </span>
+                                                {{ category.EquipmentCategoryName }} ({{ category.items.length }})
+                                                </button>
+                                            </h2>
+
+                                            <div class="accordion-collapse collapse" [ngClass]="{ show: i === 0 }"
+                                                [id]="'collapse-' + category.categoryName"
+                                                [attr.aria-labelledby]="'heading-' + category.categoryName"
+                                                data-bs-parent="#accordionAdmin">
+                                                <div class="accordion-body">
+                                                <div class="d-flex align-items-center flex-column">
+                                                    <div class="d-flex align-items-center justify-content-between w-100 content-row"
+                                                    *ngFor="let item of category.items">
+                                                    <span class="text-white">{{ item.MachineCode }}</span>
+                                                    <span class="p-1 text-success rounded-4 bg-success bg-opacity-25">Online</span>
+                                                    </div>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                    </div> -->
+    <a class="btn btn-flat btn-sm text-white p-2 mx-auto mt-3 mb-0 bg-real-blue" href="https://agel.tor-iot.com/auth/login" target="_blank" title="Visit Telecom Platform">Visit Telecom Platform</a>
+    </div>
+</div>
+
+
+<div id="telecomTooltipDetails" #TelecomTooltipPortal>
+    <div class="d-flex flex-column max-h-100-p">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6 class="fw-bold text-white m-0 me-3">Mobile Tower</h6>
+            <div class="btn-group d-flex align-items-center">
+                <span class="bg-opacity-25 badge me-2"
+                    [ngClass]="{'text-success bg-success': telecomStatus === 'On', 'text-danger bg-danger': telecomStatus === 'Off'}">
+                    {{ telecomStatus === 'On' ? 'Online' : 'Offline' }}
+                </span>
+                <button (click)="toggelTelecomTooltilPortal()"
+                    class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close" title="Close"></button>
+            </div>
+        </div>
+        <div class="tooltip-block-details">
+            <ul class="nav nav-tabs d-flex align-items-start " id="telecomToolTipsDetailTabs" role="tablist">
+                <li class="nav-item text-center" role="presentation">
+                    <a class="nav-link rounded-0 active bg-secondary bg-opacity-25 text-white border-0"
+                        [ngClass]="{'active': activeTab === 'assetInfo'}" (click)="activeTab='assetInfo'"
+                        href="#telecomAssetInfo" id="telecomAssetInfo-tab" data-bs-toggle="tab" role="tab"
+                        aria-controls="maponly" aria-selected="false">Asset Info</a>
+                </li>
+                <li class="nav-item text-center" role="presentation">
+                    <a class="nav-link rounded-0 bg-secondary bg-opacity-25 text-white border-0"
+                        [ngClass]="{'active': activeTab === 'alarm'}" (click)="activeTab='alarm'" href="#telecomAlarms" 
+                        id="telecomAlarms-tab" data-bs-toggle="tab" role="tab" aria-controls="layout"
+                        aria-selected="true">Alarms<!--({{ filteredAlertData.length || 0 }})--></a>
+                </li>
+            </ul>
+            <div class="tab-content w-100 py-3 px-0 pb-5 position-relative" remSize
+                id="telecomToolTipsDetailTabsContent">
+                <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'assetInfo'}" id="telecomAssetInfo" role="tabpanel"
+                    aria-labelledby="telecomAssetInfo-tab">
+                    <div class="row mx-0 position-relative text-white">
+                        <ul class="p-0 m-0 list-unstyled border-0" *ngFor="let item of telecome_info_key_value">
+                            <li class="p-0 m-0 mb-1 d-flex align-items-center justify-content-between"> {{ item.key }}
+                                <span class="w-50 text-opacity-25">{{ item.value }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'alarm'}" id="telecomAlarms" role="tabpanel" aria-labelledby="telecomAlarms-tab">
+                    <!-- <div class="row mx-0 position-relative text-white">
+                        <button
+                            class="btn btn-link d-inline w-auto text-decoration-none p-0 m-0 bg-transparent btn text-decoration-none px-2 fw-semibold font-12-px py-1 rounded-4 me-2 m-0 text-danger border-danger">Battery
+                            Disconnected</button>
+                        <button
+                            class="btn btn-link d-inline w-auto text-decoration-none p-0 m-0 bg-transparent btn text-decoration-none px-2 fw-semibold font-12-px py-1 rounded-4 me-2 m-0 text-danger border-danger">Fuel
+                            Error</button>
+                    </div> -->
+                </div> 
+
+                <p class="p-0 pt-2 m-0 last-updated d-flex align-items-center position-absolute top-auto bottom-0">Last
+                    Updated : <span class="ms-2 text-opacity-25">{{ lastUpdatedTowerDateTime | date:'dd/MM/yyyy hh:mm a' }}</span></p>
+
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,16 @@
+.legends {
+    display: block;
+    align-items: center;
+    justify-content: center;
+
+    .legend-item {
+        width: 100%;
+        margin-bottom: 0.5rem;
+
+        .legend-value {
+            font-size: 1.429rem;
+            font-weight: bold;
+            display: block;
+        }
+    }
+}

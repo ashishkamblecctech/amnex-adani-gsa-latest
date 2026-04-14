@@ -1,0 +1,105 @@
+<div class="card-body">
+    <div class="d-flex align-items-center">
+        <a routerLink="/auth/login" class="card-title text-decoration-none me-3 text-secondary fw-bold h5 mb-0">Login</a>
+        <a routerLink="/auth/register" class="card-title text-decoration-none me-3 text-red-purple fw-bold h5 mb-0">Register</a>
+        <small class="ms-auto">
+            <i class="fa fa-info d-flex align-items-center justify-content-center badge m-0 bg-real-blue p-2 rounded-circle shadow" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="password-instruction rounded-3 shadow"
+                [attr.data-bs-title]="'<h6 class=\'text-red-purple\'>Your password must contain</h6><ul class=\'list-unstyled m-0\'><li><i class=\'fa fa-check text-success me-2\'></i>Be a minimum of 8 Characters</li><li><i class=\'fa fa-check text-success me-2\'></i>Include at least one lowercase letter(a-z)</li><li><i class=\'fa fa-check text-success me-2\'></i>Include at least one uppercase letter(A-Z)</li><li><i class=\'fa fa-check text-success me-2\'></i>Include at least one number letter(0-9)</li></ul>'"
+                remSize [hPX]="15" [wPX]="15"></i>
+        </small>
+    </div>
+    <hr>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" #register_form="ngForm">
+        <div class="form-group position-relative form-floating mb-3">
+            <input kendoTextBox formControlName="email_id" id="email_id" class="form-control relative-error" required type="text" [label]="'e.g. 12345678@adani.com'" />
+            <label for="email_id" class="form-label">Email ID</label>
+        </div>
+        <div class="form-group position-relative form-floating mb-3">
+            <input kendoTextBox formControlName="emp_id" id="emp_id" class="form-control relative-error" required type="number" [label]="'e.g. 12345678'" />
+            <label for="emp_id" class="form-label">Employee ID</label>
+        </div>
+        <div class="form-group position-relative form-floating mb-3">
+            <input kendoTextBox formControlName="password" id="password" class="form-control relative-error z-0" togglePassword />
+            <label for="password" class="form-label">Password</label>
+        </div>
+        <div class="form-group position-relative form-floating mb-3">
+            <input kendoTextBox formControlName="confirmPassword" id="confirmPassword" class="form-control relative-error z-0" togglePassword />
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+        </div>
+        <div class="form-group position-relative form-floating mb-3">
+            <select formControlName="user_type" id="user_type" class="form-select relative-error">
+                <option value="" disabled>Select User Type</option>
+                <option value="5">Data Editor</option>
+                <option value="6">Viewer</option>
+            </select>
+            <label for="user_type" class="form-label">User Type</label>
+        </div>
+        <div class="form-group position-relative form-floating mb-3">
+            <kendo-multiselect
+                formControlName="business_type"
+                class="relative-error"
+                [data]="businesses"
+                textField="business_name"
+                valueField="business_id"
+                [checkboxes]="true"
+                [filterable]="true"
+                [valuePrimitive]="true"
+                [(ngModel)]="selectedBusinesses"
+                [tagMapper]="tagMapper"
+                placeholder="Select Business Type"
+                (valueChange)="onBusinessChange()">
+        
+                <ng-template kendoMultiSelectHeaderTemplate>
+                    <label style="display:flex; align-items:center; padding:4px 13px;">
+                        <input
+                        type="checkbox"
+                        [checked]="allBusinessSelected"
+                        [indeterminate]="isBusinessIndeterminate"
+                        (change)="toggleSelectAllBusiness($event)"
+                        style="margin-right:8px;"
+                      />
+                    <span>Select All</span>
+                </label>
+                </ng-template>
+            </kendo-multiselect>
+            <label for="business_type" class="form-label">Business Type</label>
+        </div>
+
+        <div class="form-group position-relative form-floating mb-3">
+            <kendo-multiselect
+                formControlName="location_type"
+                [data]="locations"
+                class="relative-error"
+                textField="location_name"
+                valueField="location_id"
+                [checkboxes]="true"
+                [filterable]="true"
+                [valuePrimitive]="true"
+                [(ngModel)]="selectedLocations"
+                [tagMapper]="locationTagMapper"
+                placeholder="Select Location"
+                (valueChange)="onLocationChange()">
+          
+                <ng-template kendoMultiSelectHeaderTemplate>
+                  <label style="display:flex; align-items:center; padding:4px 13px;">
+                    <input
+                        type="checkbox"
+                        [checked]="allLocationSelected"
+                        [indeterminate]="isLocationIndeterminate"
+                        (change)="toggleSelectAllLocations($event)"
+                        style="margin-right:8px;"
+                        />
+                    <span>Select All</span>
+                  </label>
+                </ng-template>
+            </kendo-multiselect>
+            <label for="location_type" class="form-label">Location/Project Name</label>
+          </div>
+        
+        <div *ngIf="selectedLocations?.length">
+            <p class="location-name-list">{{ getSelectedLocationNames() }}</p>
+        </div>
+        
+        <button kendoButton type="submit" class="btn btn-lapis w-100 py-2 text-uppercase">Register</button>
+    </form>
+</div>

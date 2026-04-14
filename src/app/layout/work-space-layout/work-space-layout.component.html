@@ -1,0 +1,57 @@
+<div class="d-flex flex-column h-100 w-100 min-h-100-vh">
+    <div class="flex-grow-1 position-absolute h-100 w-100">
+        <header class="position-absolute top-0 w-100 z-10 pe-none">
+            <div class="container-fluid border-light d-flex" remSize [minHPX]="50">
+                <div class="row gy-0 min-h-100 flex-grow-1 align-items-stretch">
+                    <div class="col-xl-3 col-lg-4 col-md-5 col-sm-6 col-7 px-0 pe-none">
+                        <div class="logo-container py-1 h-100 d-flex">
+
+                        </div>
+                    </div>
+                    <div class="col-xl-9 col-lg-8 col-md-7 col-sm-5 col-5 px-0 pe-auto">
+                        <div class="header-container h-100 d-flex w-100 py-1">
+                            <div class="container-fluid flex-grow-1 d-flex align-items-center">
+                                <h1 class="h5 m-0 text-white mx-auto px-3">{{title}}</h1>
+                                <!-- <a title="Admin Module"  kendoTooltip    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                                data-bs-custom-class="instruction rounded-3 shadow fw-bold"
+                                [attr.data-bs-title]="'Admin Module'" [attr.aria-label]="'Admin Module'"
+                                 class="btn btn-flat bg-white bg-opacity-25 rounded-circle p-0 d-flex align-items-center justify-content-center mx-2 text-white" 
+                                 remSize [hPX]="35" [wPX]="35" [routerLink]="'/admin/user-management'" aria-label="User Management"><i class="fa fa-x-user-gear"></i></a> -->
+                                 <a title="Admin Module"  kendoTooltip                                                           
+                                  class="btn btn-flat bg-white bg-opacity-25 rounded-circle p-0 d-flex align-items-center justify-content-center mx-2 text-white" 
+                                  remSize [hPX]="35" [wPX]="35" 
+                                  [routerLink]="(role_id === '1' || role_id === '2' || role_id === '7') ? '/admin' : '/admin/issue-feedback-management'" 
+                                  aria-label="User Management"><i class="fa fa-x-user-gear"></i></a>
+                                <span class="d-flex mx-1 text-white">|</span>
+                                <!-- <button class="btn btn-harvest-gold rounded-circle p-0 d-flex align-items-center justify-content-center mx-2 text-white" remSize [hPX]="35" [wPX]="35"><i class="fa fa-x-bookmark"></i></button>
+                                <span class="d-flex mx-1 text-white">|</span> -->
+                                <div class="dropdown">
+                                    <button class="btn btn-flat text-white dropdown-toggle d-flex align-items-center" type="button" id="profile-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                        {{show_userName}} <img src="" src={{profile_pic_url}} class="rounded-circle mx-2" remSize [hPX]="30">
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profile-dropdown">
+                                        <li><a class="dropdown-item" routerLink="/workspace" routerLinkActive="active">Workspace</a></li>
+                                        <!-- <li><a class="dropdown-item" routerLink="/admin" routerLinkActive="active">Admin Module</a></li> -->
+                                        <li>
+                                        <a class="dropdown-item"
+                                            [routerLink]="(role_id === '1' || role_id === '2' || role_id === '7') ? '/admin' : '/admin/issue-feedback-management'"
+                                            routerLinkActive="active">
+                                            Admin Module
+                                        </a>
+                                        </li>
+                                        <li><a class="dropdown-item disabled" routerLink="/workspace/home" (click)="false" [ariaDisabled]="true">Request New Site</a></li> <!--href="#"-->
+                                        <li><a class="dropdown-item" routerLink="/workspace/home" (click)="false">Access Site</a></li> <!--href="#"-->
+                                        <li><a class="dropdown-item" routerLink="/" (click)="logout()">Logout</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="max-h-100-p max-w-100-p h-100 w-100">
+            <router-outlet />
+        </div>
+    </div>
+</div>

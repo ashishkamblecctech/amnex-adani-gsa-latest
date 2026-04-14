@@ -1,0 +1,37 @@
+.sidebar-container {
+    .navbar-nav {
+        .nav-item {
+            .nav-link {
+                font-size: 0.857rem;
+                font-weight: bold;
+                position: relative;
+
+                &:after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 5px;
+                    height: 100%;
+                }
+
+                &.active {
+                    &:after {
+                        background: var(--bs-harvest-gold);
+                    }
+                }
+
+                &:hover:not(.active) {
+                    &:after {
+                        background: var(--bs-dark);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.disabled-link {
+  pointer-events: none;
+  opacity: 0.5;
+}

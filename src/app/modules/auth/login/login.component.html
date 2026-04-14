@@ -1,0 +1,33 @@
+<div class="card-body">
+  <div class="d-flex align-items-center">
+    <a routerLink="/auth/login" class="card-title text-decoration-none me-3 text-red-purple fw-bold h5 mb-0">Login</a>
+    <a routerLink="/auth/register" class="card-title text-decoration-none me-3 text-secondary fw-bold h5 mb-0">Register</a>
+    <small class="ms-auto">
+      <i class="fa fa-info d-flex align-items-center justify-content-center badge m-0 bg-real-blue p-2 rounded-circle shadow" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-custom-class="password-instruction rounded-3 shadow"
+        [attr.data-bs-title]="'<h6 class=\'text-red-purple\'>Your password must contain</h6><ul class=\'list-unstyled m-0\'><li><i class=\'fa fa-check text-success me-2\'></i>Be a minimum of 8 Characters</li><li><i class=\'fa fa-check text-success me-2\'></i>Include at least one lowercase letter(a-z)</li><li><i class=\'fa fa-check text-success me-2\'></i>Include at least one uppercase letter(A-Z)</li><li><i class=\'fa fa-check text-success me-2\'></i>Include at least one number letter(0-9)</li></ul>'"
+        remSize [hPX]="15" [wPX]="15"></i>
+    </small>
+  </div>
+  <hr>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group position-relative form-floating mb-3" *ngIf="loginForm.get('username')">
+      <input kendoTextBox formControlName="username" id="username" class="form-control relative-error" required type="text" [placeholder]="'e.g. 12345678@adani.com'" />
+      <label for="username" class="form-label">Email</label>
+    </div>
+    <div class="form-group position-relative form-floating input-group mb-3">
+      <input kendoTextBox formControlName="password" id="password" class="form-control relative-error z-0" togglePassword />
+      <label for="password" class="form-label">Password</label>
+    </div>
+    <div class="d-flex justify-content-center">
+      <a routerLink="/auth/forgot-password" class="text-dark fw-bold">Forgot Password?</a>
+    </div>
+    <hr>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
+      <label class="form-check-label" for="flexCheckChecked">
+        By continuing, you agree to our <a routerLink="/home/privacy-policy" (click)="false" class="text-red-purple">Privacy Policy</a>
+      </label>
+    </div>
+    <button kendoButton type="submit" class="btn btn-lapis w-100 py-2 text-uppercase">Login</button>
+  </form>
+</div>

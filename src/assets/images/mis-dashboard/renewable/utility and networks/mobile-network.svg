@@ -1,0 +1,87 @@
+<svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-60 h-60"
+                    style="color: #10b981"
+                    stroke="currentColor"
+                    strokeWidth="0.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path
+                      d="M 4 5 Q 12 -2, 20 5"
+                      strokeWidth="0.8"
+                      fill="none"
+                    />
+
+                    <path
+                      d="M 6 7 Q 12 2, 18 7"
+                      strokeWidth="0.8"
+                      fill="none"
+                    />
+
+                    <path
+                      d="M 9 9 Q 12 7, 15 9"
+                      strokeWidth="0.8"
+                      fill="none"
+                    />
+
+                    <rect
+                      x="11"
+                      y="9.5"
+                      width="2"
+                      height="3"
+                      rx="0.5"
+                      fill="currentColor"
+                    />
+
+                    <rect
+                      x="11.5"
+                      y="13"
+                      width="1"
+                      height="1"
+                      rx="0.3"
+                      fill="currentColor"
+                    />
+
+                    <line x1="10" y1="14" x2="7" y2="22" strokeWidth="0.8" />
+
+                    <line x1="14" y1="14" x2="17" y2="22" strokeWidth="0.8" />
+
+                    <line
+                      x1="9.5"
+                      y1="15.5"
+                      x2="14.5"
+                      y2="15.5"
+                      strokeWidth="0.8"
+                    />
+                    <line
+                      x1="9"
+                      y1="17.5"
+                      x2="15"
+                      y2="17.5"
+                      strokeWidth="0.8"
+                    />
+                    <line
+                      x1="8.5"
+                      y1="19.5"
+                      x2="15.5"
+                      y2="19.5"
+                      strokeWidth="0.8"
+                    />
+                    <line
+                      x1="8"
+                      y1="21.5"
+                      x2="16"
+                      y2="21.5"
+                      strokeWidth="0.8"
+                    />
+
+                    <path
+                      d="M 5 22 L 6 22 L 7 22 L 17 22 L 18 22 L 19 22 L 18.5 23 L 5.5 23 Z"
+                      fill="currentColor"
+                      stroke="currentColor"
+                      strokeWidth="0.8"
+                    />
+                  </svg>

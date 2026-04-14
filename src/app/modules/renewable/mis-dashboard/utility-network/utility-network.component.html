@@ -1,0 +1,536 @@
+<!-- ✅ Main Block (Shown when project_id != 224) -->
+<div class="h-100 w-100 d-flex flex-column" *ngIf="project_id != 224; else project224Block">
+  <div class="container-fluid d-flex flex-column flex-grow-1">
+    <!-- AMNEX existing content -->
+    <div class="h-100 w-100 d-flex flex-column">
+      <div class="container-fluid d-flex flex-column flex-grow-1">
+        <div remSize [minHPX]="180"
+          class="flex-grow-1 bg-white border-bottom rounded p-3 shadow mb-3 d-flex flex-column">
+          <h6 class="mb-3 fw-bold">Electric Details</h6>
+          <div class="row gx-3 flex-grow-1 align-items-center">
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_sub_station_no">
+                <i class="icon fa fa-x-transformer me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    sub_station_no
+                    }}</span>
+                  <i class="mt-2 text-secondary">Sub-station No</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_transmission_tower">
+                <i class="icon fa fa-x-electric-pole me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    transmission_tower
+                    }}</span><i class="mt-2 text-secondary">Transmission Tower</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_electric_pit">
+                <i class="icon fa fa-x-power-spark me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    electric_pit
+                    }}</span><i class="mt-2 text-secondary">Electric Pit</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_electric_network">
+                <i class="icon fa fa-x-power-network me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{ electric_network }} km</span><i
+                    class="mt-2 text-secondary">Electric Network</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_high_mast_tower_no">
+                <i class="icon fa fa-x-power-tower me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{ high_mast_tower_no }} </span><i
+                    class="mt-2 text-secondary">High Mast Tower no</i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div remSize [minHPX]="180"
+          class="flex-grow-1 bg-white border-bottom rounded p-3 shadow mb-3 d-flex flex-column">
+          <h6 class="mb-3 fw-bold">Water Details</h6>
+          <div class="row gx-3 flex-grow-1 align-items-center">
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_wtp_no">
+                <i class="icon fa fa-x-water-treatment me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{ wtp_no }}</span>
+                  <i class="mt-2 text-secondary">WTP (no.)</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_wtp_cap">
+                <i class="icon fa fa-x-water-treatment me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{ wtp_cap }}</span>
+                  <i class="mt-2 text-secondary">WTP (capacity)</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_water_pumping_station">
+                <i class="icon fa fa-x-water-pump me-3 d-flex align-items-center justify-content-center rounded-circle text-dark bg-dark bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    water_pumping_station
+                    }}</span><i class="mt-2 text-secondary">Water Pumping Stations</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_water_pit">
+                <i class="icon fa fa-x-drop me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    water_pit
+                    }}</span><i class="mt-2 text-secondary">Water Pit</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_wds">
+                <i class="icon fa fa-x-valve me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{ wds }} km</span><i class="mt-2 text-secondary">WDS</i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div remSize [minHPX]="180" class="flex-grow-1 row gx-3 mb-3">
+          <div class="col-md-6 h-100 d-flex flex-column">
+            <div class="d-flex flex-column flex-grow-1 bg-white border-bottom rounded p-3 shadow">
+              <h6 class="mb-3 fw-bold">Sewerage Details</h6>
+              <div class="row gx-3 flex-grow-1 align-items-center">
+                <div class="col-md-4">
+                  <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_stp_no">
+                    <i class="icon fa fa-x-sewerage me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                      remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                    <p class="d-flex flex-column m-0">
+                      <span class="title me-auto h5 m-0 fw-600">{{
+                        stp_no
+                        }}</span>
+                      <i class="mt-2 text-secondary">STP (no.)</i>
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_stp_cap">
+                    <i class="icon fa fa-x-sewerage me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                      remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                    <p class="d-flex flex-column m-0">
+                      <span class="title me-auto h5 m-0 fw-600">{{
+                        stp_cap
+                        }}</span>
+                      <i class="mt-2 text-secondary">STP (capacity)</i>
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_manholes">
+                    <i class="icon fa fa-x-manholes me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                      remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                    <p class="d-flex flex-column m-0">
+                      <span class="title me-auto h5 m-0 fw-600">{{
+                        manholes
+                        }}</span>
+                      <i class="mt-2 text-secondary">Manholes</i>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 h-100 d-flex flex-column">
+            <div class="d-flex flex-column flex-grow-1 bg-white border-bottom rounded p-3 shadow">
+              <h6 class="mb-3 fw-bold">Storm Water Details</h6>
+              <div class="row gx-3 flex-grow-1 align-items-center">
+                <div class="col-md-6">
+                  <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_strom_drains">
+                    <i class="icon fa fa-x-iron-grid me-3 d-flex align-items-center justify-content-center rounded-circle text-danger bg-danger bg-opacity-10"
+                      remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                    <p class="d-flex flex-column m-0">
+                      <span class="title me-auto h5 m-0 fw-600">{{ strom_drains }} km</span>
+                      <i class="mt-2 text-secondary">Storm Drains</i>
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_strom_manholes">
+                    <i class="icon fa fa-x-storm-manholes me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10"
+                      remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                    <p class="d-flex flex-column m-0">
+                      <span class="title me-auto h5 m-0 fw-600">{{
+                        strom_manholes
+                        }}</span>
+                      <i class="mt-2 text-secondary">Storm Manholes</i>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div remSize [minHPX]="180"
+          class="flex-grow-1 bg-white border-bottom rounded p-3 shadow mb-3 d-flex flex-column">
+          <h6 class="mb-3 fw-bold">Fire-Fighting Details</h6>
+          <div class="row gx-3 flex-grow-1 align-items-center">
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_fire_fighting_network">
+                <i class="icon fa fa-x-fire-fighting-network me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{ fire_fighting_network }} km</span>
+                  <i class="mt-2 text-secondary">Fire Fighting Network</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_fire_pit_no">
+                <i class="icon fa fa-x-fire me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    fire_pit_no
+                    }}</span><i class="mt-2 text-secondary">Fire Pit (no.)</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_fire_pumping_no_of_pumps">
+                <i class="icon fa fa-x-fire-pumping-stations me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    fire_pumping_no_of_pumps
+                    }}</span><i class="mt-2 text-secondary">Fire Pumping Stations No. of pumps</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_fire_water_storage_no_count">
+                <i class="icon fa fa-x-fire-water-storage me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    fire_water_storage_no_count
+                    }}</span><i class="mt-2 text-secondary">Fire Water Storage No.</i>
+                </p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="m-0 d-flex align-items-center w-100 pe-3" *ngIf="has_fire_water_storage_no_cop">
+                <i class="icon fa fa-x-fire-water-storage me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                  remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title me-auto h5 m-0 fw-600">{{
+                    fire_water_storage_no_cop
+                    }}</span><i class="mt-2 text-secondary">Fire Water Storage capacity</i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ❗ Else Block (Shown when Khavda Plan) -->
+<ng-template #project224Block>
+  <!-- Filter Row -->
+  <div class="filter-card" *ngIf="project_id == 224">
+
+    <div class="filter-grid">
+
+      <!-- Plot Filter -->
+      <div class="filter-field">
+
+        <label>Plot Number</label>
+
+        <div class="dropdown-wrapper" (click)="$event.stopPropagation()">
+
+          <div class="dropdown-trigger" (click)="togglePlotDropdown()">
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+
+              <span class="selected-text">
+                {{
+                selectedPlots.length
+                ? selectedPlots.join(', ')
+                : 'Select plots'
+                }}
+              </span>
+
+              <!-- Clear Button (RIGHT AFTER TEXT) -->
+              <i *ngIf="selectedPlots.length" class="fa fa-times clear-btn-inline"
+                (click)="clearFilters(); $event.stopPropagation()"></i>
+
+            </div>
+
+            <!-- Arrow stays at right -->
+            <i class="fa" [ngClass]="isPlotDropdownOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+
+          </div>
+
+          <!-- Dropdown -->
+          <div class="dropdown-menu" [class.show]="isPlotDropdownOpen">
+
+            <div class="dropdown-search">
+              <i class="fa fa-search"></i>
+              <input type="text" [(ngModel)]="plotSearchQuery" placeholder="Search plots..."
+                (click)="$event.stopPropagation()" />
+            </div>
+
+            <div class="dropdown-list">
+
+              <label *ngIf="!plotSearchQuery" (click)="toggleAllPlots(); $event.stopPropagation()">
+                <input type="checkbox" [checked]="selectedPlots.length === availablePlots.length" />
+                All
+              </label>
+
+              <label *ngFor="let plot of getFilteredPlots()"
+                (click)="togglePlotSelection(plot); $event.stopPropagation()">
+
+                <input type="checkbox" [checked]="selectedPlots.includes(plot)" />
+
+                {{ plot }}
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Power Substation -->
+      <div class="filter-field pss-wrapper">
+
+        <label>Power Substations</label>
+
+        <div class="select-wrapper">
+          <select [(ngModel)]="powerSubstation" (ngModelChange)="onPowerSubstationChange()" class="modern-select">
+            <option value="">Select PSS</option>
+            <option value="all">All</option>
+            <option value="PSS1">PSS1</option>
+            <option value="PSS2">PSS2</option>
+          </select>
+
+          <!-- Arrow -->
+          <i class="fa fa-chevron-down select-arrow"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+  <div class="container-fluid p-4" style="background:#f7f7f7">
+
+    <div *ngFor="let section of kpiSections" class="mb-4">
+
+      <h3 class="fw-bold mb-3">{{ section.title }}</h3>
+
+      <div class="row g-4">
+
+        <div class="col-md-4" *ngFor="let item of section.items">
+
+          <div class="kpi-card" [style.--kpi-color]="item.color" [style.--kpi-bg]="item.color + '1a'">
+
+            <div class="card-body">
+
+              <!-- DATA AVAILABLE -->
+              <div class="kpi-row" *ngIf="this[item.hasKey]; else noData">
+
+                <div class="kpi-left">
+
+                  <div class="icon-box">
+                    <img [src]="item.icon" />
+                  </div>
+
+                  <div class="kpi-title">
+                    {{ item.label }}
+                  </div>
+
+                </div>
+
+                <div class="kpi-right">
+
+                  <!-- Show VALUE (normal case OR ignored keys) -->
+                  <div class="kpi-value tooltip-container" *ngIf="
+      item.key === 'mobile_towers_count' ||
+      item.key === 'drainage_system_length' ||
+      item.key === 'transmission_line_length' ||
+      (selectedPlots?.length > 0 || powerSubstation?.trim())
+    ; else noPlotPssTemplate
+    ">
+                    {{ formatNumber(this[item.key]) }}
+
+                    <!-- Tooltip -->
+                    <span class="custom-tooltip">
+                      {{ this[item.key] | number:'1.0-0' }} {{ item.unit }}
+                    </span>
+                  </div>
+
+                  <!-- Show DASH when no selection -->
+                  <ng-template #noPlotPssTemplate>
+                    <div class="kpi-value tooltip-container">
+                      -
+
+                      <!-- Tooltip -->
+                      <span class="custom-tooltip">
+                        To view values, please select at least one Plot or PSS.
+                      </span>
+                    </div>
+                  </ng-template>
+
+                  <div class="kpi-unit">
+                    {{ item.unit }}
+                  </div>
+
+                </div>
+
+              </div>
+              <!-- NO DATA -->
+              <ng-template #noData>
+                <div class="text-secondary py-3">
+                  No {{ item.label }} data available.
+                </div>
+              </ng-template>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+                 <!-- BACKDROP -->
+<div class="popup-backdrop" *ngIf="showPopup"></div>
+
+<!-- POPUP -->
+<div class="popup-card" *ngIf="showPopup">
+
+  <div class="popup-content">
+    <i class="fa fa-info-circle popup-icon"></i>
+
+    <div class="popup-text">
+      To view values, please select at least one Plot or PSS.
+    </div>
+       <div class="filter-grid">
+
+      <!-- Plot Filter -->
+      <div class="filter-field">
+
+        <label>Plot Number</label>
+
+        <div class="dropdown-wrapper" (click)="$event.stopPropagation()">
+
+          <div class="dropdown-trigger" (click)="togglePopupPlotDropdown()">
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+
+              <span class="selected-text">
+                {{
+                selectedPlots.length
+                ? selectedPlots.join(', ')
+                : 'Select plots'
+                }}
+              </span>
+
+              <!-- Clear Button (RIGHT AFTER TEXT) -->
+              <i *ngIf="selectedPlots.length" class="fa fa-times clear-btn-inline"
+                (click)="clearFilters(); $event.stopPropagation()"></i>
+
+            </div>
+
+            <!-- Arrow stays at right -->
+            <i class="fa" [ngClass]="isPopupPlotDropdownOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+
+          </div>
+
+          <!-- Dropdown -->
+          <div class="dropdown-menu" [class.show]="isPopupPlotDropdownOpen">
+
+            <div class="dropdown-search">
+              <i class="fa fa-search"></i>
+              <input type="text" [(ngModel)]="plotSearchQuery" placeholder="Search plots..."
+                (click)="$event.stopPropagation()" />
+            </div>
+
+            <div class="dropdown-list">
+
+              <label *ngIf="!plotSearchQuery" (click)="toggleAllPlots(); $event.stopPropagation()">
+                <input type="checkbox" [checked]="selectedPlots.length === availablePlots.length" />
+                All
+              </label>
+
+              <label *ngFor="let plot of getFilteredPlots()"
+                (click)="togglePlotSelection(plot); $event.stopPropagation()">
+
+                <input type="checkbox" [checked]="selectedPlots.includes(plot)" />
+
+                {{ plot }}
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Power Substation -->
+      <div class="filter-field pss-wrapper">
+
+        <label>Power Substations</label>
+
+        <div class="select-wrapper">
+          <select [(ngModel)]="powerSubstation" (ngModelChange)="onPowerSubstationChange()" class="modern-select">
+            <option value="">Select PSS</option>
+            <option value="all">All</option>
+            <option value="PSS1">PSS1</option>
+            <option value="PSS2">PSS2</option>
+          </select>
+
+          <!-- Arrow -->
+          <i class="fa fa-chevron-down select-arrow"></i>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+  </div>
+</ng-template>

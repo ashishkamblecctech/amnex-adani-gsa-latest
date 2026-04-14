@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">
+  <g id="table" transform="translate(-2.5 -2.5)">
+    <rect id="Rectangle_20164" data-name="Rectangle 20164" width="4.097" height="2.918" transform="translate(7.363 13.582)" fill="#fff"/>
+    <rect id="Rectangle_20165" data-name="Rectangle 20165" width="4.097" height="2.918" transform="translate(7.363 9.883)" fill="#fff"/>
+    <path id="Path_148323" data-name="Path 148323" d="M2.5,79.911a.708.708,0,0,0,.707.707H6.6V77.7H2.5Z" transform="translate(0 -64.118)" fill="#fff"/>
+    <rect id="Rectangle_20166" data-name="Rectangle 20166" width="4.097" height="2.918" transform="translate(2.5 9.883)" fill="#fff"/>
+    <rect id="Rectangle_20167" data-name="Rectangle 20167" width="4.097" height="2.918" transform="translate(2.5 6.199)" fill="#fff"/>
+    <rect id="Rectangle_20168" data-name="Rectangle 20168" width="4.274" height="2.918" transform="translate(12.226 6.199)" fill="#fff"/>
+    <path id="Path_148324" data-name="Path 148324" d="M15.793,2.5H3.207a.708.708,0,0,0-.707.707V5.418h14V3.207A.717.717,0,0,0,15.793,2.5Z" fill="#fff"/>
+    <rect id="Rectangle_20169" data-name="Rectangle 20169" width="4.097" height="2.918" transform="translate(7.363 6.199)" fill="#fff"/>
+    <rect id="Rectangle_20170" data-name="Rectangle 20170" width="4.274" height="2.918" transform="translate(12.226 9.883)" fill="#fff"/>
+    <path id="Path_148325" data-name="Path 148325" d="M68.5,80.618h3.566a.708.708,0,0,0,.707-.707V77.7H68.5Z" transform="translate(-56.274 -64.118)" fill="#fff"/>
+  </g>
+</svg>

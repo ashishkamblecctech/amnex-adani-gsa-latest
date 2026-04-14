@@ -1,0 +1,63 @@
+<div class="bg-white py-5">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 offset-lg-3">
+                <h2 class="text-red-purple fw-bold mb-4">Get in Touch</h2>
+                <p>If you need any assistance or have any queries, please Write to us or contact us using the below email and we will reach out to you.</p>
+                <hr>
+                <div class="d-flex">
+                    <div class="d-flex me-3 align-items-center justify-content-center rounded-circle bg-adani text-white mb-3" remSize [hPX]="35" [wPX]="35" [minWPX]="35">
+                        <i class="fa fa-x-location-pin"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="text-red-purple fw-bold">Adani Corporate House</h6>
+                        <p>Shantigram, Near Vaishnodevi Circle, S G Highway, Ahmedabad-382421, Gujarat, India.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="d-flex me-3 align-items-center justify-content-center rounded-circle bg-adani text-white mb-3" remSize [hPX]="35" [wPX]="35" [minWPX]="35">
+                        <i class="fa fa-x-mail"></i>
+                    </div>
+                    <p>gatishaktiadani&#64;adani.com</p>
+                </div>
+                <p>Refer to the User Manual for detailed guidance on tools and functionalities available on the platform</p>
+                <hr>
+                <button type="button" class="btn btn-lg btn-real-blue text-white shadow-sm me-3 rounded-2 fw-500" [routerLink]="'/home/help/usermanual'">USER MANUAL</button>
+
+            </div>
+            <div class="col-lg-3">
+                <div class="card rounded-4 shadow p-4">
+                    <div class="card-body">
+                        <h5 class="text-red-purple fw-bold h5 mb-4 text-center">Write to Us</h5>
+                        <form #help_form="ngForm" [formGroup]="helpForm">  <!--(ngSubmit)="onSubmit()"-->
+                            <div class="form-group position-relative form-floating mb-4">
+                                <input kendoTextBox formControlName="name" id="name" class="form-control relative-error" required placeholder="123" />
+                                <label for="name" class="form-label">Name</label>
+                            </div>
+                            <div class="form-group position-relative form-floating mb-4">
+                                <input kendoTextBox formControlName="email_id" id="email" class="form-control relative-error z-0" />
+                                <label for="email" class="form-label">Email</label>
+                            </div>
+                            <div class="form-group position-relative form-floating mb-4">
+                                <textarea formControlName="message" id="message" class="form-control relative-error z-0" remSize [hPX]="100" rows="5"></textarea>
+                                <label for="message" class="form-label">Message</label>
+                            </div>
+                            <div class="form-group position-relative mb-4">
+                                <label for="attachment" class="form-label">Attachment</label>
+                                <file-upload formControlName="attachment" [multiple]="false" [acceptedFileTypes]="['.jpg', '.jpeg', '.png', '.pdf']" (change)="onChangeFile($event)"></file-upload>
+                            </div>
+                            <!-- <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
+                                <label class="form-check-label" for="flexCheckChecked">
+                                    I accept the <a href="#" (click)="false" class="text-red-purple">Terms of Service</a>
+                                </label>
+                            </div> -->
+                            <button kendoButton [disabled]="!help_form.form.valid" type="submit" class="btn btn-lapis w-100 btn-lg" (click)="onSubmit()">SUBMIT YOUR REQUEST</button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

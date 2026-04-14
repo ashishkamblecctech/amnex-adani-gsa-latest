@@ -1,0 +1,583 @@
+@font-face {
+  font-family: 'font-icons';
+  src:  url('fonts/font-icons.eot?4dzhzg');
+  src:  url('fonts/font-icons.eot?4dzhzg#iefix') format('embedded-opentype'),
+    url('fonts/font-icons.ttf?4dzhzg') format('truetype'),
+    url('fonts/font-icons.woff?4dzhzg') format('woff'),
+    url('fonts/font-icons.svg?4dzhzg#font-icons') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="fa-x-"], [class*=" fa-x-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'font-icons' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fa-x-backhoe-loader:before {
+  content: "\e9ab";
+  color: #fff;
+}
+.fa-x-crane:before {
+  content: "\e9ac";
+  color: #fff;
+}
+.fa-x-excavator:before {
+  content: "\e9ad";
+  color: #fff;
+}
+.fa-x-full:before {
+  content: "\e9ae";
+  color: #fff;
+}
+.fa-x-hydra:before {
+  content: "\e9af";
+  color: #fff;
+}
+.fa-x-picture:before {
+  content: "\e9b0";
+}
+.fa-x-self-loading-mixer:before {
+  content: "\e9b1";
+  color: #fff;
+}
+.fa-x-tipper:before {
+  content: "\e9b2";
+  color: #fff;
+}
+.fa-x-trailer:before {
+  content: "\e9b3";
+  color: #fff;
+}
+.fa-x-water-tanker:before {
+  content: "\e9b4";
+  color: #fff;
+}
+.fa-x-New:before {
+  content: "\e9aa";
+  color: #fff;
+}
+.fa-x-ortho-img:before {
+  content: "\e9a9";
+}
+.fa-x-RMRW:before {
+  content: "\e9a8";
+}
+.fa-x-Land-Search:before {
+  content: "\e9a6";
+}
+.fa-x-Land-Information:before {
+  content: "\e9a7";
+}
+.fa-x-Operational-dashboard:before {
+  content: "\e9a5";
+}
+.fa-x-Filter:before {
+  content: "\e9a4";
+}
+.fa-x-git-pull:before {
+  content: "\e9a2";
+}
+.fa-x-clock:before {
+  content: "\e9a3";
+}
+.fa-x-performance-dashboard:before {
+  content: "\e9a1";
+}
+.fa-x-above-ground:before {
+  content: "\e99f";
+}
+.fa-x-below-ground:before {
+  content: "\e9a0";
+}
+.fa-x-Asset-Connection:before {
+  content: "\e921"; /* example: next available unicode */
+}
+.fa-x-layers:before {
+  content: "\e99d";
+}
+.fa-x-train-network:before {
+  content: "\e99c";
+}
+.fa-x-graph-line-up:before {
+  content: "\e999";
+}
+.fa-x-graph-line-down:before {
+  content: "\e99a";
+}
+.fa-x-tide:before {
+  content: "\e99b";
+}
+.fa-x-water-pump:before {
+  content: "\e997";
+}
+.fa-x-water-treatment:before {
+  content: "\e998";
+}
+.fa-x-train-workshop:before {
+  content: "\e97f";
+}
+.fa-x-train:before {
+  content: "\e980";
+}
+.fa-x-transform:before {
+  content: "\e981";
+}
+.fa-x-hashtag:before {
+  content: "\e982";
+}
+.fa-x-water-level:before {
+  content: "\e983";
+}
+.fa-x-wave-length:before {
+  content: "\e984";
+}
+.fa-x-gear-cart:before {
+  content: "\e985";
+}
+.fa-x-distance:before {
+  content: "\e986";
+}
+.fa-x-road:before {
+  content: "\e987";
+}
+.fa-x-fire-fighting-network:before {
+  content: "\e988";
+}
+.fa-x-fire:before {
+  content: "\e989";
+}
+.fa-x-fire-pumping-stations:before {
+  content: "\e98a";
+}
+.fa-x-fire-water-storage:before {
+  content: "\e98b";
+}
+.fa-x-storm-manholes:before {
+  content: "\e98c";
+}
+.fa-x-iron-grid:before {
+  content: "\e98d";
+}
+.fa-x-manholes:before {
+  content: "\e98e";
+}
+.fa-x-sewerage:before {
+  content: "\e98f";
+}
+.fa-x-valve:before {
+  content: "\e990";
+}
+.fa-x-power-tower:before {
+  content: "\e991";
+}
+.fa-x-power-network:before {
+  content: "\e992";
+}
+.fa-x-power-spark:before {
+  content: "\e993";
+}
+.fa-x-electric-pole:before {
+  content: "\e994";
+}
+.fa-x-transformer:before {
+  content: "\e995";
+}
+.fa-x-train-engine:before {
+  content: "\e996";
+}
+.fa-x-table:before {
+  content: "\e976";
+}
+.fa-x-eraser:before {
+  content: "\e975";
+}
+.fa-x-import:before {
+  content: "\e972";
+}
+.fa-x-share:before {
+  content: "\e973";
+}
+.fa-x-export:before {
+  content: "\e974";
+}
+.fa-x-lock:before {
+  content: "\e971";
+}
+.fa-x-drag-handle:before {
+  content: "\e959";
+}
+.fa-x-enterprise:before {
+  content: "\e95a";
+}
+.fa-x-overlaps:before {
+  content: "\e95b";
+}
+.fa-x-swipe-tool:before {
+  content: "\e95c";
+}
+.fa-x-buffer-analysis:before {
+  content: "\e95d";
+}
+.fa-x-co-ordinate-conversion:before {
+  content: "\e95e";
+}
+.fa-x-proximity-analyzer:before {
+  content: "\e95f";
+}
+.fa-x-query-builder:before {
+  content: "\e960";
+}
+.fa-x-bar-chart:before {
+  content: "\e961";
+}
+.fa-x-curve:before {
+  content: "\e962";
+}
+.fa-x-doddle:before {
+  content: "\e963";
+}
+.fa-x-elipse:before {
+  content: "\e964";
+}
+.fa-x-line:before {
+  content: "\e965";
+}
+.fa-x-pen-scale:before {
+  content: "\e966";
+}
+.fa-x-polygone:before {
+  content: "\e967";
+}
+.fa-x-point:before {
+  content: "\e968";
+}
+.fa-x-rectangle:before {
+  content: "\e969";
+}
+.fa-x-round:before {
+  content: "\e96a";
+}
+.fa-x-triangle:before {
+  content: "\e96b";
+}
+.fa-x-angle:before {
+  content: "\e96c";
+}
+.fa-x-height:before {
+  content: "\e96d";
+}
+.fa-x-measurement:before {
+  content: "\e96e";
+}
+.fa-x-scale-point:before {
+  content: "\e96f";
+}
+.fa-x-start-point:before {
+  content: "\e970";
+}
+.fa-x-energy:before {
+  content: "\e955";
+}
+.fa-x-plane:before {
+  content: "\e956";
+}
+.fa-x-pole:before {
+  content: "\e957";
+}
+.fa-x-power:before {
+  content: "\e958";
+}
+.fa-x-gear-setting:before {
+  content: "\e952";
+}
+.fa-x-exit-top:before {
+  content: "\e94e";
+}
+.fa-x-exit-down:before {
+  content: "\e94f";
+}
+.fa-x-exit-right:before {
+  content: "\e950";
+}
+.fa-x-exit-left:before {
+  content: "\e951";
+}
+.fa-x-planning:before {
+  content: "\e94c";
+}
+.fa-x-land:before {
+  content: "\e94d";
+}
+.fa-x-mood-off:before {
+  content: "\e94b";
+}
+.fa-x-edit:before {
+  content: "\e94a";
+}
+.fa-x-bus:before {
+  content: "\e939";
+}
+.fa-x-delete:before {
+  content: "\e93a";
+}
+.fa-x-e-governance:before {
+  content: "\e93b";
+}
+.fa-x-security:before {
+  content: "\e93c";
+}
+.fa-x-environment:before {
+  content: "\e93d";
+}
+.fa-x-building:before {
+  content: "\e93e";
+}
+.fa-x-lamp:before {
+  content: "\e93f";
+}
+.fa-x-suitcase:before {
+  content: "\e940";
+}
+.fa-x-bell:before {
+  content: "\e941";
+}
+.fa-x-support:before {
+  content: "\e942";
+}
+.fa-x-feedback:before {
+  content: "\e943";
+}
+.fa-x-data-management:before {
+  content: "\e944";
+}
+.fa-x-module-management:before {
+  content: "\e945";
+}
+.fa-x-user-management:before {
+  content: "\e946";
+}
+.fa-x-user-gear:before {
+  content: "\e947";
+}
+.fa-x-bookmark:before {
+  content: "\e948";
+}
+.fa-x-landmark:before {
+  content: "\e949";
+}
+.fa-x-first:before {
+  content: "\e924";
+}
+.fa-x-last:before {
+  content: "\e925";
+}
+.fa-x-previous:before {
+  content: "\e926";
+}
+.fa-x-next:before {
+  content: "\e927";
+}
+.fa-x-date-input:before {
+  content: "\e90f";
+}
+.fa-x-sun:before {
+  content: "\e907";
+}
+.fa-x-shrink:before {
+  content: "\e921";
+}
+.fa-x-expand1:before {
+  content: "\e922";
+}
+.fa-x-moon:before {
+  content: "\e923";
+}
+.fa-x-woman-child:before {
+  content: "\e91b";
+}
+.fa-x-graduation:before {
+  content: "\e91c";
+}
+.fa-x-old-age:before {
+  content: "\e91d";
+}
+.fa-x-home-sun:before {
+  content: "\e91e";
+}
+.fa-x-plant-hand:before {
+  content: "\e91f";
+}
+.fa-x-app:before {
+  content: "\e91a";
+}
+.fa-x-minus:before {
+  content: "\e915";
+}
+.fa-x-plus:before {
+  content: "\e916";
+}
+.fa-x-dashboard:before {
+  content: "\e908";
+}
+.fa-x-download:before {
+  content: "\e909";
+}
+.fa-x-expand:before {
+  content: "\e90a";
+}
+.fa-x-compress:before {
+  content: "\e97a";
+}
+.fa-x-info:before {
+  content: "\e90b";
+}
+.fa-x-fullscreen:before {
+  content: "\e90c";
+}
+.fa-x-bars-1:before {
+  content: "\e90d";
+}
+.fa-x-sitemap:before {
+  content: "\e910";
+}
+.fa-x-round-right:before {
+  content: "\e911";
+}
+.fa-x-list:before {
+  content: "\e920";
+}
+.fa-x-network:before {
+  content: "\e912";
+}
+.fa-x-setting:before {
+  content: "\e913";
+}
+.fa-x-search:before {
+  content: "\e914";
+}
+.fa-x-360:before {
+  content: "\e917";
+}
+.fa-x-application:before {
+  content: "\e918";
+}
+.fa-x-bell-solid:before {
+  content: "\e919";
+}
+.fa-x-arrow-left:before {
+  content: "\e905";
+}
+.fa-x-arrow-right:before {
+  content: "\e902";
+}
+.fa-x-arrow-up:before {
+  content: "\e906";
+}
+.fa-x-arrow-down:before {
+  content: "\e90e";
+}
+.fa-x-close:before {
+  content: "\e903";
+}
+.fa-x-bars:before {
+  content: "\e904";
+}
+.fa-x-user-plus:before {
+  content: "\e900";
+}
+.fa-x-accessibility:before {
+  content: "\e928";
+}
+.fa-x-font-plus:before {
+  content: "\e929";
+}
+.fa-x-font-normal:before {
+  content: "\e92a";
+}
+.fa-x-font-minus:before {
+  content: "\e92b";
+}
+.fa-x-seek:before {
+  content: "\e92c";
+}
+.fa-x-user:before {
+  content: "\e92d";
+}
+.fa-x-check-circle:before {
+  content: "\e901";
+}
+.fa-x-logistics:before {
+  content: "\e92e";
+}
+.fa-x-green-energy:before {
+  content: "\e92f";
+}
+.fa-x-thermal:before {
+  content: "\e930";
+}
+.fa-x-airport:before {
+  content: "\e931";
+}
+.fa-x-cement:before {
+  content: "\e932";
+}
+.fa-x-ports:before {
+  content: "\e933";
+}
+.fa-x-copper:before {
+  content: "\e934";
+}
+.fa-x-data-center:before {
+  content: "\e935";
+}
+.fa-x-manufacturing:before {
+  content: "\e936";
+}
+.fa-x-mail:before {
+  content: "\e937";
+}
+.fa-x-location-pin:before {
+  content: "\e938";
+}
+.fa-x-maximize:before {
+  content: "\e953";
+}
+.fa-x-minimize:before {
+  content: "\e954";
+}
+.fa-x-clear:before {
+  content: "\e977";
+}
+.fa-x-legends:before {
+  content: "\e978";
+}
+.fa-x-tools:before {
+  content: "\e979";
+}
+.fa-x-gear-time:before {
+  content: "\e97b";
+}
+.fa-x-square-corner:before {
+  content: "\e97c";
+}
+.fa-x-drop:before {
+  content: "\e97d";
+}
+.fa-x-list-clock:before {
+  content: "\e97e";
+}
+.fa-x-spatial-analysis:before {
+  content: "\e99e";
+}

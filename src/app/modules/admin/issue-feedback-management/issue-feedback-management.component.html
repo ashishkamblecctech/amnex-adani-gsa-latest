@@ -1,0 +1,92 @@
+<div class="d-flex flex-column h-100">
+    <div class="d-flex mb-3">
+        <input (input)="onSearch($event)" type="text" class="form-control ms-auto w-auto" placeholder="Search in all Columns...">
+        <button (click)="exportToPDF()" class="btn btn-lighter ms-3"><i class="fa fa-file-pdf-o me-2"></i>Export to PDF</button>
+        <button (click)="exportToExcel()" class="btn btn-lighter ms-3"><i class="fa fa-file-excel-o me-2"></i>Export to Excel</button>
+    </div>
+    <div class="flex-grow-1">
+        <kendo-grid 
+        [data]="gridData" 
+        [style.height.%]="100" 
+        [pageSize]="pageSize"
+        [skip]="skip"
+        [pageable]="true"
+        (pageChange)="pageChange($event)"
+        [columnMenu]="{ filter: false, sort: false }"  #grid>
+            <kendo-grid-column [includeInChooser]="false" field="id" title="ID" [hidden]="true"></kendo-grid-column>
+            <kendo-grid-column field="sr_no" title="Sr No"></kendo-grid-column>
+            <kendo-grid-column field="title" title="Title"></kendo-grid-column>
+            <kendo-grid-column field="module_layer_component" title="Module Layer Component"></kendo-grid-column>
+            <kendo-grid-column field="message" title="Message"></kendo-grid-column>            
+            <kendo-grid-command-column title="Attachment">
+              <ng-template kendoGridCellTemplate let-dataItem>
+                <a class="custom-link"  data-bs-toggle="tooltip" data-bs-toggle="tooltip"
+                data-bs-placement="bottom" data-bs-html="true"
+                data-bs-custom-class="instruction rounded-3 shadow fw-bold" (click)="getImageOfIssue(dataItem)">{{dataItem.file_name}}</a>
+              </ng-template>
+            </kendo-grid-command-column>
+            <kendo-grid-column field="raised_by" title="Raised By"></kendo-grid-column>
+            <!-- <kendo-grid-column field="assigned_to" title="Assigned To"></kendo-grid-column> -->            
+            <!-- <kendo-grid-column field="UserStatus" title="User Status"></kendo-grid-column> -->
+            <kendo-grid-column field="comment_or_justification" title="Comment"></kendo-grid-column>
+            
+            <kendo-grid-column field="approval_status" title="Approval Status">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                  <ng-container *ngIf="dataItem.approval_status == 'Open'">
+                  <span [style.color]="'green'">
+                    {{ dataItem.approval_status }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="dataItem.approval_status == 'Closed'">
+                  <span [style.color]="'red'">
+                    {{ dataItem.approval_status }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="dataItem.approval_status == 'In-Progress'">
+                  <span [style.color]="'#D5B60A'">
+                    {{ dataItem.approval_status }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="dataItem.approval_status == 'Hold'">
+                  <span [style.color]="'orange'">
+                    {{ dataItem.approval_status }}
+                  </span>
+                </ng-container>
+                </ng-template>
+              </kendo-grid-column>  
+
+              
+            <kendo-grid-command-column *ngIf="user_type == 5" title="Action">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                  <ng-container *ngIf="dataItem.approval_status != 'Closed'">
+                    <select (change)="change_issue_feedback_status(dataItem , $event)"   id="action_type" class="form-select relative-error">
+                        <option value="">Select</option>
+                        <option *ngFor="let action of actionType" [value]="action.action_id">{{ action.action_name }}</option>
+                    </select>
+                  </ng-container>
+                  <ng-container *ngIf="dataItem.approval_status == 'Closed'">
+                    <h6>Closed</h6>
+                  </ng-container>
+                </ng-template>       
+            </kendo-grid-command-column>
+
+            <kendo-grid-excel fileName="Issue_Feedback.xlsx"></kendo-grid-excel>
+            <kendo-grid-pdf fileName="Issue_Feedback.pdf" [allPages]="true" paperSize="A2" [repeatHeaders]="true"
+            [landscape]="true">
+            <kendo-grid-pdf-margin top="2cm" left="1cm" right="1cm" bottom="2cm"></kendo-grid-pdf-margin>
+            <ng-template kendoGridPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                <div class="page-template">
+                    <div class="header">
+                        <div style="float: right">Page {{ pageNum }} of {{ totalPages }}</div>
+                    </div>
+                    <div class="footer">
+                        Page {{ pageNum }} of {{ totalPages }}
+                    </div>
+                </div>
+            </ng-template>
+        </kendo-grid-pdf>
+
+        </kendo-grid>
+    </div>
+
+</div>

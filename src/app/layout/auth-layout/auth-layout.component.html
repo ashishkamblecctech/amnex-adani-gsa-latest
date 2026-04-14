@@ -1,0 +1,47 @@
+<div class="h-100 w-100 position-absolute">
+    <div class="d-flex flex-column h-100 w-100">
+        <header>
+            <div class="container-fluid pb-2 border-bottom border-light d-flex" remSize [minHPX]="70">
+                <div class="row gy-0 min-h-100 flex-grow-1 align-items-stretch">
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-5 col-6 bg-white">
+                        <div class="logo-container py-1 h-100 d-flex">
+                            <div class="row min-h-100 flex-grow-1 align-items-stretch">
+                                <div class="col-5 d-flex">
+                                    <a routerLink="/home" class="d-flex h-100 w-100"><img src="assets/images/svg/adani.svg" alt="Adani" class="img-fluid w-100 m-auto" remSize [maxWPX]="90" /></a>
+                                </div>
+                                <div class="col-7 d-flex">
+                                    <img src="assets/images/svg/gati-shakti-adani.svg" alt="Gati Shakti Adani" class="img-fluid w-100 m-auto" remSize [maxWPX]="200" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-10 col-lg-9 col-md-8 col-sm-7 col-6 px-0">
+                        <div class="header-container h-100"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="flex-grow-1 position-relative">
+            <div class="position-relative h-100 w-100">
+                <router-outlet />
+            </div>
+        </div>
+        <footer>
+            <div class="d-flex px-3 py-2 align-items-center justify-content-between text-white bg-dark flex-wrap">
+                <a href="mailto:gatishaktiadani@adani.com" class="text-white text-decoration-none text-nowrap mx-auto"><i class="fa fa-envelope me-2"></i> gatishaktiadani&#64;adani.com</a>
+                <p class="m-0 text-nowrap mx-auto">Copyright © 2024 Gati Shakti Adani. All rights reserved.</p>
+                <ul class="nav justify-content-center mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" routerLink="/home/privacy-policy">Privacy Policy</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link text-white">|</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#" (click)="false">Help</a>
+                    </li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+</div>

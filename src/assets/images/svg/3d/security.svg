@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <g id="Security" transform="translate(0 -0.156)">
+    <rect id="Rectangle_19743" data-name="Rectangle 19743" width="26" height="26" transform="translate(0 0.156)" fill="none"/>
+    <g id="Group_66527" data-name="Group 66527" transform="translate(2.575 0.156)">
+      <path id="Path_141483" data-name="Path 141483" d="M14.138,8.416A1.356,1.356,0,0,0,12.784,9.77v1.746h2.708V9.77A1.356,1.356,0,0,0,14.138,8.416Z" transform="translate(-4.016 -1.718)" fill="#fff"/>
+      <path id="Path_141484" data-name="Path 141484" d="M24.943,4.717s-.056.442-3.489.246a12.912,12.912,0,0,1-6.422-2.615A12.913,12.913,0,0,1,8.608,4.964c-3.434.2-3.487-.246-3.487-.246s-1.055,10.409,1.548,15S15.032,28.1,15.032,28.1s5.759-3.8,8.363-8.387S24.943,4.717,24.943,4.717Zm-5.835,13.6a.479.479,0,0,1-.481.477H11.438a.479.479,0,0,1-.481-.477V12.646a.479.479,0,0,1,.481-.477h.972V10.4a2.623,2.623,0,0,1,5.247,0v1.768h.972a.479.479,0,0,1,.481.477Z" transform="translate(-4.91 -2.349)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

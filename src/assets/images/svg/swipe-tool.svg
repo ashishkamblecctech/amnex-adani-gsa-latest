@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14.001" height="14.801" viewBox="0 0 14.001 14.801">
+  <g id="swipe-tool" transform="translate(21232.814 15701.434)">
+    <g id="Group_68686" data-name="Group 68686" transform="translate(-21224.926 -15700.044)">
+      <rect id="Rectangle_20159" data-name="Rectangle 20159" width="6" height="11.754" transform="translate(0.112 0)" fill="#181a20"/>
+      <g id="Group_68687" data-name="Group 68687" transform="translate(0 4.861)">
+        <path id="Path_148307" data-name="Path 148307" d="M1.427.908,1.418,0,3.327,1.106l-1.909,1.1L1.427,1.3H0V.908Z" fill="#fff" fill-rule="evenodd"/>
+      </g>
+    </g>
+    <path id="Path_148306" data-name="Path 148306" d="M-21226.414-15683.308h-5.4v-12.023h5.4a.4.4,0,0,1,.4.4.4.4,0,0,1-.4.4h-4.6v10.422h4.6a.4.4,0,0,1,.4.4A.4.4,0,0,1-21226.414-15683.308Z" transform="translate(-1 -4.912)" fill="#181a20"/>
+    <path id="Path_148308" data-name="Path 148308" d="M1.9.908,1.909,0,0,1.106l1.909,1.1L1.9,1.3H3.326V.908Z" transform="translate(-21229.658 -15695.21)" fill="#181a20" fill-rule="evenodd"/>
+    <path id="Path_148309" data-name="Path 148309" d="M-21205.9-15681.6a.4.4,0,0,1-.4-.4v-14a.4.4,0,0,1,.4-.4.4.4,0,0,1,.4.4v14A.4.4,0,0,1-21205.9-15681.6Z" transform="translate(-20.029 -5.033)" fill="#181a20"/>
+  </g>
+</svg>

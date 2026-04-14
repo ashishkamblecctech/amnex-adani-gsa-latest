@@ -1,0 +1,836 @@
+<!-- Main Container with New Design -->
+<div
+  class="h-100 w-100 d-flex flex-column overflow-auto p-4"
+  style="background-color: #f7f7f7"
+>
+  <!-- Header Section -->
+  <!-- <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0 text-dark fw-bold">Land Management</h2>
+  </div> -->
+
+  <!-- KPI Cards Section -->
+  <div class="row g-4 mb-4">
+    <!-- Total Land Area KPI -->
+    <div class="col-md-4">
+      <div
+        class="card border-0 h-100 hover-lift glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body" style="padding: 20px">
+          <div class="d-flex align-items-start justify-content-between">
+            <div class="flex-grow-1">
+              <h3 class="mb-2" style="font-weight: bold">Total Land Area</h3>
+              <div class="d-flex align-items-baseline mt-2" style="gap: 4px">
+                <span class="text-dark" style="font-size: 1.875rem">{{
+                  total_land_area
+                }}</span>
+                <span
+                  class="text-muted"
+                  style="font-size: 1.3rem; margin-left: 4px"
+                  >Ha</span
+                >
+              </div>
+            </div>
+            <div
+              class="d-flex align-items-center justify-content-center gradient-icon-box"
+            >
+              <i class="fa fa-map" style="font-size: 1.5rem; color: white"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Procured Plots KPI -->
+    <div class="col-md-4">
+      <div
+        class="card border-0 h-100 hover-lift glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body" style="padding: 20px">
+          <div class="d-flex align-items-start justify-content-between">
+            <div class="flex-grow-1">
+              <h3 class="mb-2" style="font-weight: bold">Procured Plots</h3>
+              <div class="d-flex align-items-baseline mt-2" style="gap: 4px">
+                <span class="text-dark" style="font-size: 1.875rem">{{
+                  procured_plots
+                }}</span>
+                <span
+                  class="text-muted"
+                  style="font-size: 1.3rem; margin-left: 4px"
+                  >    {{ procured_plots === 1 ? 'Unit' : 'Units' }}</span
+                >
+              </div>
+            </div>
+            <div
+              class="d-flex align-items-center justify-content-center gradient-icon-box"
+            >
+              <i
+                class="fa fa-check-circle"
+                style="font-size: 1.5rem; color: white"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-Procured Plots KPI -->
+    <div class="col-md-4">
+      <div
+        class="card border-0 h-100 hover-lift glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body" style="padding: 20px">
+          <div class="d-flex align-items-start justify-content-between">
+            <div class="flex-grow-1">
+              <h3 class="mb-2" style="font-weight: bold">Non-Procured Plots</h3>
+              <div class="d-flex align-items-baseline mt-2" style="gap: 4px">
+                <span class="text-dark" style="font-size: 1.875rem">{{
+                  non_procured_plots
+                }}</span>
+                <span
+                  class="text-muted"
+                  style="font-size: 1.3rem; margin-left: 4px"
+                  >    {{ non_procured_plots === 1 ? 'Unit' : 'Units' }}</span
+                >
+              </div>
+            </div>
+            <div
+              class="d-flex align-items-center justify-content-center gradient-icon-box"
+            >
+              <i
+                class="fa fa-times-circle"
+                style="font-size: 1.5rem; color: white"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section with Glassmorphism -->
+  <div class="row g-4 mb-4">
+    <!-- Procurement Status Chart -->
+    <div class="col-md-4">
+      <div
+        class="card border-0 shadow-lg h-100 glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body" style="padding: 24px">
+          <h3 class="text-dark mb-4" style="font-weight: bold">
+            Procurement Status
+          </h3>
+          <div class="chart-box position-relative" style="height: 300px">
+            <div class="position-absolute w-100 h-100" #procurementChart>
+              <div
+                class="h-100 w-100 d-flex align-items-center justify-content-center"
+              >
+                <p class="m-0 text-muted">
+                  <i class="fa fa-chart-pie me-2"></i>No data available
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Holding Status Chart -->
+    <div class="col-md-4">
+      <div
+        class="card border-0 shadow-lg h-100 glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body" style="padding: 24px">
+          <h3 class="text-dark mb-4" style="font-weight: bold">
+            Holding Status
+          </h3>
+          <div class="chart-box position-relative" style="height: 300px">
+            <div class="position-absolute w-100 h-100" #holdingChart>
+              <div
+                class="h-100 w-100 d-flex align-items-center justify-content-center"
+              >
+                <p class="m-0 text-muted">
+                  <i class="fa fa-chart-pie me-2"></i>No data available
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Procurement Purpose Chart -->
+    <div class="col-md-4">
+      <div
+        class="card border-0 shadow-lg h-100 glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body" style="padding: 24px">
+          <h3 class="text-dark mb-4" style="font-weight: bold">
+            Procurement Purpose
+          </h3>
+          <div class="chart-box position-relative" style="height: 300px">
+            <div class="position-absolute w-100 h-100" #procurementPurposeChart>
+              <div
+                class="h-100 w-100 d-flex align-items-center justify-content-center"
+              >
+                <p class="m-0 text-muted">
+                  <i class="fa fa-chart-pie me-2"></i>No data available
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Land Ownership Table -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div
+        class="card border-0 shadow-lg overflow-hidden glassmorphism-card"
+        style="border-radius: 1rem"
+      >
+        <div class="card-body p-0">
+          <div class="p-4 border-bottom">
+            <h3 class="mb-0 text-dark" style="font-weight: bold">
+              Land Ownership
+            </h3>
+          </div>
+         <div class="table-responsive land-table" >
+  <table class="table table-hover mb-0">
+    <thead>
+      <tr>
+        <th class="py-3 px-4 text-secondary">Possession</th>
+        <th class="py-3 px-4 text-secondary">Area (Ha)</th>
+        <th class="py-3 px-4 text-secondary">Percentage (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of tableData" class="align-middle">
+        <td class="px-4 py-4 text-dark">
+          {{ item.name }}
+        </td>
+        <td class="px-4 py-4 text-dark">
+          {{ item.value }}
+        </td>
+        <td class="px-4 py-4 text-dark">
+          {{ item.percentage }}%
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Old Design (Kept for backward compatibility) -->
+<div class="h-100 w-100 d-flex flex-column" *ngIf="false">
+  <!-- Show full Land Management content when project_id != 224 -->
+  <div
+    class="h-100 w-100 d-flex flex-column"
+    *ngIf="project_id != 224; else project224Block"
+  >
+    <div class="h-100 w-100 d-flex flex-column">
+      <div class="container-fluid">
+        <form
+          [formGroup]="filterLandManagementForm"
+          class="bg-white border-bottom rounded p-3 shadow mb-3"
+        >
+          <div class="row g-3">
+            <div class="col-lg-2 col-md-3">
+              <div class="form-group">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="procurementStatus"
+                  id="procurementStatus"
+                >
+                  <option value="" selected>Select Procurement Status</option>
+                  <option
+                    *ngFor="let procurementStatus of procurementStatusList"
+                    [value]="procurementStatus.value"
+                  >
+                    {{ procurementStatus.value }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-3">
+              <div class="form-group">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="holdingStatus"
+                  id="holdingStatus"
+                >
+                  <option value="" selected>Select Holding Status</option>
+                  <option
+                    *ngFor="let holding of holdingList"
+                    [value]="holding.value"
+                  >
+                    {{ holding.value }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-3">
+              <div class="form-group">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="ownership"
+                  id="ownership"
+                >
+                  <option value="" selected>Select Ownership</option>
+                  <option
+                    *ngFor="let ownership of ownershipList"
+                    [value]="ownership.value"
+                  >
+                    {{ ownership.value }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-3">
+              <div class="form-group">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="landType"
+                  id="landType"
+                >
+                  <option value="" selected>Select Land Type</option>
+                  <option
+                    *ngFor="let landType of landTypeList"
+                    [value]="landType.value"
+                  >
+                    {{ landType.value }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-auto">
+              <button
+                type="button"
+                class="btn btn-sm btn-real-blue text-white"
+                (click)="searchLandMgmtDetails()"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="container-fluid">
+        <div class="row gx-3">
+          <div class="col-md-4">
+            <div
+              class="bg-white border-bottom rounded p-3 shadow mb-3"
+              remSize
+              [minHPX]="70"
+            >
+              <p
+                class="m-0 d-flex align-items-center w-100"
+                *ngIf="has_total_land_area"
+              >
+                <i
+                  class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                  remSize
+                  [wPX]="40"
+                  [hPX]="40"
+                  [fs]="20"
+                ></i
+                ><span class="title me-auto h5 m-0 fw-600"
+                  >{{ total_land_area }} hA</span
+                ><i class="ms-3 text-secondary">Total Land Area</i>
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              class="bg-white border-bottom rounded p-3 shadow mb-3"
+              remSize
+              [minHPX]="70"
+            >
+              <p
+                class="m-0 d-flex align-items-center w-100"
+                *ngIf="has_procured_plots"
+              >
+                <i
+                  class="icon fa fa-x-gear-time me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                  remSize
+                  [wPX]="40"
+                  [hPX]="40"
+                  [fs]="20"
+                ></i
+                ><span class="title me-auto h5 m-0 fw-600">{{
+                  procured_plots
+                }}</span
+                ><i class="ms-3 text-secondary">Procured Plots ({{ procured_plots === 1 ? 'Unit' : 'Units' }})</i>
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              class="bg-white border-bottom rounded p-3 shadow mb-3"
+              remSize
+              [minHPX]="70"
+            >
+              <p
+                class="m-0 d-flex align-items-center w-100"
+                *ngIf="has_non_procured_plots"
+              >
+                <i
+                  class="icon fa fa-x-drop me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10"
+                  remSize
+                  [wPX]="40"
+                  [hPX]="40"
+                  [fs]="20"
+                ></i
+                ><span class="title me-auto h5 m-0 fw-600">{{
+                  non_procured_plots
+                }}</span
+                ><i class="ms-3 text-secondary">Non-Procured Plots ({{ non_procured_plots === 1 ? 'Unit' : 'Units' }})</i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container-fluid flex-grow-1 d-flex flex-column mb-3">
+        <div class="row gx-3 flex-grow-1">
+          <div class="col-md-6 mb-3">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Procurement Status (Area in hA)</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="200">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #procurementChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #procurementLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Holding Status (Area in hA)</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="200">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #holdingChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #holdingLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 flex-grow-1">
+          <div class="col-md-6">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Ownership Status (Area in hA)</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="200">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #ownershipChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #ownershipLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Land Type (Area in hA)</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="200">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #landTypeChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #landTypeLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--Show full Land Management content when project_id == 224) -->
+  <ng-template #project224Block>
+    <div class="h-100 w-100 d-block justify-content-center bg-light">
+      <!-- <div class="container-fluid">
+            <form [formGroup]="filterLandManagementForm" class="bg-white border-bottom rounded p-3 shadow mb-3">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="procurementStatus"
+                                id="procurementStatus">
+                                <option value="" selected>Select Procurement Status</option>
+                                <option *ngFor="let procurementStatus of procurementStatusList"
+                                    [value]="procurementStatus.value">
+                                    {{ procurementStatus.value }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="holdingStatus"
+                                id="holdingStatus">
+                                <option value="" selected>Select Holding Status</option>
+                                <option *ngFor="let holding of holdingList" [value]="holding.value">
+                                    {{ holding.value }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="ownership" id="ownership">
+                                <option value="" selected>Select Ownership</option>
+                                <option *ngFor="let ownership of ownershipList" [value]="ownership.value">
+                                    {{ ownership.value }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3">
+                        <div class="form-group">
+                            <select class="form-select form-select-sm" formControlName="landType" id="landType">
+                                <option value="" selected>Select Land Type</option>
+                                <option *ngFor="let landType of landTypeList" [value]="landType.value">
+                                    {{ landType.value }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" class="btn btn-sm btn-real-blue text-white"
+                            (click)="searchLandMgmtDetails()">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div> -->
+      <!--Khavda Plant cards (kept exactly same as all) -->
+      <div class="container-fluid">
+        <div class="row gx-3 pt-5">
+          <div class="col-md-4">
+            <div
+              class="bg-white border-bottom rounded p-3 shadow mb-3"
+              remSize
+              [minHPX]="70"
+            >
+              <p
+                class="m-0 d-flex align-items-center w-100"
+                *ngIf="has_total_land_area"
+              >
+                <i
+                  class="icon fa fa-x-square-corner me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                  remSize
+                  [wPX]="40"
+                  [hPX]="40"
+                  [fs]="20"
+                ></i>
+                <span class="title me-auto h5 m-0 fw-600"
+                  >{{ total_land_area }} hA</span
+                >
+                <i class="ms-3 text-secondary">Total Land Area</i>
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              class="bg-white border-bottom rounded p-3 shadow mb-3"
+              remSize
+              [minHPX]="70"
+            >
+              <p
+                class="m-0 d-flex align-items-center w-100"
+                *ngIf="has_procured_plots"
+              >
+                <i
+                  class="icon fa fa-x-gear-time me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                  remSize
+                  [wPX]="40"
+                  [hPX]="40"
+                  [fs]="20"
+                ></i>
+                <span class="title me-auto h5 m-0 fw-600">{{
+                  procured_plots
+                }}</span>
+                <i class="ms-3 text-secondary">Procured Plots ({{ procured_plots === 1 ? 'Unit' : 'Units' }})</i>
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              class="bg-white border-bottom rounded p-3 shadow mb-3"
+              remSize
+              [minHPX]="70"
+            >
+              <p
+                class="m-0 d-flex align-items-center w-100"
+                *ngIf="has_non_procured_plots"
+              >
+                <i
+                  class="icon fa fa-x-drop me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10"
+                  remSize
+                  [wPX]="40"
+                  [hPX]="40"
+                  [fs]="20"
+                ></i>
+                <span class="title me-auto h5 m-0 fw-600">{{
+                  non_procured_plots
+                }}</span>
+                <i class="ms-3 text-secondary">Non-Procured Plots ({{ non_procured_plots === 1 ? 'Unit' : 'Units' }}
+)</i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--Khavda Plant Charts-->
+      <div class="container-fluid flex-grow-1 d-flex flex-column mb-3">
+        <div class="row gx-3 flex-grow-1">
+          <div class="col-md-6 mb-3">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Procurement Status (Area in hA)</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="200">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #procurementChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #procurementLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Holding Status (Area in hA)</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="200">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #holdingChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #holdingLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 flex-grow-1">
+          <div class="col-md-6">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Land In Use</h6>
+              </div>
+              <div class="row gx-3 flex-grow-1" remSize [hPX]="350">
+                <div class="col-md-8 h-100">
+                  <div class="chart-box flex-grow-1 position-relative h-100">
+                    <div
+                      class="position-absolute max-h-100-p max-w-100-p h-100 w-100"
+                      #landInUseChart
+                    >
+                      <div
+                        class="h-100 w-100 d-flex align-items-center justify-content-center"
+                      >
+                        <p class="m-0">No data available for the chart.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 h-100 d-flex">
+                  <div
+                    class="legends p-3 w-100 overflow-auto my-auto"
+                    remSize
+                    [mHP]="100"
+                    #landInUseLegends
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div
+              class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3"
+            >
+              <div class="title mb-3">
+                <h6 class="fw-bold m-0">Land Ownership</h6>
+              </div>
+              <kendo-grid
+                *ngIf="has_table_data"
+                [data]="tableData"
+                [sortable]="true"
+                [resizable]="true"
+                [height]="300"
+                class="mt-3 rounded shadow-sm"
+              >
+                <!-- Possession Column -->
+                <kendo-grid-column
+                  field="name"
+                  title="Possession"
+                  [width]="180"
+                >
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.name }}
+                  </ng-template>
+                </kendo-grid-column>
+
+                <!-- Area (Ha) Column -->
+                <kendo-grid-column
+                  field="value"
+                  title="Area (Ha)"
+                  [width]="130"
+                >
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.value | number: "1.2-2" }}
+                  </ng-template>
+                </kendo-grid-column>
+
+                <!--Percentage Column -->
+                <kendo-grid-column
+                  field="percentage"
+                  title="Percentage (%)"
+                  [width]="150"
+                >
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.percentage | number: "1.2-2" }}%
+                  </ng-template>
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</div>

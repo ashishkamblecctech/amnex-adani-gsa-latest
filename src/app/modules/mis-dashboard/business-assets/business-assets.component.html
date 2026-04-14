@@ -1,0 +1,478 @@
+<!-- ✅ Main Block (Shown when project_id != 224) -->
+<div class="h-100 w-100 d-flex flex-column" *ngIf="project_id != 224; else project224Block">
+
+  <div class="container-fluid flex-grow-1 d-flex flex-column mb-3">
+
+    <!-- Port Backup Area -->
+    <div class="row gx-3 flex-grow-1" *ngIf="project_id == 7">
+      <div class="col-md-12">
+        <div class="h-100 w-100 d-flex flex-column rounded-3 bg-white shadow chart-container p-3">
+          <div class="title mb-3">
+            <h6 class="fw-bold m-0">Port Backup Area (in hA)</h6>
+          </div>
+          <div class="chart-box flex-grow-1 position-relative h-100" remSize [minHPX]="180">
+            <div class="position-absolute max-h-100-p max-w-100-p h-100 w-100" #portBackupAreaChart>
+              <div class="h-100 w-100 d-flex align-items-center justify-content-center">
+                <p class="m-0">No data available for the chart.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- For Panvel & Muldwarka Port (Cement) -->
+    <div *ngIf="project_id == 85 || project_id == 84">
+
+      <!-- Berth Jetty -->
+      <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="110">
+        <h6 class="mb-3 fw-bold">Berth / Jetty</h6>
+        <div class="row gx-3">
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_berth_jetty_no_length_area">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{no_of_berth_jetty}}</span>
+                <i class="mt-2 text-secondary">Berth Jetty No</i>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_berth_jetty_no_length_area">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{length_of_berth_jetty}}</span>
+                <i class="mt-2 text-secondary">Berth Jetty Length (m)</i>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_berth_jetty_no_length_area">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{berth_jetty_area}}</span>
+                <i class="mt-2 text-secondary">Berth Jetty Area (Ha)</i>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Material Handling System -->
+      <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="110">
+        <h6 class="mb-3 fw-bold">Material Handling System</h6>
+        <div class="row gx-3">
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_siloNo_capacity">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{ silo_no_capacity }}</span>
+                <i class="mt-2 text-secondary">Silo No & Capacity</i>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_conveyor_length_capacity">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-transform me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{ conveyor_length_capacity }}</span>
+                <i class="mt-2 text-secondary">Conveyor Length(Km) & Utilized Capacity (TPH)</i>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_packing_unit_area">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{ packing_unit_area }}</span>
+                <i class="mt-2 text-secondary">Packing Unit Area (Sqm).</i>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" *ngIf="has_packing_unit_no_capacity">
+            <div class="d-flex align-items-center w-100 pe-3 m-0">
+              <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+                remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+              <p class="d-flex flex-column m-0">
+                <span class="title h5 m-0 fw-600">{{ packing_unit_no_capacity }}</span>
+                <i class="mt-2 text-secondary">Packing Unit Capacity/No.</i>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Break Water Details -->
+    <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="110">
+      <h6 class="mb-3 fw-bold">{{fifth_category_title}}</h6>
+      <div class="row gx-3">
+
+        <div class="col-md-6 col-lg-3" *ngIf="has_break_water_length">
+          <div class="d-flex align-items-center w-100 pe-3 m-0">
+            <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+               remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+            <p class="d-flex flex-column m-0">
+              <span class="title h5 m-0 fw-600">{{ break_water_detail_area }}</span>
+              <i class="mt-2 text-secondary">{{fifth_category_label1}}</i>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" *ngIf="has_break_water_length">
+          <div class="d-flex align-items-center w-100 pe-3 m-0">
+            <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-red-purple bg-red-purple bg-opacity-10"
+               remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+            <p class="d-flex flex-column m-0">
+              <span class="title h5 m-0 fw-600">{{ break_water_detail_length }}</span>
+              <i class="mt-2 text-secondary">{{fifth_category_label2}}</i>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" *ngIf="has_break_water_area">
+          <div class="d-flex align-items-center w-100 pe-3 m-0">
+            <i class="icon fa fa-x-transform me-3 d-flex align-items-center justify-content-center rounded-circle text-harvest-gold bg-harvest-gold bg-opacity-10"
+               remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+            <p class="d-flex flex-column m-0">
+              <span class="title h5 m-0 fw-600">{{ break_water_area }}</span>
+              <i class="mt-2 text-secondary">Break Water Area</i>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" *ngIf="has_design_low_water_level">
+          <div class="d-flex align-items-center w-100 pe-3 m-0">
+            <i class="icon fa fa-x-water-level me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+               remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+            <p class="d-flex flex-column m-0">
+              <span class="title h5 m-0 fw-600">{{ design_low_water_level }}</span>
+              <i class="mt-2 text-secondary">Design Low Water Level</i>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" *ngIf="has_design_high_water_level">
+          <div class="d-flex align-items-center w-100 pe-3 m-0">
+            <i class="icon fa fa-x-water-level me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+               remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+            <p class="d-flex flex-column m-0">
+              <span class="title h5 m-0 fw-600">{{ design_high_water_level }}</span>
+              <i class="mt-2 text-secondary">Design High Water Level</i>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Port Water Limit & Crane Details -->
+    <div class="row g-3">
+
+      <!-- Port Water Limit Details -->
+      <div class="col-md-6">
+        <div class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="110">
+          <h6 class="mb-3 fw-bold">Port Water Limit Details</h6>
+          <div class="row gx-3">
+
+            <div class="col-md-4" *ngIf="has_port_water_limit_area">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-transform me-3 d-flex align-items-center justify-content-center rounded-circle text-real-blue bg-real-blue bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ port_water_limit_area }}</span>
+                  <i class="mt-2 text-secondary">Port Water Limit Area (Ha)</i>
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4" *ngIf="has_dredging_area">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ dredging_area }}</span>
+                  <i class="mt-2 text-secondary">Dredging Area (Ha)</i>
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4" *ngIf="has_dredging_depth">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ dredging_depth }}</span>
+                  <i class="mt-2 text-secondary">Dredging Depth (m)</i>
+                </p>
+              </div>
+            </div>
+
+            <!-- <div class="col-md-4" *ngIf="has_approach_channel">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-lapis bg-lapis bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ approach_channel_length }}</span>
+                  <i class="mt-2 text-secondary">Approach Channel (km)</i>
+                </p>
+              </div>
+            </div> -->
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Crane Details / Amenities & Facilities -->
+      <div class="col-md-6">
+        <div *ngIf="project_id == 7" class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="110">
+          <h6 class="mb-3 fw-bold">{{six_category_title}}</h6>
+          <div class="row gx-3">
+
+            <div class="col-md-6" *ngIf="has_rmcq_no">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-hashtag me-3 d-flex align-items-center justify-content-center rounded-circle text-danger bg-danger bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ rmcq_no }}</span>
+                  <i class="mt-2 text-secondary">{{six_category_label1}}</i>
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6" *ngIf="has_crmg_no">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-hashtag me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ crmg_no }}</span>
+                  <i class="mt-2 text-secondary">CRMG No</i>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div *ngIf="project_id == 199 || project_id == 84 || project_id == 85" class="bg-white border-bottom rounded p-3 shadow mb-3" remSize [minHPX]="110">
+          <h6 class="mb-3 fw-bold">{{six_category_title}}</h6>
+          <div class="row gx-3">
+
+            <div class="col-md-6">
+              <div class="d-flex align-items-center w-100 pe-3 m-0" *ngIf="has_approach_channel">
+                <i class="icon fa fa-x-wave-length me-3 d-flex align-items-center justify-content-center rounded-circle text-danger bg-danger bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ approach_channel_km }}</span>
+                  <i class="mt-2 text-secondary">Approach Channel (km)</i>
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="d-flex align-items-center w-100 pe-3 m-0">
+                <i class="icon fa fa-x-hashtag me-3 d-flex align-items-center justify-content-center rounded-circle text-success bg-success bg-opacity-10"
+                   remSize [wPX]="40" [hPX]="40" [fs]="20"></i>
+                <p class="d-flex flex-column m-0">
+                  <span class="title h5 m-0 fw-600">{{ amenities_facilities_total }}</span>
+                  <i class="mt-2 text-secondary">Amenities & Facilities</i>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ❗ Else Block (Shown when project_id == 224) -->
+<ng-template #project224Block>
+  <div class="container mt-5">
+    <div class="row gx-4 gy-4">
+
+      <!-- Total Installed Capacity -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-primary">Total Installed Capacity</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-primary bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">factory</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Overall Capacity</div>
+                <small class="text-secondary">Across all technologies</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-primary mb-0">{{ total_install_capacity }} MW</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solar Installed Capacity -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-warning">Solar Installed Capacity</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-warning bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">solar_power</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Solar Generation</div>
+                <small class="text-secondary">Installed solar capacity</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-warning mb-0">{{ solar_install_capacity }} MW</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wind Installed Capacity -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-success">Wind Installed Capacity</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-success bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">air</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Wind Generation</div>
+                <small class="text-secondary">Installed wind capacity</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-success mb-0">{{ wind_install_capacity }} MW</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modules -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-danger">Solar Modules</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-danger bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">grid_view</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Total Modules</div>
+                <small class="text-secondary">Installed count</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-danger mb-0">{{ no_of_modules }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tracker -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-primary">Solar Tracker</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-primary bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">flex_wrap</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Total Tracker</div>
+                <small class="text-secondary">Installed count</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-primary mb-0">{{ no_of_trackers }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inverters -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-info">Inverters</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-info bg-info bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">audio_video_receiver</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Total Inverters</div>
+                <small class="text-secondary">Operational units</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-info mb-0">{{ no_of_inverters }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wind Turbines -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-secondary">Wind Turbines</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-secondary bg-secondary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">wind_power</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Total WTG</div>
+                <small class="text-secondary">Installed turbines</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-secondary mb-0">{{ no_of_wtgs }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDTs -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3 text-dark">IDTs</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined text-dark bg-dark bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;">developer_board</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Total IDTs</div>
+                <small class="text-secondary">Installed</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold text-dark mb-0">{{ no_of_idts }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PSS -->
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white shadow rounded p-4 border text-center h-100">
+          <h5 class="fw-bold mb-3" style="color:#6f42c1;">PSS (Power Substations)</h5>
+          <div class="d-flex align-items-center justify-content-between border rounded p-3">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:45px;height:45px;font-size:28px;color:#6f42c1;background-color:rgba(111,66,193,0.1);">bolt</span>
+              <div class="text-start">
+                <div class="fw-semibold text-dark">Total PSS</div>
+                <small class="text-secondary">Installed substations</small>
+              </div>
+            </div>
+            <div class="h5 fw-bold mb-0" style="color:#6f42c1;">{{ no_of_pss }}</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ng-template>
+

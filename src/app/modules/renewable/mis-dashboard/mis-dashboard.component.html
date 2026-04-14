@@ -1,0 +1,83 @@
+<div class="container-fluid bg-lighter min-h-100-vh d-flex flex-column p-0">
+  <div class="pt-3 ps-3">
+    <button
+      class="btn btn-flat fw-bold mt-1 mb-2 px-0"
+      [routerLink]="project_id == '224' ? '/khavda-plan' : '/project-plan'"
+    >
+      <i class="fa fa-angle-left me-2"></i>Project Site
+    </button>
+  </div>
+  <div class="flex-grow-1 d-flex">
+    <aside
+      class="sidebar-container start-0 bg-white"
+      [ngClass]="{ collapsed: sidebarCollapsed }"
+      [style.width]="sidebarCollapsed ? '64px' : '256px'"
+      style="align-self: stretch; z-index: 40"
+    >
+      <nav class="d-flex flex-column h-100">
+        <button
+          class="toggle-btn d-flex align-items-center justify-content-end border-0 bg-white pt-2 pe-3"
+          (click)="toggleSidebar()"
+          type="button"
+        >
+          <!-- based on sidebarCollapsed variable displau panel-left-close and panel-right-close icons -->
+          <!-- set icons color to #374151 and boldness -->
+          <lucide-icon
+            name="panel-left-close"
+            *ngIf="sidebarCollapsed"
+            [strokeWidth]="1.5"
+            style="color: #374151"
+          ></lucide-icon>
+          <lucide-icon
+            name="panel-right-close"
+            *ngIf="!sidebarCollapsed"
+            [strokeWidth]="1.5"
+            style="color: #374151"
+          ></lucide-icon>
+        </button>
+        <div class="flex-grow-1 pt-2">
+          <ul class="list-unstyled m-0">
+            <li *ngFor="let item of menuItems" class="w-100">
+              <a
+                class="nav-link d-flex align-items-center px-4 py-3 border-0 text-decoration-none position-relative"
+                [routerLink]="isDisabled(item) ? null : item.route"
+                [ngClass]="{
+                  'disabled-link': isDisabled(item),
+                  'justify-content-center': sidebarCollapsed,
+                }"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{ exact: false }"
+                [style.cursor]="isDisabled(item) ? 'not-allowed' : 'pointer'"
+                [title]="sidebarCollapsed ? item.label : ''"
+              >
+                <lucide-icon
+                  [name]="item.icon"
+                  [strokeWidth]="1.5"
+                  [size]="20"
+                  [ngClass]="{ 'me-3': !sidebarCollapsed }"
+                ></lucide-icon>
+                <span *ngIf="!sidebarCollapsed" style="font-size: 14px">{{
+                  item.label
+                }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="position-relative flex-grow-1">
+      <div
+        class="position-absolute h-100 w-100 overflow-auto d-flex flex-column"
+      >
+        <!-- <h5 class="text-red-purple fw-bold px-3">{{ headerTitle }}</h5> -->
+        <div class="position-relative flex-grow-1">
+          <div class="position-absolute h-100 w-100">
+            <div class="h-100 w-100 overflow-auto">
+              <router-outlet />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

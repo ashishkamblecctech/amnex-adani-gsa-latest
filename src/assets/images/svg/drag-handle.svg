@@ -1,0 +1,8 @@
+<svg id="drag-handle" xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20">
+  <circle id="Ellipse_532" data-name="Ellipse 532" cx="2" cy="2" r="2" fill="#c7c7c7"/>
+  <circle id="Ellipse_534" data-name="Ellipse 534" cx="2" cy="2" r="2" transform="translate(0 8)" fill="#c7c7c7"/>
+  <circle id="Ellipse_536" data-name="Ellipse 536" cx="2" cy="2" r="2" transform="translate(0 16)" fill="#c7c7c7"/>
+  <circle id="Ellipse_533" data-name="Ellipse 533" cx="2" cy="2" r="2" transform="translate(8)" fill="#c7c7c7"/>
+  <circle id="Ellipse_535" data-name="Ellipse 535" cx="2" cy="2" r="2" transform="translate(8 8)" fill="#c7c7c7"/>
+  <circle id="Ellipse_537" data-name="Ellipse 537" cx="2" cy="2" r="2" transform="translate(8 16)" fill="#c7c7c7"/>
+</svg>

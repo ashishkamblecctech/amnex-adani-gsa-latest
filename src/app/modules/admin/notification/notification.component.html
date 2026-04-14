@@ -1,0 +1,60 @@
+<div class="list-unstyled notification-list" *ngFor="let notification of notifications">
+    <a [attr.notification_id]="notification.notification_id" class="d-flex position-relative align-items-center bg-opacity-10 text-decoration-none btn mb-2 border-bottom py-2 rounded-0 text-start" 
+    [ngClass]="{'btn-light':notification.is_read,'btn-flat':notification.is_read}" (click)="getNotificationDetails('update' , $event)" target="_blank">
+        <i class="fa fa-user d-flex align-items-center justify-content-center border bg-lighter rounded-circle" remSize [wPX]="50" [hPX]="50"></i>
+        <div class="flex-grow-1 mx-3">
+            <input type="hidden" value={{notification.notification_id}}  id="notification_id" >
+            <h6 class="text-red-purple fw-bold">{{notification.title}}</h6>
+            <p class="m-0">{{notification.description1}}</p>
+            <p class="text-secondary m-0"><small>{{notification.created_on}}</small></p> <!-- 21/03/2024 11:00 AM -->
+        </div>
+        <button (click)="delete_notification(notification.notification_id)" class="btn btn-flat text-danger fa fa-trash"></button>
+    </a>
+    <!--
+    <li class="d-flex position-relative align-items-center">
+        <i class="fa fa-user d-flex align-items-center justify-content-center border bg-lighter rounded-circle" remSize [wPX]="50" [hPX]="50"></i>
+        <div class="flex-grow-1 mx-3">
+            <h6 class="text-red-purple fw-bold">Label</h6>
+            <p class="m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
+            <p class="text-secondary m-0"><small>21/03/2024 11:00 AM</small></p>
+        </div>
+        <button class="btn btn-flat text-danger"><i class="fa fa-trash"></i></button>
+    </li>
+    <li class="d-flex position-relative align-items-center">
+        <i class="fa fa-user d-flex align-items-center justify-content-center border bg-lighter rounded-circle" remSize [wPX]="50" [hPX]="50"></i>
+        <div class="flex-grow-1 mx-3">
+            <h6 class="text-red-purple fw-bold">Label</h6>
+            <p class="m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
+            <p class="text-secondary m-0"><small>21/03/2024 11:00 AM</small></p>
+        </div>
+        <button class="btn btn-flat text-danger"><i class="fa fa-trash"></i></button>
+    </li>
+    <li class="d-flex position-relative align-items-center">
+        <i class="fa fa-user d-flex align-items-center justify-content-center border bg-lighter rounded-circle" remSize [wPX]="50" [hPX]="50"></i>
+        <div class="flex-grow-1 mx-3">
+            <h6 class="text-red-purple fw-bold">Label</h6>
+            <p class="m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
+            <p class="text-secondary m-0"><small>21/03/2024 11:00 AM</small></p>
+        </div>
+        <button class="btn btn-flat text-danger"><i class="fa fa-trash"></i></button>
+    </li>
+    <li class="d-flex position-relative align-items-center">
+        <i class="fa fa-user d-flex align-items-center justify-content-center border bg-lighter rounded-circle" remSize [wPX]="50" [hPX]="50"></i>
+        <div class="flex-grow-1 mx-3">
+            <h6 class="text-red-purple fw-bold">Label</h6>
+            <p class="m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
+            <p class="text-secondary m-0"><small>21/03/2024 11:00 AM</small></p>
+        </div>
+        <button class="btn btn-flat text-danger"><i class="fa fa-trash"></i></button>
+    </li>
+    <li class="d-flex position-relative align-items-center">
+        <i class="fa fa-user d-flex align-items-center justify-content-center border bg-lighter rounded-circle" remSize [wPX]="50" [hPX]="50"></i>
+        <div class="flex-grow-1 mx-3">
+            <h6 class="text-red-purple fw-bold">Label</h6>
+            <p class="m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
+            <p class="text-secondary m-0"><small>21/03/2024 11:00 AM</small></p>
+        </div>
+        <button class="btn btn-flat text-danger"><i class="fa fa-trash"></i></button>
+    </li>
+    -->
+</div>

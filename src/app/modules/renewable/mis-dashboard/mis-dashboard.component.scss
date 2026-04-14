@@ -1,0 +1,58 @@
+.sidebar-container {
+    transition: all 0.3s ease;
+
+    .nav-link {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: #374151;
+        transition: all 0.3s ease;
+        
+        &:hover:not(.active-link):not(.disabled-link) {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        &.active-link {
+            background: linear-gradient(to right, #0066B3, #8B3A8B);
+            color: white !important;
+            
+            lucide-icon {
+                color: white !important;
+            }
+        }
+
+        lucide-icon {
+            transition: color 0.3s ease;
+            flex-shrink: 0;
+        }
+    }
+
+    .toggle-btn {
+        cursor: pointer;
+        padding: 0.5rem 0.75rem;
+        transition: all 0.3s ease;
+    }
+
+    &.collapsed {
+        .nav-link {
+            padding-left: 1.25rem !important;
+            padding-right: 1.25rem !important;
+            justify-content: center;
+        }
+        
+        .toggle-btn {
+            justify-content: center;
+            padding-right: 0;
+        }
+    }
+}
+
+.disabled-link {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}

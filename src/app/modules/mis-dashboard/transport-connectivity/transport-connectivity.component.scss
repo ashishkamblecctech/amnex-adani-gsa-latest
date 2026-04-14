@@ -1,0 +1,23 @@
+.legends {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: column;
+
+    .legend-item {
+        width: 100%;
+        margin-bottom: 0.5rem;
+
+        .legend-value {
+            font-size: 1.429rem;
+            font-weight: bold;
+            display: block;
+        }
+    }
+}
+
+
+.hidden-block {
+  display: none !important;
+}

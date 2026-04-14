@@ -1,0 +1,115 @@
+<div class="d-flex flex-column h-100 w-100 min-h-100-vh">
+  <header>
+    <div class="container-fluid pb-2 border-bottom border-light d-flex" remSize [minHPX]="70">
+      <div class="row gy-0 min-h-100 flex-grow-1 align-items-stretch">
+        <div class="col-xl-2 col-lg-3 col-md-4 col-sm-5 col-6 bg-white">
+          <div class="logo-container py-1 h-100 d-flex">
+            <div class="row min-h-100 flex-grow-1 align-items-stretch">
+              <div class="col-5 d-flex">
+                <a routerLink="/home" class="d-flex h-100 w-100"><img src="assets/images/svg/adani.svg" alt="Adani" class="img-fluid w-100 m-auto" remSize [maxWPX]="90" /></a>
+              </div>
+              <div class="col-7 d-flex px-0">
+                <a routerLink="/home" class="d-flex h-100 w-100"><img src="assets/images/svg/gati-shakti-adani-home.svg" alt="Gati Shakti Adani" class="img-fluid w-100 m-auto" remSize [maxWPX]="200" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-10 col-lg-9 col-md-8 col-sm-7 col-6 px-0">
+          <div class="header-container h-100 d-flex w-100 pt-4">
+            <div class="container-fluid flex-grow-1 d-flex align-items-center">
+              <nav class="navbar navbar-expand-md navbar-dark bg-transparent mx-auto py-0">
+                <div class="collapse navbar-collapse" id="navbarNav">
+                  <ul class="navbar-nav">
+                    <li class="nav-item mx-lg-3">
+                      <a class="nav-link text-white text-uppercase link" [routerLink]="'/home'" routerLinkActive="active" (click)="navigateWithScroll('business-container')">BUSINESSES</a>
+                    </li>
+                    <li class="nav-item mx-lg-3">
+                      <a class="nav-link text-white text-uppercase" routerLink="/home/help" routerLinkActive="active">HELP</a>
+                    </li>
+                    <li class="nav-item mx-lg-3 dropdown">
+                      <a class="nav-link text-white text-uppercase link" [routerLink]="'/home'" routerLinkActive="active" (click)="navigateWithScroll('websites-container')">Other Websites</a>
+                      <!-- <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        OTHER PLATFORM
+                      </a>
+                      <ul class="dropdown-menu mt-2" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#">Adani Ports and SEZ Ltd</a></li>
+                        <li><a class="dropdown-item" href="#">Adani Enterprise Ltd</a></li>
+                        <li><a class="dropdown-item" href="#">Adani Green Energy Ltd</a></li>
+                        <li><a class="dropdown-item" href="#">Adani Gas Ltd</a></li>
+                        <li><a class="dropdown-item" href="#">Adani Energy Solution Ltd</a></li>
+                        <li><a class="dropdown-item" href="#">Adani Power Ltd</a></li>
+                      </ul> -->
+                    </li>
+                  </ul>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+              </nav>
+              <!-- <div class="input-group me-3 w-auto bg-white bg-opacity-25 rounded">
+                <input type="text" class="form-control bg-transparent border-0 text-white" placeholder="Search" aria-label="Search" aria-describedby="basic-addon1">
+                <button type="button" class="input-group-text bg-transparent border-0 text-white" id="basic-addon1"><i class="fa fa-search"></i></button>
+              </div> -->
+              <ng-container *ngIf="loggedIn; else loginTemplate">
+                <div class="dropdown">
+                  <button class="btn btn-flat text-white dropdown-toggle d-flex align-items-center" type="button" id="profile-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    {{ show_userName }} <img src={{profile_pic_url}} alt="Adani User" class="rounded-circle mx-2" remSize [hPX]="30">
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profile-dropdown">
+                    <li><a class="dropdown-item" routerLink="/workspace" routerLinkActive="active">Workspace</a></li>
+                    <li><a class="dropdown-item" routerLink="/admin" routerLinkActive="active">Admin Module</a></li>
+                    <li><a class="dropdown-item disabled" href="#" (click)="false">Request New Site</a></li>
+                    <li><a class="dropdown-item" routerLink="/workspace/home" (click)="false">Access Site</a></li>
+                    <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+                  </ul>
+                </div>
+              </ng-container>
+              <ng-template #loginTemplate>
+                <button type="button" class="btn btn-harvest-gold text-white rounded-bottom-4 rounded-start-2" routerLink="/auth/"><i class="fa fa-x-user me-2"></i>LOGIN/REGISTER</button>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page-header" *ngIf="breadcrumbs.length">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-10 offset-lg-1 d-flex flex-wrap align-items-center">
+          <h2 class="m-0">{{breadcrumbs[breadcrumbs.length - 1].label}}</h2>
+          <div class="link-list ms-auto m-0">
+            <ng-container *ngFor="let crumb of breadcrumbs; let last = last">
+              <ng-container *ngIf="!last">
+                <a tabindex="-1" [routerLink]="crumb.link" class="text-white"><span>{{ crumb.label }}</span><i class="fa fa-angle-right mx-2"></i></a>
+              </ng-container>
+              <ng-container *ngIf="last"><span>{{ crumb.label }}</span></ng-container>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex-grow-1 position-relative">
+    <div class="position-relative h-100 w-100">
+      <router-outlet />
+    </div>
+  </div>
+  <footer>
+    <div class="d-flex px-3 py-2 align-items-center justify-content-between text-white bg-dark flex-wrap">
+      <a href="mailto:gatishaktiadani@adani.com" class="link-light text-decoration-none text-nowrap mx-auto"><i class="fa fa-envelope me-2"></i>gatishaktiadani&#64;adani.com</a>
+      <p class="m-0 text-nowrap mx-auto">Copyright © 2024 Gati Shakti Adani. All rights reserved.</p>
+      <ul class="nav justify-content-center mx-auto">
+        <li class="nav-item">
+          <a class="nav-link link-light" routerLink="/home/privacy-policy">Privacy Policy</a>
+        </li>
+        <li class="nav-item">
+          <span class="nav-link text-white">|</span>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link link-light" routerLink="/home/help">Help</a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</div>

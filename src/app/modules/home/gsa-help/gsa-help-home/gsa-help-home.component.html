@@ -1,63 +1,988 @@
-<div class="bg-white py-5">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-3 offset-lg-3">
-                <h2 class="text-red-purple fw-bold mb-4">Get in Touch</h2>
-                <p>If you need any assistance or have any queries, please Write to us or contact us using the below email and we will reach out to you.</p>
-                <hr>
-                <div class="d-flex">
-                    <div class="d-flex me-3 align-items-center justify-content-center rounded-circle bg-adani text-white mb-3" remSize [hPX]="35" [wPX]="35" [minWPX]="35">
-                        <i class="fa fa-x-location-pin"></i>
-                    </div>
-                    <div class="flex-grow-1">
-                        <h6 class="text-red-purple fw-bold">Adani Corporate House</h6>
-                        <p>Shantigram, Near Vaishnodevi Circle, S G Highway, Ahmedabad-382421, Gujarat, India.</p>
-                    </div>
-                </div>
-                <div class="d-flex align-items-center mb-3">
-                    <div class="d-flex me-3 align-items-center justify-content-center rounded-circle bg-adani text-white mb-3" remSize [hPX]="35" [wPX]="35" [minWPX]="35">
-                        <i class="fa fa-x-mail"></i>
-                    </div>
-                    <p>gatishaktiadani&#64;adani.com</p>
-                </div>
-                <p>Refer to the User Manual for detailed guidance on tools and functionalities available on the platform</p>
-                <hr>
-                <button type="button" class="btn btn-lg btn-real-blue text-white shadow-sm me-3 rounded-2 fw-500" [routerLink]="'/home/help/usermanual'">USER MANUAL</button>
-
-            </div>
-            <div class="col-lg-3">
-                <div class="card rounded-4 shadow p-4">
-                    <div class="card-body">
-                        <h5 class="text-red-purple fw-bold h5 mb-4 text-center">Write to Us</h5>
-                        <form #help_form="ngForm" [formGroup]="helpForm">  <!--(ngSubmit)="onSubmit()"-->
-                            <div class="form-group position-relative form-floating mb-4">
-                                <input kendoTextBox formControlName="name" id="name" class="form-control relative-error" required placeholder="123" />
-                                <label for="name" class="form-label">Name</label>
-                            </div>
-                            <div class="form-group position-relative form-floating mb-4">
-                                <input kendoTextBox formControlName="email_id" id="email" class="form-control relative-error z-0" />
-                                <label for="email" class="form-label">Email</label>
-                            </div>
-                            <div class="form-group position-relative form-floating mb-4">
-                                <textarea formControlName="message" id="message" class="form-control relative-error z-0" remSize [hPX]="100" rows="5"></textarea>
-                                <label for="message" class="form-label">Message</label>
-                            </div>
-                            <div class="form-group position-relative mb-4">
-                                <label for="attachment" class="form-label">Attachment</label>
-                                <file-upload formControlName="attachment" [multiple]="false" [acceptedFileTypes]="['.jpg', '.jpeg', '.png', '.pdf']" (change)="onChangeFile($event)"></file-upload>
-                            </div>
-                            <!-- <div class="form-check mb-4">
-                                <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
-                                <label class="form-check-label" for="flexCheckChecked">
-                                    I accept the <a href="#" (click)="false" class="text-red-purple">Terms of Service</a>
-                                </label>
-                            </div> -->
-                            <button kendoButton [disabled]="!help_form.form.valid" type="submit" class="btn btn-lapis w-100 btn-lg" (click)="onSubmit()">SUBMIT YOUR REQUEST</button>
-                        </form>
-
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- Hero Banner -->
+<div class="hero-banner position-relative overflow-hidden">
+  <div class="container-fluid position-relative py-4">
+    <!-- Breadcrumb -->
+    <div class="d-flex align-items-center gap-2 mb-3 breadcrumb-nav">
+      <button
+        (click)="onBackToHome()"
+        class="btn btn-link text-white text-decoration-none d-flex align-items-center gap-1 p-0 border-0 hover-effect"
+      >
+        <i class="fa fa-home"></i>
+        <span>Home</span>
+      </button>
+      <i
+        class="fa fa-chevron-right text-white opacity-75"
+        style="font-size: 0.75rem"
+      ></i>
+      <span class="text-white fw-semibold">User Guide</span>
     </div>
+
+    <!-- Hero Content -->
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <h1 class="hero-title text-white mb-3">
+          Complete User Guide<br />
+          <span class="gradient-text">Step-by-Step Tutorials</span>
+        </h1>
+
+        <p class="hero-description text-white mb-4">
+          Comprehensive visual guides and detailed instructions for every
+          feature of the Adani MIS Dashboard platform.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-toolbar mb-4" style="max-width: 600px">
+          <div class="position-relative search-input-wrapper">
+            <i class="fa fa-search position-absolute search-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (ngModelChange)="onSearchQueryChange()"
+              placeholder="Search user guides and tutorials..."
+              class="form-control form-control-lg search-input shadow-lg"
+            />
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="d-flex flex-wrap gap-3">
+          <!-- <button
+            (click)="handleDownloadPDF()"
+            class="btn btn-light btn-lg rounded-3 d-flex align-items-center gap-2 px-4 action-button"
+          >
+            <i class="fa fa-download"></i>
+            <span class="fw-semibold">Download Guide</span>
+          </button> -->
+          <button
+            (click)="toggleContactSupport()"
+            class="btn btn-light btn-lg rounded-3 d-flex align-items-center gap-2 px-4 action-button"
+          >
+            <i class="fa fa-headphones"></i>
+            <span class="fw-semibold">Contact Support</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Stats -->
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="stats-card gradient-blue">
+              <div class="stats-icon">
+                <i class="fa fa-book"></i>
+              </div>
+              <div class="stats-value">8+</div>
+              <div class="stats-label">Step-by-Step Guides</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stats-card gradient-purple">
+              <div class="stats-icon">
+                <i class="fa fa-video-camera"></i>
+              </div>
+              <div class="stats-value">3+</div>
+              <div class="stats-label">Video Tutorials</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Support Section (Conditionally Shown) -->
+<!-- <div class="bg-white py-5" *ngIf="showContactSupport">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-3 offset-lg-3">
+        <h2 class="text-red-purple fw-bold mb-4">Get in Touch</h2>
+        <p>
+          If you need any assistance or have any queries, please Write to us or
+          contact us using the below email and we will reach out to you.
+        </p>
+        <hr />
+        <div class="d-flex">
+          <div
+            class="d-flex me-3 align-items-center justify-content-center rounded-circle bg-adani text-white mb-3"
+            remSize
+            [hPX]="35"
+            [wPX]="35"
+            [minWPX]="35"
+          >
+            <i class="fa fa-map-marker"></i>
+          </div>
+          <div class="flex-grow-1">
+            <h6 class="text-red-purple fw-bold">Adani Corporate House</h6>
+            <p>
+              Shantigram, Near Vaishnodevi Circle, S G Highway,
+              Ahmedabad-382421, Gujarat, India.
+            </p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <div
+            class="d-flex me-3 align-items-center justify-content-center rounded-circle bg-adani text-white mb-3"
+            remSize
+            [hPX]="35"
+            [wPX]="35"
+            [minWPX]="35"
+          >
+            <i class="fa fa-envelope"></i>
+          </div>
+          <p>gatishaktiadani&#64;adani.com</p>
+        </div>
+        <p>
+          Refer to the User Manual for detailed guidance on tools and
+          functionalities available on the platform
+        </p>
+        <hr />
+        <button
+          type="button"
+          class="btn btn-lg btn-real-blue text-white shadow-sm me-3 rounded-2 fw-500"
+          [routerLink]="'/home/help/usermanual'"
+        >
+          USER MANUAL
+        </button>
+      </div>
+      <div class="col-lg-3">
+        <div class="card rounded-4 shadow p-4">
+          <div class="card-body">
+            <h5 class="text-red-purple fw-bold h5 mb-4 text-center">
+              Write to Us
+            </h5>
+            <form #help_form="ngForm" [formGroup]="helpForm">
+              <div class="form-group position-relative form-floating mb-4">
+                <input
+                  kendoTextBox
+                  formControlName="name"
+                  id="name"
+                  class="form-control relative-error"
+                  required
+                  placeholder="123"
+                />
+                <label for="name" class="form-label">Name</label>
+              </div>
+              <div class="form-group position-relative form-floating mb-4">
+                <input
+                  kendoTextBox
+                  formControlName="email_id"
+                  id="email"
+                  class="form-control relative-error z-0"
+                />
+                <label for="email" class="form-label">Email</label>
+              </div>
+              <div class="form-group position-relative form-floating mb-4">
+                <textarea
+                  formControlName="message"
+                  id="message"
+                  class="form-control relative-error z-0"
+                  remSize
+                  [hPX]="100"
+                  rows="5"
+                ></textarea>
+                <label for="message" class="form-label">Message</label>
+              </div>
+              <div class="form-group position-relative mb-4">
+                <label for="attachment" class="form-label">Attachment</label>
+                <file-upload
+                  formControlName="attachment"
+                  [multiple]="false"
+                  [acceptedFileTypes]="['.jpg', '.jpeg', '.png', '.pdf']"
+                  (change)="onChangeFile($event)"
+                ></file-upload>
+              </div>
+              <button
+                kendoButton
+                [disabled]="!help_form.form.valid"
+                type="submit"
+                class="btn btn-lapis w-100 btn-lg"
+                (click)="onSubmit()"
+              >
+                SUBMIT YOUR REQUEST
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- Progress Bar -->
+<div class="progress-bar-container">
+  <div class="progress-bar-fill" [style.width.%]="readProgress"></div>
+</div>
+
+<div class="search-navigation search-navigation-floating" *ngIf="searchQuery">
+  <span class="search-match-counter">
+    {{ searchMatchCount === 0 ? 0 : searchMatchIndex + 1 }}/{{ searchMatchCount }}
+  </span>
+  <button
+    type="button"
+    class="btn search-nav-button"
+    (click)="goToPreviousSearchMatch()"
+    [disabled]="searchMatchCount === 0"
+    aria-label="Previous search result"
+  >
+    <i class="fa fa-chevron-up"></i>
+  </button>
+  <button
+    type="button"
+    class="btn search-nav-button"
+    (click)="goToNextSearchMatch()"
+    [disabled]="searchMatchCount === 0"
+    aria-label="Next search result"
+  >
+    <i class="fa fa-chevron-down"></i>
+  </button>
+</div>
+
+<!-- Main Content Container -->
+<div class="d-flex position-relative help-content-wrapper">
+  <!-- Sidebar Navigation -->
+  <aside class="help-sidebar" [class.mobile-open]="mobileMenuOpen">
+    <!-- Mobile Close Button -->
+    <button (click)="mobileMenuOpen = false" class="btn-close-mobile d-lg-none">
+      <i class="fa fa-times"></i>
+    </button>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-nav">
+      <h3 class="sidebar-title">Table of Contents</h3>
+      <ul class="nav-list">
+        <li *ngFor="let section of filteredSections" class="nav-item">
+          <button
+            (click)="scrollToSection(section.id)"
+            class="nav-button"
+            [class.active]="activeSection === section.id"
+          >
+            <i class="fa fa-circle me-2" style="font-size: 0.5rem"></i>
+            <span>{{ section.title }}</span>
+          </button>
+
+          <!-- Subsections -->
+          <ul class="nav-sublist" *ngIf="section.subsections.length > 0">
+            <li
+              *ngFor="let subsection of section.subsections"
+              class="nav-subitem"
+            >
+              <button
+                (click)="scrollToSection(subsection.id)"
+                class="nav-subbutton"
+                [class.active]="activeSection === subsection.id"
+              >
+                {{ subsection.title }}
+              </button>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Quick Actions Card -->
+    <div class="quick-actions-card">
+      <i class="fa fa-lightbulb-o fa-2x mb-3"></i>
+      <h4 class="fw-bold mb-2">Need Assistance?</h4>
+      <p class="text-sm mb-3">Our support team is here to help</p>
+      <button (click)="toggleContactSupport()" class="btn btn-light w-100">
+        Contact Support
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Menu Button -->
+  <button (click)="mobileMenuOpen = true" class="btn-mobile-menu d-lg-none">
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <!-- Main Content -->
+  <main class="help-main-content">
+    <div class="content-container">
+      <!-- Search Results Info -->
+      <div *ngIf="searchQuery" class="alert alert-info mb-4">
+        <i class="fa fa-info-circle me-2"></i>
+        Found {{ filteredSections.length }} section(s) matching "{{
+          searchQuery
+        }}"
+      </div>
+
+      <!-- Help Sections -->
+      <div
+        *ngFor="let section of filteredSections; let sectionIndex = index"
+        class="help-section"
+        [id]="section.id"
+      >
+        <div class="section-header">
+          <h2 class="section-title" [innerHTML]="formatHighlightedText(section.title)"></h2>
+          <button (click)="toggleSection(section.id)" class="btn-toggle">
+            <i
+              class="fa"
+              [class.fa-chevron-down]="!isSectionExpanded(section.id)"
+              [class.fa-chevron-up]="isSectionExpanded(section.id)"
+            ></i>
+          </button>
+        </div>
+
+        <div *ngIf="isSectionExpanded(section.id)" class="section-content">
+          <p class="section-overview" [innerHTML]="formatHighlightedText(section.overview)"></p>
+
+          <!-- Display main section image -->
+          <div class="image-container" *ngIf="section.mainImage">
+            <img
+              [src]="section.mainImage.url"
+              alt="{{ section.title }}"
+              [style.max-width]="section.mainImage.maxWidth"
+              [style.display]="'block'"
+              [style.margin]="
+                section.mainImage.align === 'center' ? '0 auto' : 'unset'
+              "
+              loading="lazy"
+            />
+          </div>
+
+          <div *ngIf="section.introContent?.length" class="section-intro-content">
+            <ng-container *ngFor="let item of section.introContent">
+              <p *ngIf="isParagraphContent(item)" class="subsection-paragraph">
+                <span [innerHTML]="formatTextWithBold($any(item).text)"></span>
+              </p>
+
+              <div *ngIf="isImageContent(item)" class="subsection-item">
+                <img
+                  [src]="$any(item).image.url"
+                  alt="{{ section.title }}"
+                  [style.max-width]="$any(item).image.maxWidth"
+                  [style.display]="'block'"
+                  [style.margin]="
+                    $any(item).image.align === 'center' ? '0 auto' : 'unset'
+                  "
+                  loading="lazy"
+                  (load)="handleMediaLoad()"
+                  class="subsection-inline-image"
+                />
+              </div>
+
+              <div *ngIf="isVideoContent(item)" class="subsection-item">
+                <video
+                  [src]="$any(item).video.url"
+                  [controls]="$any(item).video.controls !== false"
+                  controlsList="nodownload"
+                  [style.max-width]="$any(item).video.maxWidth || '65%'"
+                  [style.display]="'block'"
+                  [style.margin]="
+                    $any(item).video.align === 'center' ? '0 auto' : 'unset'
+                  "
+                  (loadedmetadata)="handleMediaLoad()"
+                  class="subsection-video"
+                ></video>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Subsections -->
+          <div
+            *ngFor="let subsection of section.subsections"
+            class="subsection"
+            [id]="subsection.id"
+          >
+            <h3 class="subsection-title" [innerHTML]="formatHighlightedText(subsection.title)"></h3>
+            <ul class="subsection-list">
+              <ng-container
+                *ngFor="let item of subsection.content; let i = index"
+              >
+                <!-- Skip the last 2 items if they should be rendered specially -->
+                <ng-container
+                  *ngIf="
+                    !shouldSkipItem(item, i, subsection.content, subsection.id)
+                  "
+                >
+                  <!-- Display titled section items with title, inline image, and description -->
+                  <li
+                    *ngIf="
+                      shouldRenderAsListItem(item, i, subsection.content) &&
+                      isTitledSectionItem(item)
+                    "
+                    class="subsection-item subsection-titled-item"
+                    [class.subsection-titled-item-bulleted]="$any(item).showTitleBullet"
+                  >
+                    <!-- Title and inline image on same line -->
+                    <strong class="titled-item-title">{{
+                      $any(item).title
+                    }}</strong>
+                    <span
+                      *ngIf="$any(item).titleSuffix"
+                      class="titled-item-title-suffix"
+                      [innerHTML]="formatTextWithBold($any(item).titleSuffix)"
+                    ></span>
+                    <img
+                      *ngIf="$any(item).image"
+                      [src]="$any(item).image.url"
+                      alt="{{ $any(item).title }}"
+                      [style.max-width]="$any(item).image.maxWidth || '25px'"
+                      [style.display]="'inline-block'"
+                      [style.margin]="'0 0.5rem'"
+                      loading="lazy"
+                      (load)="handleMediaLoad()"
+                      class="subsection-inline-icon"
+                    />
+
+                    <!-- Description text(s) on next line(s) -->
+                    <div class="titled-item-description">
+                      <ng-container
+                        *ngIf="isStringDescription($any(item).description)"
+                      >
+                        <span [innerHTML]="formatTextWithBold($any(item).description)"></span>
+                      </ng-container>
+                      <ng-container
+                        *ngIf="isArrayDescription($any(item).description)"
+                      >
+                        <div
+                          *ngIf="
+                            $any(item).descriptionListType !== 'ordered' &&
+                            $any(item).renderDescriptionAsPlainText
+                          "
+                          class="titled-item-plain-description"
+                        >
+                          <div *ngFor="let desc of $any(item).description" class="titled-item-plain-line">
+                            <ng-container *ngIf="!isDescriptionLineArray($any(desc))">
+                              <ng-container *ngIf="isStringContent($any(desc))">
+                                <ng-container *ngIf="hasDescriptionLabel($any(desc)); else plainTextDescription">
+                                  <strong>{{ getDescriptionLabel($any(desc)) }}</strong><span [innerHTML]="formatTextWithBold(getDescriptionContent($any(desc)))"></span>
+                                </ng-container>
+                                <ng-template #plainTextDescription>
+                                  <span [innerHTML]="formatTextWithBold($any(desc))"></span>
+                                </ng-template>
+                              </ng-container>
+                              <img
+                                *ngIf="isImageContent($any(desc))"
+                                [src]="$any(desc).image.url"
+                                alt="Description image"
+                                [style.max-width]="$any(desc).image.maxWidth || '65%'"
+                                [style.display]="'block'"
+                                [style.margin]="
+                                  $any(desc).image.align === 'center'
+                                    ? '1rem auto'
+                                    : $any(desc).image.align === 'end'
+                                    ? '1rem 0 1rem auto'
+                                    : '1rem 0'
+                                "
+                                loading="lazy"
+                                (load)="handleMediaLoad()"
+                                class="subsection-inline-image"
+                              />
+                              <video
+                                *ngIf="isVideoContent($any(desc))"
+                                [src]="$any(desc).video.url"
+                                [controls]="$any(desc).video.controls !== false"
+                                controlsList="nodownload"
+                                [style.max-width]="$any(desc).video.maxWidth || '65%'"
+                                [style.display]="'block'"
+                                [style.margin]="
+                                  $any(desc).video.align === 'center'
+                                    ? '1rem auto'
+                                    : $any(desc).video.align === 'end'
+                                    ? '1rem 0 1rem auto'
+                                    : '1rem 0'
+                                "
+                                (loadedmetadata)="handleMediaLoad()"
+                                class="subsection-video"
+                              ></video>
+                            </ng-container>
+                            <ng-container *ngIf="isDescriptionLineArray($any(desc))">
+                              <ng-container *ngFor="let part of $any(desc)">
+                                <ng-container *ngIf="isStringContent($any(part))">
+                                  <span [innerHTML]="formatTextWithBold($any(part))"></span>
+                                </ng-container>
+                                <img
+                                  *ngIf="isImageContent($any(part))"
+                                  [src]="$any(part).image.url"
+                                  alt="Inline description image"
+                                  [style.max-width]="$any(part).image.maxWidth || '25px'"
+                                  loading="lazy"
+                                  (load)="handleMediaLoad()"
+                                  class="subsection-inline-icon"
+                                />
+                              </ng-container>
+                            </ng-container>
+                          </div>
+                        </div>
+                        <ul
+                          *ngIf="
+                            $any(item).descriptionListType !== 'ordered' &&
+                            !$any(item).renderDescriptionAsPlainText
+                          "
+                          class="subsection-list"
+                        >
+                          <li *ngFor="let desc of $any(item).description" class="subsection-item">
+                            <ng-container *ngIf="!isDescriptionLineArray($any(desc))">
+                              <ng-container *ngIf="isStringContent($any(desc))">
+                                <ng-container *ngIf="hasDescriptionLabel($any(desc)); else plainDescription">
+                                  <strong>{{ getDescriptionLabel($any(desc)) }}</strong><span [innerHTML]="formatTextWithBold(getDescriptionContent($any(desc)))"></span>
+                                </ng-container>
+                                <ng-template #plainDescription>
+                                  <span [innerHTML]="formatTextWithBold($any(desc))"></span>
+                                </ng-template>
+                              </ng-container>
+                              <img
+                                *ngIf="isImageContent($any(desc))"
+                                [src]="$any(desc).image.url"
+                                alt="Description image"
+                                [style.max-width]="$any(desc).image.maxWidth || '65%'"
+                                [style.display]="'block'"
+                                [style.margin]="
+                                  $any(desc).image.align === 'center'
+                                    ? '1rem auto'
+                                    : $any(desc).image.align === 'end'
+                                    ? '1rem 0 1rem auto'
+                                    : '1rem 0'
+                                "
+                                loading="lazy"
+                                (load)="handleMediaLoad()"
+                                class="subsection-inline-image"
+                              />
+                              <video
+                                *ngIf="isVideoContent($any(desc))"
+                                [src]="$any(desc).video.url"
+                                [controls]="$any(desc).video.controls !== false"
+                                controlsList="nodownload"
+                                [style.max-width]="$any(desc).video.maxWidth || '65%'"
+                                [style.display]="'block'"
+                                [style.margin]="
+                                  $any(desc).video.align === 'center'
+                                    ? '1rem auto'
+                                    : $any(desc).video.align === 'end'
+                                    ? '1rem 0 1rem auto'
+                                    : '1rem 0'
+                                "
+                                (loadedmetadata)="handleMediaLoad()"
+                                class="subsection-video"
+                              ></video>
+                            </ng-container>
+                            <ng-container *ngIf="isDescriptionLineArray($any(desc))">
+                              <ng-container *ngFor="let part of $any(desc)">
+                                <ng-container *ngIf="isStringContent($any(part))">
+                                  <span [innerHTML]="formatTextWithBold($any(part))"></span>
+                                </ng-container>
+                                <img
+                                  *ngIf="isImageContent($any(part))"
+                                  [src]="$any(part).image.url"
+                                  alt="Inline description image"
+                                  [style.max-width]="$any(part).image.maxWidth || '25px'"
+                                  loading="lazy"
+                                  (load)="handleMediaLoad()"
+                                  class="subsection-inline-icon"
+                                />
+                              </ng-container>
+                            </ng-container>
+                          </li>
+                        </ul>
+                        <ol
+                          *ngIf="$any(item).descriptionListType === 'ordered'"
+                          class="titled-item-ordered-list"
+                        >
+                          <li *ngFor="let desc of $any(item).description" class="subsection-item">
+                            <ng-container *ngIf="!isDescriptionLineArray($any(desc))">
+                              <ng-container *ngIf="isStringContent($any(desc))">
+                                <ng-container *ngIf="hasDescriptionLabel($any(desc)); else plainOrderedDescription">
+                                  <strong>{{ getDescriptionLabel($any(desc)) }}</strong><span [innerHTML]="formatTextWithBold(getDescriptionContent($any(desc)))"></span>
+                                </ng-container>
+                                <ng-template #plainOrderedDescription>
+                                  <span [innerHTML]="formatTextWithBold($any(desc))"></span>
+                                </ng-template>
+                              </ng-container>
+                              <img
+                                *ngIf="isImageContent($any(desc))"
+                                [src]="$any(desc).image.url"
+                                alt="Description image"
+                                [style.max-width]="$any(desc).image.maxWidth || '65%'"
+                                [style.display]="'block'"
+                                [style.margin]="
+                                  $any(desc).image.align === 'center'
+                                    ? '1rem auto'
+                                    : $any(desc).image.align === 'end'
+                                    ? '1rem 0 1rem auto'
+                                    : '1rem 0'
+                                "
+                                loading="lazy"
+                                (load)="handleMediaLoad()"
+                                class="subsection-inline-image"
+                              />
+                              <video
+                                *ngIf="isVideoContent($any(desc))"
+                                [src]="$any(desc).video.url"
+                                [controls]="$any(desc).video.controls !== false"
+                                controlsList="nodownload"
+                                [style.max-width]="$any(desc).video.maxWidth || '65%'"
+                                [style.display]="'block'"
+                                [style.margin]="
+                                  $any(desc).video.align === 'center'
+                                    ? '1rem auto'
+                                    : $any(desc).video.align === 'end'
+                                    ? '1rem 0 1rem auto'
+                                    : '1rem 0'
+                                "
+                                (loadedmetadata)="handleMediaLoad()"
+                                class="subsection-video"
+                              ></video>
+                            </ng-container>
+                            <ng-container *ngIf="isDescriptionLineArray($any(desc))">
+                              <ng-container *ngFor="let part of $any(desc)">
+                                <ng-container *ngIf="isStringContent($any(part))">
+                                  <span [innerHTML]="formatTextWithBold($any(part))"></span>
+                                </ng-container>
+                                <img
+                                  *ngIf="isImageContent($any(part))"
+                                  [src]="$any(part).image.url"
+                                  alt="Inline description image"
+                                  [style.max-width]="$any(part).image.maxWidth || '25px'"
+                                  loading="lazy"
+                                  (load)="handleMediaLoad()"
+                                  class="subsection-inline-icon"
+                                />
+                              </ng-container>
+                            </ng-container>
+                          </li>
+                        </ol>
+                      </ng-container>
+                    </div>
+                  </li>
+
+                  <!-- Display text content items (with optional badge/image and following text) -->
+                  <li
+                    *ngIf="
+                      shouldRenderAsListItem(item, i, subsection.content) &&
+                      isStringContent(item)
+                    "
+                    class="subsection-item"
+                  >
+                    <!-- Text content with bold for Step labels -->
+                    <ng-container *ngIf="isStepText(item)">
+                      <strong>{{ getStepLabel(item) }}</strong
+                      ><span [innerHTML]="formatTextWithBold(getStepContent(item))"></span>
+                    </ng-container>
+                    <!-- Regular text if no "Step" label -->
+                    <ng-container *ngIf="!isStepText(item)">
+                      <span [innerHTML]="formatTextWithBold($any(item))"></span>
+                    </ng-container>
+
+                    <!-- Inline badge if next item is a badge -->
+                    <span
+                      *ngIf="
+                        i + 1 < subsection.content.length &&
+                        isBadgeContent(subsection.content[i + 1])
+                      "
+                      class="inline-badge"
+                    >
+                      {{ $any(subsection.content[i + 1]).text }}
+                    </span>
+
+                    <!-- Inline image if next item is an image -->
+                    <img
+                      *ngIf="
+                        i + 1 < subsection.content.length &&
+                        isInlineImage(
+                          subsection.content[i + 1],
+                          i + 1,
+                          subsection.content
+                        )
+                      "
+                      [src]="$any(subsection.content[i + 1]).image.url"
+                      alt="inline icon"
+                      [style.max-width]="
+                        $any(subsection.content[i + 1]).image.maxWidth || '30px'
+                      "
+                      [style.display]="'inline-block'"
+                      [style.margin]="'0 0.5rem'"
+                      loading="lazy"
+                      (load)="handleMediaLoad()"
+                      class="subsection-inline-icon"
+                    />
+
+                    <!-- Continue with text that comes after the badge/image (only if there IS a badge/image) -->
+                    <span
+                      *ngIf="
+                        i + 1 < subsection.content.length &&
+                        (isBadgeContent(subsection.content[i + 1]) ||
+                          isInlineImage(
+                            subsection.content[i + 1],
+                            i + 1,
+                            subsection.content
+                          )) &&
+                        i + 2 < subsection.content.length &&
+                        isStringContent(subsection.content[i + 2])
+                      "
+                    >
+                      <span [innerHTML]="formatTextWithBold($any(subsection.content[i + 2]))"></span>
+                    </span>
+                  </li>
+                  <p
+                    *ngIf="
+                      shouldRenderAsListItem(item, i, subsection.content) &&
+                      isParagraphContent(item)
+                    "
+                    class="subsection-paragraph"
+                  >
+                    <span [innerHTML]="formatTextWithBold($any(item).text)"></span>
+                  </p>
+
+                  <!-- Display image content items (only if they're standalone, not inline) -->
+                  <li
+                    *ngIf="
+                      shouldRenderAsListItem(item, i, subsection.content) &&
+                      isImageContent(item) &&
+                      !isInlineImage(item, i, subsection.content)
+                    "
+                    class="subsection-item"
+                  >
+                    <img
+                      [src]="$any(item).image.url"
+                      alt="{{ subsection.title }}"
+                      [style.max-width]="$any(item).image.maxWidth"
+                      [style.display]="'block'"
+                      [style.margin]="
+                        $any(item).image.align === 'center' ? '0 auto' : 'unset'
+                      "
+                      loading="lazy"
+                      (load)="handleMediaLoad()"
+                      class="subsection-inline-image"
+                    />
+                  </li>
+
+                  <li
+                    *ngIf="
+                      shouldRenderAsListItem(item, i, subsection.content) &&
+                      isVideoContent(item)
+                    "
+                    class="subsection-item"
+                  >
+                    <video
+                      [src]="$any(item).video.url"
+                      [controls]="$any(item).video.controls !== false"
+                      controlsList="nodownload"
+                      [style.max-width]="$any(item).video.maxWidth || '65%'"
+                      [style.display]="'block'"
+                      [style.margin]="
+                        $any(item).video.align === 'center' ? '0 auto' : 'unset'
+                      "
+                      (loadedmetadata)="handleMediaLoad()"
+                      class="subsection-video"
+                    ></video>
+                  </li>
+
+                  <!-- Skip rendering badge/image items that are rendered inline with text -->
+                </ng-container>
+              </ng-container>
+            </ul>
+
+            <!-- Display special formatted last 2 items if applicable -->
+            <p
+              *ngIf="hasSpecialLastTwoItems(subsection.id)"
+              class="subsection-special-text"
+            >
+              A success message will be displayed:
+              <span class="highlight-green"
+                >Your Password has been changed successfully</span
+              >. <span class="highlight-green">Click on LOGIN</span> to return
+              to the Login Page.
+            </p>
+
+            <!-- Display special note for user registration -->
+            <p
+              *ngIf="hasSpecialNote(subsection.id)"
+              class="subsection-special-note"
+            >
+              <strong>Note:</strong> Data Viewer: Can View and Analyze the Data
+              Data Editor: Can View, Add and Update the Data.
+            </p>
+          </div>
+
+          <!-- For sections without subsections -->
+          <div
+            *ngIf="section.subsections.length === 0"
+            class="alert alert-secondary"
+          >
+            <i class="fa fa-info-circle me-2"></i>
+            Detailed content coming soon. Please contact support for more
+            information.
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="help-footer mt-5 p-4 bg-light rounded">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h5 class="mb-2">
+              <i class="fa fa-question-circle me-2"></i>Still have questions?
+            </h5>
+            <p class="mb-0 text-muted">
+              Our support team is available to help you with any queries.
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <button
+              (click)="toggleContactSupport()"
+              class="btn btn-real-blue text-white"
+            >
+              <i class="fa fa-envelope me-2"></i>Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Back to Top Button -->
+  <button *ngIf="showBackToTop" (click)="scrollToTop()" class="btn-back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+</div>
+
+<!-- Contact Support Modal -->
+<div
+  *ngIf="showContactModal"
+  class="contact-modal-overlay"
+  (click)="closeContactModal()"
+>
+  <div class="contact-modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header-gradient">
+      <button (click)="closeContactModal()" class="btn-close-modal">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body-grid">
+      <!-- Left Side - Get in Touch -->
+      <div class="contact-info-section">
+        <h1 class="modal-title text-red-purple">Get in Touch</h1>
+
+        <p class="contact-description">
+          If you need any assistance or have any queries, please write to us or
+          contact us using the below email and we will reach out to you.
+        </p>
+
+        <!-- Address -->
+        <div class="contact-item">
+          <div class="contact-icon bg-real-blue">
+            <i class="fa fa-map-marker"></i>
+          </div>
+          <div>
+            <h3 class="contact-item-title text-red-purple">
+              Adani Corporate House
+            </h3>
+            <p class="contact-item-text">
+              Shantigram, Near Vaishnodevi Circle, S G Highway,<br />
+              Ahmedabad-382421, Gujarat, India.
+            </p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-item">
+          <div class="contact-icon bg-real-blue">
+            <i class="fa fa-envelope"></i>
+          </div>
+          <div class="d-flex align-items-center">
+            <p class="contact-item-text mb-0">gatishaktiadani&#64;adani.com</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Side - Write to Us Form -->
+      <div class="contact-form-section">
+        <h2 class="form-title text-red-purple">Write to Us</h2>
+
+        <!-- Success Message -->
+        <div *ngIf="submitted" class="success-message-container">
+          <div class="success-icon-wrapper">
+            <i class="fa fa-check-circle success-icon"></i>
+          </div>
+          <h3 class="success-title">Request Submitted!</h3>
+          <p class="success-text">We'll get back to you soon.</p>
+        </div>
+
+        <!-- Form -->
+        <form
+          *ngIf="!submitted"
+          #help_form="ngForm"
+          [formGroup]="helpForm"
+          (ngSubmit)="onSubmit()"
+        >
+          <!-- Name Field -->
+          <div class="form-group mb-4">
+            <label for="modal-name" class="form-label fw-medium">
+              Name <span class="text-danger">*</span>
+            </label>
+            <input
+              kendoTextBox
+              formControlName="name"
+              id="modal-name"
+              class="form-control form-control-lg"
+              required
+              placeholder="Enter your name"
+            />
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group mb-4">
+            <label for="modal-email" class="form-label fw-medium">
+              Email <span class="text-danger">*</span>
+            </label>
+            <input
+              kendoTextBox
+              formControlName="email_id"
+              id="modal-email"
+              type="email"
+              class="form-control form-control-lg"
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+
+          <!-- Message Field -->
+          <div class="form-group mb-4">
+            <label for="modal-message" class="form-label fw-medium">
+              Message <span class="text-danger">*</span>
+            </label>
+            <textarea
+              formControlName="message"
+              id="modal-message"
+              class="form-control form-control-lg"
+              rows="5"
+              required
+              placeholder="Enter your message"
+            ></textarea>
+          </div>
+
+          <!-- Attachment -->
+          <div class="form-group mb-4">
+            <label for="modal-attachment" class="form-label fw-medium">
+              Attachment
+            </label>
+            <file-upload
+              formControlName="attachment"
+              [multiple]="false"
+              [acceptedFileTypes]="['.jpg', '.jpeg', '.png', '.pdf']"
+              (change)="onChangeFile($event)"
+            ></file-upload>
+            <small class="form-text text-muted mt-1 d-block">
+              Accepted formats: JPG, PNG, PDF (Max 10MB)
+            </small>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            kendoButton
+            [disabled]="!help_form.form.valid"
+            type="submit"
+            class="btn btn-real-blue text-white w-100 btn-lg fw-semibold"
+          >
+            SUBMIT YOUR REQUEST
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>

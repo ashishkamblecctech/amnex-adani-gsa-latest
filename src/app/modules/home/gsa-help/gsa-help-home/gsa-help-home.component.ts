@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonService } from '../../../../common/services/common.service';
 import { ToastService } from '../../../../common/services/toast.service';
+import { environment } from '../../../../../environments/environment.development';
 
 interface ImageData {
   url: string;
@@ -62,6 +63,7 @@ interface HelpSection {
   styleUrl: './gsa-help-home.component.scss'
 })
 export class GsaHelpHomeComponent implements OnInit, OnDestroy {
+  private readonly helpVideoBaseUrl = `${environment.baseUrl}/project/getfile/Gatishakti Video`;
 
   helpForm: FormGroup;
   file: File;
@@ -147,7 +149,7 @@ export class GsaHelpHomeComponent implements OnInit, OnDestroy {
         {
           type: 'video',
           video: {
-            url: 'assets/videos/01_Ways to Login_1.mp4',
+            url: `${this.helpVideoBaseUrl}/01_Ways to Login_1.mp4`,
             maxWidth: '65%',
             align: 'center',
             controls: true
@@ -556,7 +558,7 @@ export class GsaHelpHomeComponent implements OnInit, OnDestroy {
                 {
                   type: 'video',
                   video: {
-                    url: 'assets/videos/04_Network Mapping - PSS to String.mp4',
+                    url: `${this.helpVideoBaseUrl}/04_Network Mapping - PSS to String.mp4`,
                     maxWidth: '65%',
                     align: 'center',
                     controls: true
@@ -574,7 +576,7 @@ export class GsaHelpHomeComponent implements OnInit, OnDestroy {
                 {
                   type: 'video',
                   video: {
-                    url: 'assets/videos/05_Network Mapping – PSS to IDT.mp4',
+                    url: `${this.helpVideoBaseUrl}/05_Network Mapping – PSS to IDT.mp4`,
                     maxWidth: '65%',
                     align: 'center',
                     controls: true
@@ -610,7 +612,7 @@ export class GsaHelpHomeComponent implements OnInit, OnDestroy {
                 {
                   type: 'video',
                   video: {
-                    url: 'assets/videos/06_Network Mapping – Inverter to Strings.mp4',
+                    url: `${this.helpVideoBaseUrl}/06_Network Mapping – Inverter to Strings.mp4`,
                     maxWidth: '65%',
                     align: 'center',
                     controls: true

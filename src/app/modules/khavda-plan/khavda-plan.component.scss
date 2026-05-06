@@ -932,3 +932,33 @@ $colors: (#028bc3, #028bc3, #9d2f7a, #9d2f7a, #e69200, #e69200);
   background-color: #ffffff;
   color: #000000;
 }
+
+.chatbot-panel {
+  margin-top: 48px;
+  overflow: hidden;
+}
+
+.chatbot-messages {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.chatbot-message {
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  width: fit-content;
+  max-width: 86%;
+}
+
+.bot-message {
+  background-color: #2E313B;
+  color: #ffffff;
+}
+
+.user-message {
+  background-color: #E69200;
+  color: #ffffff;
+  margin-left: auto;
+}

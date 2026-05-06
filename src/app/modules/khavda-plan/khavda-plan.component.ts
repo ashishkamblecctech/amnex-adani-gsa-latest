@@ -341,11 +341,165 @@ export class KhavdaPlanComponent implements OnInit, AfterViewInit, OnDestroy {
   selectedPlots: Array<{ value: string; text: string }> = [];
   showPlotSelectionPopup: boolean = false;
   isShowLayersEnabled: boolean = true;
+  isChatbotOpen: boolean = false;
+  chatbotPrompt: string = '';
+  chatbotMessages: Array<{ from: 'user' | 'bot'; text: string }> = [
+    {
+      from: 'bot',
+      text: 'Type a command like "Open Inverter Layer" to add a layer.',
+    },
+  ];
 
   private pendingLayerToAdd: any | null = null;
 
   private isPlotRequiredLayer(gisId: any): boolean {
     return this.layerFilterList.includes(Number(gisId));
+  }
+
+  toggleChatbot() {
+    this.isChatbotOpen = !this.isChatbotOpen;
+  }
+
+  async submitChatbotPrompt() {
+    const prompt = this.chatbotPrompt.trim();
+
+    if (!prompt) {
+      return;
+    }
+
+    this.chatbotMessages.push({ from: 'user', text: prompt });
+    this.chatbotPrompt = '';
+    await this.handleChatbotCommand(prompt);
+  }
+
+  private async handleChatbotCommand(prompt: string) {
+    const layerName = this.extractLayerNameFromPrompt(prompt);
+
+    if (!layerName) {
+      this.chatbotMessages.push({
+        from: 'bot',
+        text: 'Please ask me to open a layer, for example "Open Inverter Layer".',
+      });
+      return;
+    }
+
+    const layer = this.findLayerByPrompt(layerName);
+
+    if (!layer) {
+      this.chatbotMessages.push({
+        from: 'bot',
+        text: `I could not find a layer matching "${layerName}".`,
+      });
+      return;
+    }
+
+    await this.toggleCategory(this.createNoopEvent(), -1, -1, layer);
+
+    if (this.isPlotRequiredLayer(layer.gis_id) && this.selectedPlots.length === 0) {
+      this.chatbotMessages.push({
+        from: 'bot',
+        text: `${layer.name} needs a plot selection. I opened the plot filter so you can choose a plot.`,
+      });
+      return;
+    }
+
+    this.chatbotMessages.push({
+      from: 'bot',
+      text: `${layer.name} layer opened.`,
+    });
+  }
+
+  private extractLayerNameFromPrompt(prompt: string): string {
+    return prompt
+      .replace(/\b(open|show|add|activate|turn on|enable|display|please|layer)\b/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private normalizeLayerText(value: string): string {
+    return (value || '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private findLayerByPrompt(layerName: string): any | null {
+    const normalizedPrompt = this.normalizeLayerText(layerName);
+    const layerAliases = {
+      inverter: ['string inverters', 'inverters', 'inverter'],
+      idt: ['invert duty transformer idt', 'idt'],
+      wtg: ['wind turbine generator wtg', 'wtg'],
+      transformer: ['transformers', 'transformer'],
+      string: ['solar module strings', 'strings'],
+      tracker: ['solar module tracker', 'tracker'],
+    };
+    const promptsToTry = [
+      normalizedPrompt,
+      ...Object.keys(layerAliases)
+        .filter((alias) => normalizedPrompt.includes(alias))
+        .flatMap((alias) => layerAliases[alias]),
+    ];
+    const layers = this.getAllMenuLayers(this.menuItems || []);
+
+    for (const promptToTry of promptsToTry) {
+      const match = layers.find((layer) => {
+        const normalizedLayerName = this.normalizeLayerText(layer.name);
+        return (
+          normalizedLayerName === promptToTry ||
+          normalizedLayerName.includes(promptToTry) ||
+          promptToTry.includes(normalizedLayerName)
+        );
+      });
+
+      if (match) {
+        return match;
+      }
+    }
+
+    if (normalizedPrompt.includes('inverter')) {
+      return this.buildFallbackLayer('String Inverters', 23);
+    }
+
+    return null;
+  }
+
+  private getAllMenuLayers(items: any[]): any[] {
+    return items.reduce((layers, item) => {
+      if (item?.is_last && item?.gis_id !== undefined) {
+        layers.push(item);
+      }
+
+      if (item?.items?.length) {
+        layers.push(...this.getAllMenuLayers(item.items));
+      }
+
+      return layers;
+    }, []);
+  }
+
+  private buildFallbackLayer(name: string, gisId: number): any | null {
+    const matchingModule = (this.menuItems || []).find((module) =>
+      this.getAllMenuLayers(module.items || []).some((layer) => Number(layer.gis_id) === gisId),
+    );
+
+    if (!matchingModule) {
+      return null;
+    }
+
+    return {
+      id: `chatbot-${gisId}`,
+      gis_id: gisId,
+      name,
+      active: false,
+      is_last: true,
+      items: [],
+      module_id: matchingModule.id,
+      module_name: matchingModule.name,
+      l1_layer_id: matchingModule.l1_layer_id,
+      idCategory: matchingModule.idCategory,
+    };
   }
 
   layerPlotMap: Map<number, Array<string>> = new Map(); // Hashmap to store layer GIS id and which plots this layer affects

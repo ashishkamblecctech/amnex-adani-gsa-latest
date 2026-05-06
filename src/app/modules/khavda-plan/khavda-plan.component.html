@@ -661,6 +661,14 @@
                         [maxSelectableItems]="5"
                     ></app-plotwise-filter>
 
+                    <button kendoTooltip tooltipClass="tooltip-warning-carmel" position="bottom" title="Chatbot"
+                        class="btn btn-lg pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2"
+                        [ngClass]="{'btn-lighter': !isChatbotOpen, 'btn-harvest-gold text-white': isChatbotOpen}"
+                        data-bs-custom-class="instruction rounded-3 shadow fw-bold" remSize [wPX]="35" [hPX]="35"
+                        (click)="toggleChatbot()" #toggleChatbotBtn>
+                        <i class="fa fa-comments"></i>
+                    </button>
+
                     <button kendoTooltip tooltipClass="tooltip-warning-carmel" position="bottom" title="Ortho Image"
                         class="btn btn-lg btn-lighter pe-auto p-0 d-flex align-items-center justify-content-center rounded-circle shadow me-2 fa-1x fa fa-x-picture"
                         data-bs-custom-class="instruction rounded-3 shadow fw-bold" remSize [wPX]="35" [hPX]="35"
@@ -707,6 +715,32 @@
 
                             <!--Ortho Image-->
                             <div #OrthoImg></div>
+
+                            <div class="chatbot-panel bg-darker rounded-4 shadow pe-auto position-absolute top-0 end-0"
+                                *ngIf="isChatbotOpen" remSize [wPX]="355">
+                                <div class="d-flex align-items-center px-3 py-2 border-bottom border-dark">
+                                    <h6 class="fw-bold text-harvest-gold m-0 me-3">Chatbot</h6>
+                                    <button (click)="toggleChatbot()"
+                                        class="btn btn-flat btn-sm text-white p-1 ms-auto fa fa-x-close"></button>
+                                </div>
+                                <div class="chatbot-messages px-3 py-2">
+                                    <div *ngFor="let message of chatbotMessages"
+                                        class="chatbot-message mb-2"
+                                        [ngClass]="{'user-message': message.from === 'user', 'bot-message': message.from === 'bot'}">
+                                        {{message.text}}
+                                    </div>
+                                </div>
+                                <form class="d-flex gap-2 p-3 border-top border-dark"
+                                    (ngSubmit)="submitChatbotPrompt()">
+                                    <input type="text"
+                                        class="form-control form-control-sm bg-white bg-opacity-10 border-dark text-white"
+                                        name="chatbotPrompt" [(ngModel)]="chatbotPrompt"
+                                        placeholder="Open Inverter Layer" autocomplete="off">
+                                    <button type="submit" class="btn btn-sm btn-harvest-gold text-white">
+                                        <i class="fa fa-paper-plane"></i>
+                                    </button>
+                                </form>
+                            </div>
 
                             <!-- Energy Tool Tip Details Starts -->
                             <!-- Energy Tool Tip Details Ends -->

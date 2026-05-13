@@ -37,7 +37,7 @@ import { MapType } from './map-types';
 import { DevelopmentService } from '../../common/services/development.service';
 import { LoginService } from '../../common/services/login.service';
 import { ProjectPlanService } from '../../common/services/project-plan.service';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { PlatformService } from '../../common/services/platform.service';
 import { loadModules } from 'esri-loader';
 import esri = __esri;
@@ -62,7 +62,7 @@ import { WorkspaceService1 } from '../../common/services/workspace1.service';
 import { PerformanceDashboardService } from '../../common/services/performance-dashboard.service';
 import { LoaderService } from '../../common/services/loader';
 import * as JSZip from 'jszip';
-import { Subscription } from 'rxjs';
+import { Subscription, firstValueFrom } from 'rxjs';
 import * as echarts from 'echarts';
 import { FileUploadComponent } from '../../common/components/file-upload/file-upload.component';
 import { ArcgisAuthenticationService } from '../../common/services/arcgis-authentication.service';
@@ -75,6 +75,11 @@ import { OperationalPlatformService } from '../../common/services/operational-pl
 import { of, Observable } from 'rxjs';
 import { layer } from 'esri/views/3d/support/LayerPerformanceInfo';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import {
+  KhavdaAction,
+  KhavdaLayerRef,
+  KhavdaLlmService,
+} from '../../common/services/khavda-llm.service';
 import { FleetxPortalComponent } from './portals/fleetx-portal/fleetx-portal.component';
 import { SpectraPortalComponent } from './portals/spectra-portal/spectra-portal.component';
 import { SpectraOperationalDashboardComponent } from './operational-dashboard/spectra-operational-dashboard/spectra-operational-dashboard.component';
@@ -373,12 +378,47 @@ export class KhavdaPlanComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private async handleChatbotCommand(prompt: string) {
+    const layerRefs = this.getAllMenuLayers(this.menuItems || []).map(
+      (layer): KhavdaLayerRef => ({
+        gisId: Number(layer.gis_id),
+        name: layer.name,
+      }),
+    );
+    const openLayerGisIds = this.getOpenLayerGisIds();
+
+    try {
+      const response = await firstValueFrom(
+        this.khavdaLlmService.chat({
+          message: prompt,
+          layers: layerRefs,
+          openLayerGisIds,
+        }),
+      );
+
+      if (response?.assistantText) {
+        this.chatbotMessages.push({ from: 'bot', text: response.assistantText });
+      }
+
+      const actions = response?.actions || [];
+      if (actions.length === 0) {
+        await this.handleChatbotCommandFallback(prompt);
+        return;
+      }
+
+      await this.executeKhavdaActions(actions);
+      return;
+    } catch (e) {
+      await this.handleChatbotCommandFallback(prompt);
+    }
+  }
+
+  private async handleChatbotCommandFallback(prompt: string) {
     const layerName = this.extractLayerNameFromPrompt(prompt);
 
     if (!layerName) {
       this.chatbotMessages.push({
         from: 'bot',
-        text: 'Please ask me to open a layer, for example "Open Inverter Layer".',
+        text: 'Try "Open <Layer Name>" or "Close <Layer Name>".',
       });
       return;
     }
@@ -393,20 +433,107 @@ export class KhavdaPlanComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    await this.toggleCategory(this.createNoopEvent(), -1, -1, layer);
-
-    if (this.isPlotRequiredLayer(layer.gis_id) && this.selectedPlots.length === 0) {
+    const wantsClose = /\b(close|hide|remove|turn off|disable)\b/i.test(prompt);
+    if (wantsClose) {
+      await this.closeLayerByCategory(layer);
       this.chatbotMessages.push({
         from: 'bot',
-        text: `${layer.name} needs a plot selection. I opened the plot filter so you can choose a plot.`,
+        text: `${layer.name} layer closed.`,
       });
       return;
     }
 
+    await this.openLayerByCategory(layer);
     this.chatbotMessages.push({
       from: 'bot',
       text: `${layer.name} layer opened.`,
     });
+  }
+
+  private getOpenLayerGisIds(): number[] {
+    const open: number[] = [];
+    for (const group of this.selectedLayerList || []) {
+      for (const item of group.items || []) {
+        if (item?.active) {
+          open.push(Number(item.gis_id));
+        }
+      }
+    }
+    return Array.from(new Set(open));
+  }
+
+  private async executeKhavdaActions(actions: KhavdaAction[]) {
+    for (const action of actions) {
+      const layer = this.findLayerByGisId(action.gisId);
+      if (!layer) {
+        this.chatbotMessages.push({
+          from: 'bot',
+          text: `I couldn't find layer GIS ID ${action.gisId}.`,
+        });
+        continue;
+      }
+
+      if (action.type === 'ADD_LAYER') {
+        await this.openLayerByCategory(layer);
+        this.chatbotMessages.push({
+          from: 'bot',
+          text: `${layer.name} layer opened.`,
+        });
+      } else if (action.type === 'CLOSE_LAYER') {
+        await this.closeLayerByCategory(layer);
+        this.chatbotMessages.push({
+          from: 'bot',
+          text: `${layer.name} layer closed.`,
+        });
+      }
+    }
+  }
+
+  private findLayerByGisId(gisId: number): any | null {
+    const id = Number(gisId);
+    const layers = this.getAllMenuLayers(this.menuItems || []);
+    return layers.find((layer) => Number(layer.gis_id) === id) || null;
+  }
+
+  private isLayerOpenOnMap(category: any): boolean {
+    const key = `${category.name}-${category.gis_id}`;
+    return this.active_layer_on_map?.hasOwnProperty(key);
+  }
+
+  private setSelectedLayerItemActive(gisId: number, active: boolean) {
+    const id = Number(gisId);
+    let updated = false;
+
+    for (const group of this.selectedLayerList || []) {
+      for (const item of group.items || []) {
+        if (Number(item?.gis_id) === id) {
+          item.active = active;
+          updated = true;
+        }
+      }
+    }
+
+    if (updated) {
+      localStorage.setItem('selectedLayerList', JSON.stringify(this.selectedLayerList));
+    }
+  }
+
+  private async openLayerByCategory(category: any) {
+    if (this.isLayerOpenOnMap(category)) {
+      return;
+    }
+
+    await this.toggleCategory(this.createNoopEvent(), -1, -1, category);
+  }
+
+  private async closeLayerByCategory(category: any) {
+    if (!this.isLayerOpenOnMap(category)) {
+      this.setSelectedLayerItemActive(Number(category.gis_id), false);
+      return;
+    }
+
+    await this.removeLayer(category);
+    this.setSelectedLayerItemActive(Number(category.gis_id), false);
   }
 
   private extractLayerNameFromPrompt(prompt: string): string {
@@ -570,7 +697,8 @@ export class KhavdaPlanComponent implements OnInit, AfterViewInit, OnDestroy {
     private arcgisAuthenticationService: ArcgisAuthenticationService,
     private eRef: ElementRef,
     private operationalPlatformService: OperationalPlatformService,
-    private ngxUiService: NgxUiLoaderService
+    private ngxUiService: NgxUiLoaderService,
+    private khavdaLlmService: KhavdaLlmService
 
   ) {
     this.searchData = this.listItems.slice();
